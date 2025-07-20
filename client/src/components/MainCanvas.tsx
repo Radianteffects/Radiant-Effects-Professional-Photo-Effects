@@ -1,0 +1,259 @@
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Undo, Redo, ExpandIcon, HelpCircle, Box, Move, PaintbrushVertical, Eraser } from "lucide-react";
+import { useCanvas } from "@/hooks/use-canvas";
+import type { EffectData } from "@shared/schema";
+
+interface MainCanvasProps {
+  currentImage: string | null;
+  activeEffects: EffectData[];
+  onShowTutorial: () => void;
+}
+
+export default function MainCanvas({ 
+  currentImage, 
+  activeEffects, 
+  onShowTutorial 
+}: MainCanvasProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [zoomLevel, setZoomLevel] = useState(100);
+  const [selectedTool, setSelectedTool] = useState('move');
+  const [show3D, setShow3D] = useState(false);
+  const [undoStack, setUndoStack] = useState<ImageData[]>([]);
+  const [redoStack, setRedoStack] = useState<ImageData[]>([]);
+
+  const { 
+    drawImageWithEffects, 
+    fitImageToCanvas, 
+    saveCanvasState, 
+    restoreCanvasState 
+  } = useCanvas(canvasRef);
+
+  useEffect(() => {
+    if (currentImage && canvasRef.current) {
+      drawImageWithEffects(currentImage, activeEffects);
+    }
+  }, [currentImage, activeEffects, drawImageWithEffects]);
+
+  const handleUndo = () => {
+    if (undoStack.length === 0) return;
+    
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const currentState = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const previousState = undoStack[undoStack.length - 1];
+    
+    setRedoStack(prev => [...prev, currentState]);
+    setUndoStack(prev => prev.slice(0, -1));
+    
+    ctx.putImageData(previousState, 0, 0);
+  };
+
+  const handleRedo = () => {
+    if (redoStack.length === 0) return;
+    
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const currentState = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const nextState = redoStack[redoStack.length - 1];
+    
+    setUndoStack(prev => [...prev, currentState]);
+    setRedoStack(prev => prev.slice(0, -1));
+    
+    ctx.putImageData(nextState, 0, 0);
+  };
+
+  const handleFitToScreen = () => {
+    if (currentImage && canvasRef.current) {
+      fitImageToCanvas(currentImage);
+      setZoomLevel(100);
+    }
+  };
+
+  const handleToolSelect = (tool: string) => {
+    setSelectedTool(tool);
+    // Save current state when switching tools
+    if (canvasRef.current) {
+      const state = saveCanvasState();
+      if (state) {
+        setUndoStack(prev => [...prev, state]);
+        setRedoStack([]);
+      }
+    }
+  };
+
+  return (
+    <main className="flex-1 flex flex-col">
+      {/* Canvas Header */}
+      <div className="bg-dark-surface border-b border-dark-border px-6 py-3 flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleUndo}
+            disabled={undoStack.length === 0}
+            className="text-gray-400 hover:text-white"
+          >
+            <Undo className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleRedo}
+            disabled={redoStack.length === 0}
+            className="text-gray-400 hover:text-white"
+          >
+            <Redo className="h-4 w-4" />
+          </Button>
+          <span className="text-gray-400">|</span>
+          <span className="text-sm text-gray-400">{zoomLevel}%</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleFitToScreen}
+            className="text-gray-400 hover:text-white"
+          >
+            <ExpandIcon className="h-4 w-4" />
+          </Button>
+        </div>
+        
+        <div className="flex items-center space-x-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onShowTutorial}
+          >
+            <HelpCircle className="mr-1 h-4 w-4" />
+            Tutorial
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShow3D(!show3D)}
+            className={show3D ? "bg-radiant-primary text-white" : ""}
+          >
+            <Box className="mr-1 h-4 w-4" />
+            3D View
+          </Button>
+        </div>
+      </div>
+
+      {/* Canvas Area */}
+      <div className="flex-1 flex">
+        <div className="flex-1 bg-gray-900 flex items-center justify-center p-8 relative">
+          {currentImage ? (
+            <div className="relative max-w-4xl max-h-full">
+              <canvas
+                ref={canvasRef}
+                className="rounded-lg shadow-2xl bg-white"
+                width={800}
+                height={600}
+              />
+              
+              {/* Canvas Tools */}
+              <div className="absolute top-4 left-4 bg-dark-surface bg-opacity-90 rounded-lg p-2 space-y-2">
+                <Button
+                  size="sm"
+                  onClick={() => handleToolSelect('move')}
+                  className={`w-10 h-10 p-0 ${
+                    selectedTool === 'move' 
+                      ? 'bg-radiant-primary text-white' 
+                      : 'bg-dark-border text-white hover:bg-gray-600'
+                  }`}
+                >
+                  <Move className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => handleToolSelect('brush')}
+                  className={`w-10 h-10 p-0 ${
+                    selectedTool === 'brush' 
+                      ? 'bg-radiant-primary text-white' 
+                      : 'bg-dark-border text-white hover:bg-gray-600'
+                  }`}
+                >
+                  <PaintbrushVertical className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => handleToolSelect('eraser')}
+                  className={`w-10 h-10 p-0 ${
+                    selectedTool === 'eraser' 
+                      ? 'bg-radiant-primary text-white' 
+                      : 'bg-dark-border text-white hover:bg-gray-600'
+                  }`}
+                >
+                  <Eraser className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {/* Effect Animation Overlay */}
+              <div className="absolute inset-0 pointer-events-none effect-overlay">
+                {activeEffects.map((effect) => (
+                  <div key={effect.id}>
+                    {effect.type === 'particle' && (
+                      <>
+                        <div 
+                          className="absolute w-2 h-2 bg-yellow-400 rounded-full sparkle-animation"
+                          style={{ 
+                            top: '10%', 
+                            right: '15%',
+                            opacity: effect.properties.opacity / 100,
+                            animationDelay: '0s'
+                          }}
+                        />
+                        <div 
+                          className="absolute w-1 h-1 bg-yellow-300 rounded-full sparkle-animation"
+                          style={{ 
+                            top: '20%', 
+                            right: '25%',
+                            opacity: effect.properties.opacity / 100,
+                            animationDelay: '0.5s'
+                          }}
+                        />
+                        <div 
+                          className="absolute w-1.5 h-1.5 bg-yellow-500 rounded-full sparkle-animation"
+                          style={{ 
+                            top: '15%', 
+                            right: '35%',
+                            opacity: effect.properties.opacity / 100,
+                            animationDelay: '1s'
+                          }}
+                        />
+                      </>
+                    )}
+                    {effect.type === 'glow' && (
+                      <div 
+                        className="absolute inset-0 rounded-lg"
+                        style={{
+                          background: `radial-gradient(circle, ${effect.properties.color || '#b3e5fc'}33 0%, transparent 70%)`,
+                          opacity: effect.properties.opacity / 100,
+                        }}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="text-center text-gray-400">
+              <div className="w-32 h-32 mx-auto mb-6 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center">
+                <PaintbrushVertical className="h-16 w-16" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">No Image Selected</h3>
+              <p className="text-sm">Upload an image or choose a sample photo to get started</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

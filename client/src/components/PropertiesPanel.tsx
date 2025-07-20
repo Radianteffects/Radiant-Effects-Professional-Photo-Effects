@@ -1,0 +1,453 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Slider } from "@/components/ui/slider";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload } from "lucide-react";
+import type { EffectData, ExportSettings } from "@shared/schema";
+
+interface PropertiesPanelProps {
+  activeEffects: EffectData[];
+  onEffectUpdate: (effectId: string, properties: Partial<EffectData['properties']>) => void;
+  onEffectRemove: (effectId: string) => void;
+  currentImage: string | null;
+  onExport: () => void;
+  exportLoading: boolean;
+}
+
+export default function PropertiesPanel({
+  activeEffects,
+  onEffectUpdate,
+  onEffectRemove,
+  currentImage,
+  onExport,
+  exportLoading,
+}: PropertiesPanelProps) {
+  const [exportFormat, setExportFormat] = useState<'jpg' | 'png' | 'webp'>('jpg');
+  const [exportQuality, setExportQuality] = useState(90);
+  const [exportSize, setExportSize] = useState('original');
+  const [selectedModel, setSelectedModel] = useState(1);
+
+  const currentEffect = activeEffects[activeEffects.length - 1];
+
+  const handleIntensityChange = (effectId: string, value: number[]) => {
+    onEffectUpdate(effectId, { intensity: value[0] });
+  };
+
+  const handleOpacityChange = (effectId: string, value: number[]) => {
+    onEffectUpdate(effectId, { opacity: value[0] });
+  };
+
+  const handleSizeChange = (effectId: string, value: number[]) => {
+    onEffectUpdate(effectId, { size: value[0] });
+  };
+
+  const handleSpeedChange = (effectId: string, value: number[]) => {
+    onEffectUpdate(effectId, { speed: value[0] });
+  };
+
+  const handleCustomPropertyChange = (effectId: string, property: string, value: number[]) => {
+    onEffectUpdate(effectId, { [property]: value[0] });
+  };
+
+  const quickEffects = [
+    { id: 'auto-enhance', name: 'Auto Enhance', icon: '🎨', color: 'bg-blue-500' },
+    { id: 'vintage', name: 'Vintage', icon: '📷', color: 'bg-amber-500' },
+    { id: 'glamour', name: 'Glamour', icon: '⭐', color: 'bg-pink-500' },
+    { id: 'dreamy', name: 'Dreamy', icon: '☁️', color: 'bg-purple-500' },
+    { id: 'pop-art', name: 'Pop Art', icon: '🎭', color: 'bg-red-500' },
+    { id: 'cyberpunk', name: 'Cyberpunk', icon: '🌃', color: 'bg-cyan-500' },
+  ];
+
+  const exportSizes = [
+    { value: 'original', label: 'Original Size' },
+    { value: 'instagram-square', label: 'Instagram Square (1080x1080)' },
+    { value: 'instagram-story', label: 'Instagram Story (1080x1920)' },
+    { value: 'facebook-post', label: 'Facebook Post (1200x630)' },
+    { value: 'twitter-header', label: 'Twitter Header (1500x500)' },
+    { value: 'custom', label: 'Custom Size' },
+  ];
+
+  const getSizeLabel = (size: number) => {
+    if (size < 50) return 'Small';
+    if (size > 150) return 'Large';
+    return 'Medium';
+  };
+
+  const getSpeedLabel = (speed: number) => {
+    if (speed < 4) return 'Slow';
+    if (speed > 6) return 'Fast';
+    return 'Normal';
+  };
+
+  return (
+    <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto">
+      {/* Quick Effects */}
+      <div className="p-6 border-b border-dark-border">
+        <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Bolt className="mr-2 text-radiant-accent" />
+          Quick Effects
+        </h3>
+        <div className="grid grid-cols-3 gap-2">
+          {quickEffects.map((effect) => (
+            <Button
+              key={effect.id}
+              variant="outline"
+              className={`${effect.color} hover:opacity-80 p-2 h-auto flex flex-col items-center border-none text-white`}
+            >
+              <span className="text-lg mb-1">{effect.icon}</span>
+              <span className="text-xs font-medium">{effect.name}</span>
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Effect Controls */}
+      <div className="p-6 border-b border-dark-border">
+        <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <SlidersHorizontal className="mr-2 text-radiant-primary" />
+          Effect Properties
+        </h3>
+        
+        {currentEffect ? (
+          <>
+            {/* Current Effect */}
+            <Card className="mb-4 p-3 bg-dark-bg border-dark-border">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium">{currentEffect.name}</span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onEffectRemove(currentEffect.id)}
+                  className="text-gray-400 hover:text-white p-1 h-auto"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            </Card>
+
+            {/* Intensity Slider */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium mb-2">Intensity</label>
+              <Slider
+                value={[currentEffect.properties.intensity]}
+                onValueChange={(value) => handleIntensityChange(currentEffect.id, value)}
+                max={100}
+                min={0}
+                step={1}
+                className="mb-2"
+              />
+              <div className="flex justify-between text-xs text-gray-400">
+                <span>0%</span>
+                <span>{currentEffect.properties.intensity}%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            {/* Opacity Slider */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium mb-2">Opacity</label>
+              <Slider
+                value={[currentEffect.properties.opacity]}
+                onValueChange={(value) => handleOpacityChange(currentEffect.id, value)}
+                max={100}
+                min={0}
+                step={1}
+                className="mb-2"
+              />
+              <div className="flex justify-between text-xs text-gray-400">
+                <span>0%</span>
+                <span>{currentEffect.properties.opacity}%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            {/* Size Slider */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium mb-2">Size</label>
+              <Slider
+                value={[currentEffect.properties.size]}
+                onValueChange={(value) => handleSizeChange(currentEffect.id, value)}
+                max={200}
+                min={10}
+                step={1}
+                className="mb-2"
+              />
+              <div className="flex justify-between text-xs text-gray-400">
+                <span>Small</span>
+                <span>{getSizeLabel(currentEffect.properties.size)}</span>
+                <span>Large</span>
+              </div>
+            </div>
+
+            {/* Speed Control (for animated effects) */}
+            {currentEffect.properties.speed !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Animation Speed</label>
+                <Slider
+                  value={[currentEffect.properties.speed]}
+                  onValueChange={(value) => handleSpeedChange(currentEffect.id, value)}
+                  max={10}
+                  min={1}
+                  step={1}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Slow</span>
+                  <span>{getSpeedLabel(currentEffect.properties.speed)}</span>
+                  <span>Fast</span>
+                </div>
+              </div>
+            )}
+
+            {/* Advanced Controls */}
+            {currentEffect.properties.blur !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Blur Amount</label>
+                <Slider
+                  value={[currentEffect.properties.blur]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'blur', value)}
+                  max={25}
+                  min={0}
+                  step={1}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>0px</span>
+                  <span>{currentEffect.properties.blur}px</span>
+                  <span>25px</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.warmth !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Color Temperature</label>
+                <Slider
+                  value={[currentEffect.properties.warmth]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'warmth', value)}
+                  max={150}
+                  min={50}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Cool</span>
+                  <span>{currentEffect.properties.warmth}%</span>
+                  <span>Warm</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.frequency !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Effect Frequency</label>
+                <Slider
+                  value={[currentEffect.properties.frequency]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'frequency', value)}
+                  max={20}
+                  min={1}
+                  step={1}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>1Hz</span>
+                  <span>{currentEffect.properties.frequency}Hz</span>
+                  <span>20Hz</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.chaos !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Chaos Level</label>
+                <Slider
+                  value={[currentEffect.properties.chaos]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'chaos', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Calm</span>
+                  <span>{currentEffect.properties.chaos}%</span>
+                  <span>Wild</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.coverage !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Coverage Area</label>
+                <Slider
+                  value={[currentEffect.properties.coverage]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'coverage', value)}
+                  max={100}
+                  min={10}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Partial</span>
+                  <span>{currentEffect.properties.coverage}%</span>
+                  <span>Full</span>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="text-center text-gray-400 py-8">
+            <SlidersHorizontal className="h-12 w-12 mx-auto mb-4 opacity-50" />
+            <p className="text-sm">Select an effect to adjust properties</p>
+          </div>
+        )}
+      </div>
+
+      {/* 3D Model Viewer */}
+      <div className="p-6 border-b border-dark-border">
+        <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Box className="mr-2 text-radiant-secondary" />
+          3D Models
+        </h3>
+        
+        {/* 3D Model Preview */}
+        <Card className="bg-dark-bg rounded-lg p-4 mb-4 border-dark-border">
+          <div className="w-full h-32 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center mb-3">
+            <div className="text-4xl">🕺</div>
+          </div>
+          <div className="text-center">
+            <p className="text-sm font-medium mb-1">Dancing Model {selectedModel}</p>
+            <p className="text-xs text-gray-400">Ready for shirt graphics</p>
+          </div>
+        </Card>
+
+        {/* Model Selection */}
+        <div className="grid grid-cols-3 gap-2 mb-4">
+          {[1, 2, 3].map((modelId) => (
+            <Button
+              key={modelId}
+              onClick={() => setSelectedModel(modelId)}
+              className={`p-2 h-auto flex flex-col border-2 ${
+                selectedModel === modelId 
+                  ? 'border-radiant-primary bg-radiant-primary/10' 
+                  : 'border-dark-border bg-dark-bg hover:bg-gray-800'
+              }`}
+            >
+              <div className="w-full h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded flex items-center justify-center mb-1">
+                <span className="text-white">🕺</span>
+              </div>
+              <span className="text-xs">Model {modelId}</span>
+            </Button>
+          ))}
+        </div>
+
+        {/* Shirt Graphics Upload */}
+        <Card className="border-2 border-dashed border-dark-border rounded-lg p-4 text-center">
+          <Shirt className="h-8 w-8 text-radiant-accent mx-auto mb-2" />
+          <p className="text-sm mb-2">Upload Shirt Graphics</p>
+          <Button size="sm" className="bg-radiant-accent hover:bg-yellow-500 text-black">
+            <Upload className="mr-1 h-4 w-4" />
+            Choose File
+          </Button>
+        </Card>
+      </div>
+
+      {/* Export Options */}
+      <div className="p-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Download className="mr-2 text-green-400" />
+          Export
+        </h3>
+        
+        <div className="space-y-4">
+          {/* Export Size Selection */}
+          <div>
+            <label className="block text-sm font-medium mb-2">Export Size</label>
+            <Select value={exportSize} onValueChange={setExportSize}>
+              <SelectTrigger className="w-full bg-dark-bg border-dark-border">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {exportSizes.map((size) => (
+                  <SelectItem key={size.value} value={size.value}>
+                    {size.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Export Format */}
+          <div>
+            <label className="block text-sm font-medium mb-2">Format</label>
+            <div className="grid grid-cols-3 gap-2">
+              <Button
+                variant={exportFormat === 'jpg' ? 'default' : 'outline'}
+                onClick={() => setExportFormat('jpg')}
+                className={exportFormat === 'jpg' ? 'bg-radiant-primary' : 'bg-dark-bg'}
+                size="sm"
+              >
+                JPG
+              </Button>
+              <Button
+                variant={exportFormat === 'png' ? 'default' : 'outline'}
+                onClick={() => setExportFormat('png')}
+                className={exportFormat === 'png' ? 'bg-radiant-primary' : 'bg-dark-bg'}
+                size="sm"
+              >
+                PNG
+              </Button>
+              <Button
+                variant={exportFormat === 'webp' ? 'default' : 'outline'}
+                onClick={() => setExportFormat('webp')}
+                className={exportFormat === 'webp' ? 'bg-radiant-primary' : 'bg-dark-bg'}
+                size="sm"
+              >
+                WebP
+              </Button>
+            </div>
+          </div>
+
+          {/* Quality Slider */}
+          <div>
+            <label className="block text-sm font-medium mb-2">Quality</label>
+            <Slider
+              value={[exportQuality]}
+              onValueChange={(value) => setExportQuality(value[0])}
+              max={100}
+              min={50}
+              step={5}
+              className="mb-2"
+            />
+            <div className="flex justify-between text-xs text-gray-400">
+              <span>50%</span>
+              <span>{exportQuality}%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          {/* Export Buttons */}
+          <div className="space-y-2 pt-4">
+            <Button
+              onClick={onExport}
+              disabled={!currentImage || exportLoading}
+              className="w-full bg-radiant-primary hover:bg-blue-600"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              {exportLoading ? 'Exporting...' : 'Export Image'}
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full bg-radiant-secondary hover:bg-purple-600 text-white border-radiant-secondary"
+              disabled={!currentImage}
+            >
+              <Share className="mr-2 h-4 w-4" />
+              Share to Social
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

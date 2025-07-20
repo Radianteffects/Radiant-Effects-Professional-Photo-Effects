@@ -1,0 +1,103 @@
+# Radiant Effects - Photo Effects Application
+
+## Overview
+
+Radiant Effects is a full-stack photo editing application built with React and Express.js that allows users to apply professional visual effects to their photos. The application features a modern UI with drag-and-drop functionality, real-time effect previews, and export capabilities for social media platforms.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+The application follows a monorepo structure with clear separation between client and server code:
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Styling**: TailwindCSS with shadcn/ui component library
+- **State Management**: TanStack Query for server state, React hooks for local state
+- **Routing**: Wouter for lightweight client-side routing
+- **Canvas Rendering**: HTML5 Canvas API for image manipulation and effect application
+- **3D Graphics**: Three.js with React Three Fiber for 3D model previews
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript
+- **Database**: PostgreSQL with Drizzle ORM
+- **Storage**: In-memory storage with interface for future database integration
+- **Image Processing**: Sharp for server-side image optimization
+- **File Uploads**: Multer for handling multipart form data
+
+### Build System
+- **Frontend**: Vite for development and building
+- **Backend**: esbuild for production bundling
+- **TypeScript**: Shared types between client and server via `shared/` directory
+
+## Key Components
+
+### Core Features
+1. **Image Upload & Management**: File upload with validation, sample photo gallery
+2. **Effect System**: Modular effect templates (winter, lighting, glitter categories)
+3. **Real-time Canvas Editing**: Live preview with undo/redo functionality
+4. **Export System**: Multiple format support (JPG, PNG, WebP) with quality settings
+5. **3D Preview**: T-shirt mockup visualization using Three.js
+
+### UI Components
+- **Effects Sidebar**: Browse and search effect templates by category
+- **Main Canvas**: Primary editing workspace with zoom and tool controls
+- **Properties Panel**: Real-time effect parameter adjustment (intensity, opacity, size, speed)
+- **Tutorial System**: First-time user onboarding modal
+- **Support Modal**: User engagement with PayPal integration
+
+### Data Models
+- **Projects**: Image projects with applied effects and export settings
+- **Effect Templates**: Pre-defined effect configurations organized by category
+- **Effect Data**: Applied effects with customizable properties
+
+## Data Flow
+
+1. **Image Loading**: Users upload images or select from sample gallery
+2. **Effect Application**: Effects are applied to canvas in real-time using WebGL/Canvas API
+3. **Property Adjustment**: Effect parameters are modified through UI controls and immediately reflected
+4. **Export Process**: Final image is processed server-side with Sharp for optimization
+5. **Project Persistence**: Project state is stored with Drizzle ORM (currently using in-memory storage)
+
+## External Dependencies
+
+### Payment Integration
+- **PayPal SDK**: Integrated for donation/support functionality with strict implementation requirements
+- **Critical Constraint**: PayPal code must remain unmodified to prevent integration failure
+
+### UI Framework
+- **Radix UI**: Headless components for accessibility and customization
+- **Lucide Icons**: Consistent iconography throughout the application
+- **Tailwind CSS**: Utility-first styling with custom color scheme
+
+### Image Processing
+- **Sharp**: Server-side image optimization and format conversion
+- **Canvas API**: Client-side real-time effect rendering
+- **Three.js**: 3D model rendering for product mockups
+
+## Deployment Strategy
+
+### Development Environment
+- **Vite Dev Server**: Hot module replacement for frontend development
+- **Express Server**: Backend API with middleware for logging and error handling
+- **Database**: PostgreSQL via Neon serverless (configured but using in-memory storage)
+
+### Production Build
+- **Frontend**: Static assets built with Vite and served by Express
+- **Backend**: Bundled with esbuild for Node.js runtime
+- **Environment Variables**: Database connection and PayPal credentials required
+
+### Database Configuration
+- **Drizzle ORM**: Configured for PostgreSQL with migrations support
+- **Schema**: Defined in `shared/schema.ts` for type safety across client/server
+- **Current State**: Using in-memory storage implementation, ready for PostgreSQL integration
+
+### API Structure
+- RESTful endpoints for projects, effect templates, and image operations
+- File upload handling with size limits and type validation
+- PayPal integration endpoints for payment processing
+- Error handling middleware for consistent API responses
+
+The application is designed for scalability with a clear separation of concerns, type safety throughout the stack, and a modular architecture that supports feature expansion.

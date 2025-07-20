@@ -1,0 +1,232 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import EffectsSidebar from "@/components/EffectsSidebar";
+import MainCanvas from "@/components/MainCanvas";
+import PropertiesPanel from "@/components/PropertiesPanel";
+import TutorialModal from "@/components/TutorialModal";
+import SupportModal from "@/components/SupportModal";
+import { WandSparkles, Plus, Download, Heart } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import type { EffectData, ExportSettings } from "@shared/schema";
+
+export default function Home() {
+  const [currentImage, setCurrentImage] = useState<string | null>(null);
+  const [activeEffects, setActiveEffects] = useState<EffectData[]>([]);
+  const [showTutorial, setShowTutorial] = useState(false);
+  const [showSupport, setShowSupport] = useState(false);
+  const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Check if this is the user's first visit
+  useEffect(() => {
+    const hasVisited = localStorage.getItem('radiant-effects-visited');
+    if (!hasVisited) {
+      setShowTutorial(true);
+      localStorage.setItem('radiant-effects-visited', 'true');
+    }
+  }, []);
+
+  // Fetch effect templates
+  const { data: effectTemplates = [] } = useQuery({
+    queryKey: ['/api/effect-templates'],
+  });
+
+  // Sample photos query
+  const { data: samplePhotos = [] } = useQuery({
+    queryKey: ['/api/sample-photos'],
+  });
+
+  // Export mutation
+  const exportMutation = useMutation({
+    mutationFn: async (exportData: { imageData: string, effects: EffectData[], exportSettings: ExportSettings }) => {
+      const response = await apiRequest('POST', '/api/export', exportData);
+      return response.json();
+    },
+    onSuccess: (data) => {
+      // Create download link
+      const link = document.createElement('a');
+      link.href = data.imageData;
+      link.download = `radiant-effects-export.${data.format}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      toast({
+        title: "Export Successful",
+        description: "Your image has been exported successfully!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Export Failed",
+        description: "There was an error exporting your image. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  // Create new project
+  const createProjectMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest('POST', '/api/projects', {
+        name: "New Project",
+        imageUrl: currentImage,
+        effects: activeEffects,
+        exportSettings: { format: 'jpg', quality: 90 },
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "New Project Created",
+        description: "Started a new project. Your work has been saved.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/projects'] });
+    }
+  });
+
+  const handleNewProject = () => {
+    setCurrentImage(null);
+    setActiveEffects([]);
+    setCurrentProject("Untitled Project");
+    createProjectMutation.mutate();
+  };
+
+  const handleExport = () => {
+    if (!currentImage) {
+      toast({
+        title: "No Image Selected",
+        description: "Please select or upload an image first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const exportSettings: ExportSettings = {
+      format: 'jpg',
+      quality: 90,
+    };
+
+    exportMutation.mutate({
+      imageData: currentImage,
+      effects: activeEffects,
+      exportSettings,
+    });
+  };
+
+  const handleImageSelect = (imageUrl: string) => {
+    setCurrentImage(imageUrl);
+    toast({
+      title: "Image Loaded",
+      description: "Ready to apply effects to your image!",
+    });
+  };
+
+  const handleEffectAdd = (effectData: EffectData) => {
+    setActiveEffects(prev => [...prev, effectData]);
+    toast({
+      title: "Effect Applied",
+      description: `${effectData.name} effect has been added to your image.`,
+    });
+  };
+
+  const handleEffectUpdate = (effectId: string, updatedProperties: Partial<EffectData['properties']>) => {
+    setActiveEffects(prev => 
+      prev.map(effect => 
+        effect.id === effectId 
+          ? { ...effect, properties: { ...effect.properties, ...updatedProperties } }
+          : effect
+      )
+    );
+  };
+
+  const handleEffectRemove = (effectId: string) => {
+    setActiveEffects(prev => prev.filter(effect => effect.id !== effectId));
+    toast({
+      title: "Effect Removed",
+      description: "Effect has been removed from your image.",
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-dark-bg text-gray-100 overflow-hidden">
+      {/* App Header */}
+      <header className="bg-dark-surface border-b border-dark-border px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-radiant-primary to-radiant-secondary rounded-lg flex items-center justify-center">
+              <WandSparkles className="text-white text-xl" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-white">Radiant Effects</h1>
+              <p className="text-xs text-gray-400">Professional Photo Effects</p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="flex items-center space-x-4">
+          <Button 
+            onClick={handleNewProject}
+            className="bg-radiant-primary hover:bg-blue-600"
+            disabled={createProjectMutation.isPending}
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            New Project
+          </Button>
+          <Button 
+            onClick={handleExport}
+            variant="outline"
+            disabled={exportMutation.isPending || !currentImage}
+          >
+            <Download className="mr-2 h-4 w-4" />
+            Export
+          </Button>
+          <Button 
+            onClick={() => setShowSupport(true)}
+            className="bg-radiant-accent hover:bg-yellow-500 text-black"
+          >
+            <Heart className="mr-2 h-4 w-4" />
+            Support ($2)
+          </Button>
+        </div>
+      </header>
+
+      <div className="flex h-[calc(100vh-73px)]">
+        <EffectsSidebar 
+          effectTemplates={effectTemplates}
+          samplePhotos={samplePhotos}
+          onImageSelect={handleImageSelect}
+          onEffectAdd={handleEffectAdd}
+        />
+        
+        <MainCanvas
+          currentImage={currentImage}
+          activeEffects={activeEffects}
+          onShowTutorial={() => setShowTutorial(true)}
+        />
+        
+        <PropertiesPanel
+          activeEffects={activeEffects}
+          onEffectUpdate={handleEffectUpdate}
+          onEffectRemove={handleEffectRemove}
+          currentImage={currentImage}
+          onExport={handleExport}
+          exportLoading={exportMutation.isPending}
+        />
+      </div>
+
+      <TutorialModal 
+        isOpen={showTutorial} 
+        onClose={() => setShowTutorial(false)} 
+      />
+      
+      <SupportModal 
+        isOpen={showSupport} 
+        onClose={() => setShowSupport(false)} 
+      />
+    </div>
+  );
+}
