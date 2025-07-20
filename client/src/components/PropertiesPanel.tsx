@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload } from "lucide-react";
+import ThreeDViewer from './ThreeDViewer';
 import type { EffectData, ExportSettings } from "@shared/schema";
 
 interface PropertiesPanelProps {
@@ -27,6 +28,8 @@ export default function PropertiesPanel({
   const [exportQuality, setExportQuality] = useState(90);
   const [exportSize, setExportSize] = useState('original');
   const [selectedModel, setSelectedModel] = useState(1);
+  const [shirtGraphic, setShirtGraphic] = useState<string | null>(null);
+  const [show3DViewer, setShow3DViewer] = useState(false);
 
   const currentEffect = activeEffects[activeEffects.length - 1];
 
@@ -48,6 +51,21 @@ export default function PropertiesPanel({
 
   const handleCustomPropertyChange = (effectId: string, property: string, value: number[]) => {
     onEffectUpdate(effectId, { [property]: value[0] });
+  };
+
+  const handleShirtGraphicUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setShirtGraphic(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const toggle3DViewer = () => {
+    setShow3DViewer(!show3DViewer);
   };
 
   const quickEffects = [
@@ -313,12 +331,34 @@ export default function PropertiesPanel({
         
         {/* 3D Model Preview */}
         <Card className="bg-dark-bg rounded-lg p-4 mb-4 border-dark-border">
-          <div className="w-full h-32 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center mb-3">
-            <div className="text-4xl">🕺</div>
-          </div>
+          {show3DViewer ? (
+            <div className="w-full h-48 rounded-lg overflow-hidden mb-3">
+              <ThreeDViewer modelId={selectedModel} shirtGraphic={shirtGraphic || undefined} />
+            </div>
+          ) : (
+            <div className="w-full h-32 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center mb-3 cursor-pointer"
+                 onClick={toggle3DViewer}>
+              <div className="text-center">
+                <div className="text-4xl mb-2">🕺</div>
+                <p className="text-xs text-gray-400">Click to view 3D model</p>
+              </div>
+            </div>
+          )}
           <div className="text-center">
             <p className="text-sm font-medium mb-1">Dancing Model {selectedModel}</p>
-            <p className="text-xs text-gray-400">Ready for shirt graphics</p>
+            <p className="text-xs text-gray-400">
+              {shirtGraphic ? 'With custom graphic' : 'Ready for shirt graphics'}
+            </p>
+            {show3DViewer && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={toggle3DViewer}
+                className="mt-2 text-xs border-dark-border hover:bg-gray-800"
+              >
+                Hide 3D Viewer
+              </Button>
+            )}
           </div>
         </Card>
 
@@ -346,10 +386,39 @@ export default function PropertiesPanel({
         <Card className="border-2 border-dashed border-dark-border rounded-lg p-4 text-center">
           <Shirt className="h-8 w-8 text-radiant-accent mx-auto mb-2" />
           <p className="text-sm mb-2">Upload Shirt Graphics</p>
-          <Button size="sm" className="bg-radiant-accent hover:bg-yellow-500 text-black">
-            <Upload className="mr-1 h-4 w-4" />
-            Choose File
-          </Button>
+          
+          <label className="block">
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleShirtGraphicUpload}
+              className="hidden"
+            />
+            <Button size="sm" className="bg-radiant-accent hover:bg-yellow-500 text-black cursor-pointer">
+              <Upload className="mr-1 h-4 w-4" />
+              {shirtGraphic ? 'Change Graphic' : 'Choose File'}
+            </Button>
+          </label>
+          
+          {shirtGraphic && (
+            <div className="mt-3">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-lg overflow-hidden bg-gray-700">
+                <img 
+                  src={shirtGraphic} 
+                  alt="Shirt graphic preview" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShirtGraphic(null)}
+                className="text-xs border-dark-border hover:bg-gray-800"
+              >
+                Remove
+              </Button>
+            </div>
+          )}
         </Card>
       </div>
 

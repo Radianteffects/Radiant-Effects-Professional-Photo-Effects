@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useOffline } from "@/hooks/use-offline";
 import EffectsSidebar from "@/components/EffectsSidebar";
 import MainCanvas from "@/components/MainCanvas";
 import PropertiesPanel from "@/components/PropertiesPanel";
 import TutorialModal from "@/components/TutorialModal";
 import SupportModal from "@/components/SupportModal";
-import { WandSparkles, Plus, Download, Heart } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { OfflineStorage } from "@/lib/offline-storage";
 import type { EffectData, ExportSettings } from "@shared/schema";
 
 export default function Home() {
@@ -18,6 +20,7 @@ export default function Home() {
   const [showSupport, setShowSupport] = useState(false);
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const { toast } = useToast();
+  const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
 
   // Check if this is the user's first visit
@@ -29,14 +32,65 @@ export default function Home() {
     }
   }, []);
 
-  // Fetch effect templates
+  // Handle offline/online status changes
+  useEffect(() => {
+    if (hasBeenOffline && isOnline) {
+      toast({
+        title: "Back Online!",
+        description: "Your work is automatically synced. All features are now available.",
+      });
+    } else if (isOffline) {
+      toast({
+        title: "Offline Mode",
+        description: "Effects and editing still work! Your projects are saved locally.",
+        variant: "default",
+      });
+    }
+  }, [isOnline, hasBeenOffline, toast]);
+
+  // Auto-save projects locally when offline
+  useEffect(() => {
+    if (currentImage || activeEffects.length > 0) {
+      const project = {
+        id: Date.now(),
+        name: currentProject,
+        imageUrl: currentImage,
+        effects: activeEffects,
+        exportSettings: { format: 'jpg' as const, quality: 90 },
+        timestamp: Date.now(),
+      };
+      OfflineStorage.saveProject(project);
+    }
+  }, [currentImage, activeEffects, currentProject]);
+
+  // Fetch effect templates with offline fallback
   const { data: effectTemplates = [] } = useQuery({
     queryKey: ['/api/effect-templates'],
+    queryFn: async () => {
+      if (isOffline) {
+        return OfflineStorage.getCachedEffectTemplates();
+      }
+      const response = await fetch('/api/effect-templates');
+      const data = await response.json();
+      OfflineStorage.cacheEffectTemplates(data);
+      return data;
+    },
+    staleTime: isOffline ? Infinity : 5 * 60 * 1000, // 5 minutes when online, never stale when offline
   });
 
-  // Sample photos query
+  // Sample photos query with offline fallback
   const { data: samplePhotos = [] } = useQuery({
     queryKey: ['/api/sample-photos'],
+    queryFn: async () => {
+      if (isOffline) {
+        return OfflineStorage.getCachedSamplePhotos();
+      }
+      const response = await fetch('/api/sample-photos');
+      const data = await response.json();
+      OfflineStorage.cacheSamplePhotos(data);
+      return data;
+    },
+    staleTime: isOffline ? Infinity : 5 * 60 * 1000,
   });
 
   // Export mutation
@@ -168,6 +222,26 @@ export default function Home() {
         </div>
         
         <div className="flex items-center space-x-4">
+          {/* Offline Status Indicator */}
+          <div className={`flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+            isOnline 
+              ? 'bg-green-900/20 text-green-400 border border-green-700/30' 
+              : 'bg-orange-900/20 text-orange-400 border border-orange-700/30'
+          }`}>
+            {isOnline ? (
+              <>
+                <Wifi className="w-3 h-3" />
+                <span>Online</span>
+              </>
+            ) : (
+              <>
+                <WifiOff className="w-3 h-3" />
+                <span>Offline Mode</span>
+                <HardDrive className="w-3 h-3" />
+              </>
+            )}
+          </div>
+
           <Button 
             onClick={handleNewProject}
             className="bg-radiant-primary hover:bg-blue-600"
@@ -180,6 +254,7 @@ export default function Home() {
             onClick={handleExport}
             variant="outline"
             disabled={exportMutation.isPending || !currentImage}
+            title={isOffline ? "Export works offline using local processing" : "Export image"}
           >
             <Download className="mr-2 h-4 w-4" />
             Export
@@ -187,6 +262,8 @@ export default function Home() {
           <Button 
             onClick={() => setShowSupport(true)}
             className="bg-radiant-accent hover:bg-yellow-500 text-black"
+            disabled={isOffline}
+            title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects"}
           >
             <Heart className="mr-2 h-4 w-4" />
             Support ($2)

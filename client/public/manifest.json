@@ -1,0 +1,102 @@
+{
+  "name": "Radiant Effects - Professional Photo Editor",
+  "short_name": "Radiant Effects",
+  "description": "Professional photo editing app with seasonal effects, 3D model viewer, and offline capabilities. Apply stunning winter, lighting, and glitter effects to your photos.",
+  "version": "1.0.0",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6366f1",
+  "background_color": "#1a1a2e",
+  "categories": ["photo", "graphics", "utilities", "productivity"],
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192' fill='%23ffffff'%3E%3Crect width='192' height='192' rx='24' fill='%236366f1'/%3E%3Cpath d='M96 48L120 72L96 96L72 72L96 48Z' fill='%23fbbf24'/%3E%3Cpath d='M96 96L120 120L96 144L72 120L96 96Z' fill='%23f59e0b'/%3E%3Cpath d='M48 96L72 72L96 96L72 120L48 96Z' fill='%23fbbf24'/%3E%3Cpath d='M144 96L120 72L96 96L120 120L144 96Z' fill='%23fbbf24'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%23ffffff'%3E%3Crect width='512' height='512' rx='64' fill='%236366f1'/%3E%3Cpath d='M256 128L320 192L256 256L192 192L256 128Z' fill='%23fbbf24'/%3E%3Cpath d='M256 256L320 320L256 384L192 320L256 256Z' fill='%23f59e0b'/%3E%3Cpath d='M128 256L192 192L256 256L192 320L128 256Z' fill='%23fbbf24'/%3E%3Cpath d='M384 256L320 192L256 256L320 320L384 256Z' fill='%23fbbf24'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Project",
+      "short_name": "New",
+      "description": "Start a new photo editing project",
+      "url": "/?action=new",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M12 2v20M2 12h20'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "3D Models",
+      "short_name": "3D",
+      "description": "View and customize 3D dancing models",
+      "url": "/?view=3d",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720' fill='%23ffffff'%3E%3Crect width='540' height='720' fill='%231a1a2e'/%3E%3Ctext x='270' y='360' text-anchor='middle' fill='white' font-size='24'%3ERadiant Effects Screenshot%3C/text%3E%3C/svg%3E",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "Main editing interface with effects sidebar"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 540' fill='%23ffffff'%3E%3Crect width='720' height='540' fill='%231a1a2e'/%3E%3Ctext x='360' y='270' text-anchor='middle' fill='white' font-size='20'%3E3D Model Viewer%3C/text%3E%3C/svg%3E",
+      "sizes": "720x540",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "3D dancing model with shirt graphics"
+    }
+  ],
+  "features": [
+    "Professional photo effects",
+    "3D model viewer with shirt graphics",
+    "Offline functionality",
+    "Real-time effect preview",
+    "Multiple export formats",
+    "Social media optimization"
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 360
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "file_handlers": [
+    {
+      "action": "/?handle=image",
+      "accept": {
+        "image/*": [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"]
+      },
+      "launch_type": "single-client"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+radianteffects",
+      "url": "/?protocol=%s"
+    }
+  ]
+}
