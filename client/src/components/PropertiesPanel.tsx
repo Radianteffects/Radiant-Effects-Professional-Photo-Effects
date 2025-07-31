@@ -5,6 +5,7 @@ import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload } from "lucide-react";
 import ThreeDViewer from './ThreeDViewer';
+import FBXViewer from './FBXViewer';
 import type { EffectData, ExportSettings } from "@shared/schema";
 
 interface PropertiesPanelProps {
@@ -30,6 +31,7 @@ export default function PropertiesPanel({
   const [selectedModel, setSelectedModel] = useState(1);
   const [shirtGraphic, setShirtGraphic] = useState<string | null>(null);
   const [show3DViewer, setShow3DViewer] = useState(false);
+  const [viewerType, setViewerType] = useState<'css' | 'fbx'>('fbx');
 
   const currentEffect = activeEffects[activeEffects.length - 1];
 
@@ -328,36 +330,79 @@ export default function PropertiesPanel({
           <Box className="mr-2 text-radiant-secondary" />
           3D Models
         </h3>
+
+        {/* Viewer Type Selection */}
+        <div className="flex items-center space-x-2 mb-4">
+          <Button
+            size="sm"
+            variant={viewerType === 'fbx' ? 'default' : 'outline'}
+            onClick={() => setViewerType('fbx')}
+            className="text-xs"
+          >
+            FBX Models
+          </Button>
+          <Button
+            size="sm"
+            variant={viewerType === 'css' ? 'default' : 'outline'}
+            onClick={() => setViewerType('css')}
+            className="text-xs"
+          >
+            CSS Models
+          </Button>
+        </div>
         
         {/* 3D Model Preview */}
         <Card className="bg-dark-bg rounded-lg p-4 mb-4 border-dark-border">
           {show3DViewer ? (
-            <div className="w-full h-48 rounded-lg overflow-hidden mb-3">
-              <ThreeDViewer modelId={selectedModel} shirtGraphic={shirtGraphic || undefined} />
+            <div className="w-full h-64 rounded-lg overflow-hidden mb-3">
+              {viewerType === 'fbx' ? (
+                <FBXViewer 
+                  modelId={selectedModel} 
+                  shirtGraphic={shirtGraphic || undefined}
+                  onModelChange={setSelectedModel}
+                />
+              ) : (
+                <ThreeDViewer 
+                  modelId={selectedModel} 
+                  shirtGraphic={shirtGraphic || undefined}
+                  onModelChange={setSelectedModel}
+                />
+              )}
             </div>
           ) : (
-            <div className="w-full h-32 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center mb-3 cursor-pointer"
+            <div className="w-full h-32 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded-lg flex items-center justify-center mb-3 cursor-pointer"
                  onClick={toggle3DViewer}>
               <div className="text-center">
                 <div className="text-4xl mb-2">🕺</div>
-                <p className="text-xs text-gray-400">Click to view 3D model</p>
+                <p className="text-sm font-medium text-white mb-1">
+                  {viewerType === 'fbx' ? 'Professional 3D Models' : 'CSS-Based Models'}
+                </p>
+                <p className="text-xs text-gray-300">Click to activate 3D viewer</p>
               </div>
             </div>
           )}
           <div className="text-center">
-            <p className="text-sm font-medium mb-1">Dancing Model {selectedModel}</p>
+            <p className="text-sm font-medium mb-1">
+              {viewerType === 'fbx' ? 'WebGL Dancer' : 'CSS Dancer'} {selectedModel}
+            </p>
             <p className="text-xs text-gray-400">
-              {shirtGraphic ? 'With custom graphic' : 'Ready for shirt graphics'}
+              {shirtGraphic ? 'With custom shirt graphic' : 'Ready for shirt graphics'}
             </p>
             {show3DViewer && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={toggle3DViewer}
-                className="mt-2 text-xs border-dark-border hover:bg-gray-800"
-              >
-                Hide 3D Viewer
-              </Button>
+              <div className="flex items-center justify-center space-x-2 mt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={toggle3DViewer}
+                  className="text-xs border-dark-border hover:bg-gray-800"
+                >
+                  Hide Viewer
+                </Button>
+                <div className="text-xs text-green-400 flex items-center">
+                  <div className="w-2 h-2 bg-green-400 rounded-full mr-1 animate-pulse"></div>
+                  {viewerType === 'fbx' ? 'WebGL Active' : 'CSS Active'}
+                </div>
+              </div>
             )}
           </div>
         </Card>
