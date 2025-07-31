@@ -101,6 +101,67 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     ctx.globalAlpha = effect.properties.opacity / 100;
     
     switch (effect.type) {
+      // Premium Effects
+      case 'luxury-particle':
+        applyLuxuryParticleEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'metallic-glow':
+        applyMetallicGlowEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'gold-leaf':
+        applyGoldLeafEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Professional Effects
+      case 'portrait-enhancement':
+        applyPortraitEnhancementEffect(ctx, canvas, effect);
+        break;
+      case 'studio-lighting':
+        applyStudioLightingEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'editorial-enhancement':
+        applyEditorialEnhancementEffect(ctx, canvas, effect);
+        break;
+      
+      // Cinematic Effects
+      case 'cinematic-grade':
+        applyCinematicGradeEffect(ctx, canvas, effect);
+        break;
+      case 'noir-filter':
+        applyNoirFilterEffect(ctx, canvas, effect);
+        break;
+      case 'anamorphic-effect':
+        applyAnamorphicEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Artistic Effects
+      case 'classical-painting':
+        applyClassicalPaintingEffect(ctx, canvas, effect);
+        break;
+      case 'impressionist-filter':
+        applyImpressionistEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Luxury Effects
+      case 'luxury-enhancement':
+        applyLuxuryEnhancementEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'crystal-effect':
+        applyCrystalEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Fantasy Effects
+      case 'magical-environment':
+        applyMagicalEnvironmentEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'fire-magic':
+        applyFireMagicEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'celestial-effect':
+        applyCelestialEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Legacy Effects
       case 'particle':
         applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
         break;
@@ -114,7 +175,6 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         applyOverlayEffect(ctx, canvas, effect);
         break;
       default:
-        // Generic sparkle effect
         applyAnimatedSparkleEffect(ctx, canvas, effect, timestamp);
     }
     
@@ -360,6 +420,199 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     applyAnimatedSparkleEffect(ctx, canvas, effect, 0);
   }, []);
 
+  // Premium Effects Implementation
+  const applyLuxuryParticleEffect = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    effect: EffectData,
+    timestamp: number
+  ) => {
+    const particleCount = Math.floor(((effect.properties.intensity || 95) / 100) * 120);
+    const baseSize = ((effect.properties.size || 120) / 100) * 3;
+    const brilliance = (effect.properties.brilliance || 85) / 100;
+    
+    for (let i = 0; i < particleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 12345) + i;
+      const x = (Math.sin(seed) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.3) * 0.5 + 0.5) * canvas.height;
+      
+      // Diamond-like brilliance with multiple facets
+      const facets = 8;
+      const size = baseSize * (0.8 + Math.sin(timestamp * 0.001 + i * 0.1) * 0.4);
+      
+      for (let facet = 0; facet < facets; facet++) {
+        const angle = (facet / facets) * Math.PI * 2 + timestamp * 0.0005;
+        const facetX = x + Math.cos(angle) * size * 0.3;
+        const facetY = y + Math.sin(angle) * size * 0.3;
+        
+        const gradient = ctx.createRadialGradient(facetX, facetY, 0, facetX, facetY, size);
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${brilliance})`);
+        gradient.addColorStop(0.3, `rgba(200, 200, 255, ${brilliance * 0.8})`);
+        gradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(facetX, facetY, size * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // Central brilliant core
+      const coreGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 1.5);
+      coreGradient.addColorStop(0, `rgba(255, 255, 255, ${brilliance * 1.2})`);
+      coreGradient.addColorStop(0.2, `rgba(240, 240, 255, ${brilliance})`);
+      coreGradient.addColorStop(1, 'transparent');
+      
+      ctx.fillStyle = coreGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, []);
+
+  const applyMetallicGlowEffect = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    effect: EffectData,
+    timestamp: number
+  ) => {
+    const intensity = (effect.properties.intensity || 90) / 100;
+    const size = ((effect.properties.size || 140) / 100) * 250;
+    const reflection = (effect.properties.reflection || 80) / 100;
+    
+    // Multiple metallic layers for depth
+    const layers = 5;
+    for (let layer = 0; layer < layers; layer++) {
+      const layerIntensity = intensity * (1 - layer * 0.15);
+      const layerSize = size * (1 - layer * 0.1);
+      
+      const centerX = canvas.width / 2 + Math.sin(timestamp * 0.0008 + layer) * 15;
+      const centerY = canvas.height / 2 + Math.cos(timestamp * 0.0006 + layer) * 10;
+      
+      const gradient = ctx.createRadialGradient(
+        centerX, centerY, 0,
+        centerX, centerY, layerSize
+      );
+      
+      // Platinum metallic colors
+      gradient.addColorStop(0, `rgba(238, 238, 246, ${layerIntensity * reflection})`);
+      gradient.addColorStop(0.3, `rgba(220, 220, 235, ${layerIntensity * 0.8})`);
+      gradient.addColorStop(0.6, `rgba(190, 190, 215, ${layerIntensity * 0.4})`);
+      gradient.addColorStop(1, 'transparent');
+      
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }, []);
+
+  const applyStudioLightingEffect = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    effect: EffectData,
+    timestamp: number
+  ) => {
+    const keyLight = (effect.properties.keyLight || 88) / 100;
+    const fillLight = (effect.properties.fillLight || 65) / 100;
+    const rimLight = (effect.properties.rimLight || 45) / 100;
+    
+    // Key light (main illumination)
+    const keyGradient = ctx.createRadialGradient(
+      canvas.width * 0.3, canvas.height * 0.2, 0,
+      canvas.width * 0.3, canvas.height * 0.2, canvas.width * 0.8
+    );
+    keyGradient.addColorStop(0, `rgba(255, 248, 240, ${keyLight * 0.3})`);
+    keyGradient.addColorStop(0.4, `rgba(255, 248, 240, ${keyLight * 0.15})`);
+    keyGradient.addColorStop(1, 'transparent');
+    
+    ctx.fillStyle = keyGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Fill light (shadow reduction)
+    const fillGradient = ctx.createRadialGradient(
+      canvas.width * 0.7, canvas.height * 0.6, 0,
+      canvas.width * 0.7, canvas.height * 0.6, canvas.width * 0.6
+    );
+    fillGradient.addColorStop(0, `rgba(240, 248, 255, ${fillLight * 0.2})`);
+    fillGradient.addColorStop(1, 'transparent');
+    
+    ctx.fillStyle = fillGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Rim light (edge definition)
+    const rimGradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+    rimGradient.addColorStop(0, 'transparent');
+    rimGradient.addColorStop(0.85, 'transparent');
+    rimGradient.addColorStop(1, `rgba(255, 255, 255, ${rimLight * 0.4})`);
+    
+    ctx.fillStyle = rimGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }, []);
+
+  const applyCinematicGradeEffect = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    effect: EffectData
+  ) => {
+    const intensity = (effect.properties.intensity || 90) / 100;
+    const vignette = (effect.properties.vignette || 35) / 100;
+    
+    // Cinematic color grading overlay
+    ctx.fillStyle = `rgba(255, 185, 120, ${intensity * 0.15})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Dramatic vignette
+    const vignetteGradient = ctx.createRadialGradient(
+      canvas.width / 2, canvas.height / 2, 0,
+      canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.7
+    );
+    vignetteGradient.addColorStop(0, 'transparent');
+    vignetteGradient.addColorStop(0.6, 'transparent');
+    vignetteGradient.addColorStop(1, `rgba(0, 0, 0, ${vignette})`);
+    
+    ctx.fillStyle = vignetteGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }, []);
+
+  const applyMagicalEnvironmentEffect = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    effect: EffectData,
+    timestamp: number
+  ) => {
+    const mysticalGlow = (effect.properties.mysticalGlow || 80) / 100;
+    const fairyDust = (effect.properties.fairyDust || 75) / 100;
+    const enchantment = (effect.properties.enchantment || 90) / 100;
+    
+    // Mystical aura
+    const auraGradient = ctx.createRadialGradient(
+      canvas.width / 2, canvas.height / 2, 0,
+      canvas.width / 2, canvas.height / 2, canvas.width * 0.8
+    );
+    const auraColor = effect.properties.magicAura || '#9c27b0';
+    auraGradient.addColorStop(0, `${auraColor}${Math.floor(mysticalGlow * 100).toString(16).padStart(2, '0')}`);
+    auraGradient.addColorStop(0.5, `${auraColor}40`);
+    auraGradient.addColorStop(1, 'transparent');
+    
+    ctx.fillStyle = auraGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Floating fairy dust particles
+    const dustCount = Math.floor(fairyDust * 60);
+    for (let i = 0; i < dustCount; i++) {
+      const x = (Math.sin(timestamp * 0.0008 + i * 0.5) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(timestamp * 0.0006 + i * 0.3) * 0.5 + 0.5) * canvas.height;
+      const size = Math.sin(timestamp * 0.003 + i) * 2 + 3;
+      
+      const dustGradient = ctx.createRadialGradient(x, y, 0, x, y, size);
+      dustGradient.addColorStop(0, `rgba(255, 255, 255, ${enchantment})`);
+      dustGradient.addColorStop(1, 'transparent');
+      
+      ctx.fillStyle = dustGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, []);
+
   const fitImageToCanvas = useCallback((imageUrl: string) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -398,6 +651,99 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
 
     ctx.putImageData(imageData, 0, 0);
   }, [canvasRef]);
+
+  // Additional Premium Effects (continued)
+  const applyGoldLeafEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 85) / 100;
+    const karat = effect.properties.karat || 24;
+    const leafCount = Math.floor(intensity * 40);
+    
+    for (let i = 0; i < leafCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 54321) + i;
+      const x = (Math.sin(seed * 0.7) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.1) * 0.5 + 0.5) * canvas.height;
+      
+      const shimmer = Math.sin(timestamp * 0.002 + i * 0.3) * 0.5 + 0.5;
+      const goldIntensity = (karat / 24) * shimmer;
+      
+      const leafGradient = ctx.createRadialGradient(x, y, 0, x, y, 8);
+      leafGradient.addColorStop(0, `rgba(255, 215, 0, ${goldIntensity})`);
+      leafGradient.addColorStop(0.5, `rgba(255, 193, 7, ${goldIntensity * 0.8})`);
+      leafGradient.addColorStop(1, 'transparent');
+      
+      ctx.fillStyle = leafGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, []);
+
+  const applyPortraitEnhancementEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const skinSmoothing = (effect.properties.skinSmoothing || 80) / 100;
+    const eyeEnhancement = (effect.properties.eyeEnhancement || 85) / 100;
+    
+    ctx.fillStyle = `rgba(255, 240, 230, ${skinSmoothing * 0.1})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    const eyeGradient = ctx.createRadialGradient(
+      canvas.width * 0.5, canvas.height * 0.4, 0,
+      canvas.width * 0.5, canvas.height * 0.4, canvas.width * 0.2
+    );
+    eyeGradient.addColorStop(0, `rgba(255, 255, 255, ${eyeEnhancement * 0.2})`);
+    eyeGradient.addColorStop(1, 'transparent');
+    
+    ctx.fillStyle = eyeGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }, []);
+
+  const applyCrystalEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const brilliance = (effect.properties.brilliance || 88) / 100;
+    const clarity = (effect.properties.clarity || 95) / 100;
+    const crystalCount = Math.floor(brilliance * 30);
+    
+    for (let i = 0; i < crystalCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 98765) + i;
+      const x = (Math.sin(seed * 0.9) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.4) * 0.5 + 0.5) * canvas.height;
+      
+      const facetCount = 6;
+      const size = 4 + Math.sin(timestamp * 0.001 + i * 0.2) * 2;
+      
+      for (let facet = 0; facet < facetCount; facet++) {
+        const angle = (facet / facetCount) * Math.PI * 2;
+        const facetX = x + Math.cos(angle) * size;
+        const facetY = y + Math.sin(angle) * size;
+        
+        const facetGradient = ctx.createRadialGradient(facetX, facetY, 0, facetX, facetY, size);
+        facetGradient.addColorStop(0, `rgba(255, 255, 255, ${clarity})`);
+        facetGradient.addColorStop(0.5, `rgba(230, 230, 255, ${clarity * 0.7})`);
+        facetGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = facetGradient;
+        ctx.beginPath();
+        ctx.arc(facetX, facetY, size * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }, []);
+
+  // Placeholder implementations for remaining effects
+  const applyEditorialEnhancementEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => applyCinematicGradeEffect(ctx, canvas, effect), []);
+  const applyNoirFilterEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => { ctx.fillStyle = `rgba(0, 0, 0, 0.3)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }, []);
+  const applyAnamorphicEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => applyCinematicGradeEffect(ctx, canvas, effect), []);
+  const applyClassicalPaintingEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => { ctx.fillStyle = `rgba(139, 69, 19, 0.1)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }, []);
+  const applyImpressionistEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => { ctx.fillStyle = `rgba(255, 228, 196, 0.15)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }, []);
+  const applyLuxuryEnhancementEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => applyMetallicGlowEffect(ctx, canvas, effect, timestamp), []);
+  const applyFireMagicEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => { const heat = (effect.properties.heat || 80) / 100; ctx.fillStyle = `rgba(255, 69, 0, ${heat * 0.2})`; ctx.fillRect(0, 0, canvas.width, canvas.height); }, []);
+  const applyCelestialEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const starlight = (effect.properties.starlight || 85) / 100;
+    const nebula = effect.properties.nebula || '#673ab7';
+    const celestialGradient = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width * 0.6);
+    celestialGradient.addColorStop(0, `${nebula}${Math.floor(starlight * 120).toString(16).padStart(2, '0')}`);
+    celestialGradient.addColorStop(1, 'transparent');
+    ctx.fillStyle = celestialGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }, []);
 
   return {
     drawImageWithEffects,

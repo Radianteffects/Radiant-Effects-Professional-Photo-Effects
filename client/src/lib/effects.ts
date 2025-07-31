@@ -1,61 +1,162 @@
 import type { EffectData } from "@shared/schema";
 
 export const effectCategories = {
-  winter: {
-    title: "Winter Collection",
-    icon: "❄️",
-    gradient: "from-blue-400 to-cyan-300"
+  premium: {
+    title: "Premium Collection",
+    icon: "💎",
+    gradient: "from-purple-600 via-pink-600 to-yellow-500"
   },
-  lighting: {
-    title: "Lighting Effects", 
+  professional: {
+    title: "Professional Studio", 
+    icon: "🎬",
+    gradient: "from-slate-900 via-purple-900 to-slate-900"
+  },
+  cinematic: {
+    title: "Cinematic",
+    icon: "🎭",
+    gradient: "from-orange-600 via-red-600 to-yellow-600"
+  },
+  artistic: {
+    title: "Artistic Masters",
+    icon: "🎨",
+    gradient: "from-indigo-600 via-blue-600 to-cyan-600"
+  },
+  luxury: {
+    title: "Luxury Collection",
     icon: "✨",
-    gradient: "from-orange-400 to-pink-400"
+    gradient: "from-yellow-600 via-yellow-500 to-amber-400"
   },
-  glitter: {
-    title: "Glitter & Stars",
-    icon: "⭐",
-    gradient: "from-yellow-400 to-yellow-600"
+  fantasy: {
+    title: "Fantasy Realm",
+    icon: "🔮",
+    gradient: "from-violet-600 via-purple-600 to-pink-600"
   }
 };
 
 export const quickEffectPresets = {
-  'auto-enhance': {
-    name: 'Auto Enhance',
+  'platinum-enhance': {
+    name: 'Platinum Enhance',
     effects: [
       {
-        type: 'filter',
-        properties: { intensity: 70, opacity: 85, brightness: 110, contrast: 120 }
+        type: 'professional-grade',
+        properties: { 
+          intensity: 85, 
+          opacity: 95, 
+          brightness: 115, 
+          contrast: 135,
+          saturation: 120,
+          sharpness: 110,
+          highlights: -15,
+          shadows: 25,
+          vibrance: 130
+        }
       }
     ]
   },
-  'vintage': {
-    name: 'Vintage',
+  'cinematic-gold': {
+    name: 'Cinematic Gold',
     effects: [
       {
-        type: 'filter', 
-        properties: { intensity: 80, opacity: 90, sepia: 60, vignette: 40 }
+        type: 'cinematic-filter', 
+        properties: { 
+          intensity: 90, 
+          opacity: 95, 
+          warmth: 85, 
+          vignette: 60,
+          filmGrain: 25,
+          colorGrading: 'golden-hour',
+          aspectRatio: 'anamorphic'
+        }
       }
     ]
   },
-  'glamour': {
-    name: 'Glamour',
+  'luxury-portrait': {
+    name: 'Luxury Portrait',
     effects: [
       {
-        type: 'glow',
-        properties: { intensity: 75, opacity: 80, size: 120, color: '#ffd700' }
+        type: 'portrait-pro',
+        properties: { 
+          intensity: 80, 
+          opacity: 90, 
+          skinSmoothing: 75, 
+          eyeEnhancement: 85,
+          teethWhitening: 60,
+          hairDefinition: 70,
+          makeup: 'natural'
+        }
       },
       {
-        type: 'particle',
-        properties: { intensity: 60, opacity: 70, size: 80, color: '#ffd700' }
+        type: 'luxury-glow',
+        properties: { 
+          intensity: 70, 
+          opacity: 85, 
+          size: 140, 
+          color: '#ffd700',
+          bloom: 45,
+          halo: 30
+        }
       }
     ]
   },
-  'dreamy': {
-    name: 'Dreamy',
+  'fantasy-magic': {
+    name: 'Fantasy Magic',
     effects: [
       {
-        type: 'glow',
-        properties: { intensity: 65, opacity: 75, size: 150, color: '#e1f5fe' }
+        type: 'magical-aura',
+        properties: { 
+          intensity: 85, 
+          opacity: 80, 
+          size: 160, 
+          color: '#9c27b0',
+          sparkleIntensity: 90,
+          mysticalGlow: 75,
+          particleCount: 120
+        }
+      },
+      {
+        type: 'enchanted-particles',
+        properties: { 
+          intensity: 75, 
+          opacity: 85, 
+          size: 95, 
+          speed: 7,
+          magicTrails: true,
+          colorShift: true
+        }
+      }
+    ]
+  },
+  'professional-studio': {
+    name: 'Professional Studio',
+    effects: [
+      {
+        type: 'studio-lighting',
+        properties: { 
+          intensity: 95, 
+          opacity: 100, 
+          keyLight: 85,
+          fillLight: 60,
+          rimLight: 40,
+          shadowDetail: 70,
+          colorTemperature: 5600
+        }
+      }
+    ]
+  },
+  'artistic-masterpiece': {
+    name: 'Artistic Masterpiece',
+    effects: [
+      {
+        type: 'artistic-filter',
+        properties: { 
+          intensity: 80, 
+          opacity: 90, 
+          style: 'renaissance',
+          brushStrokes: 65,
+          canvas: 'oil-painting',
+          colorDepth: 85,
+          textureOverlay: 40
+        }
       }
     ]
   }
