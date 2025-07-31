@@ -98,22 +98,40 @@ export default function EffectsSidebar({
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'winter': return '❄️';
-      case 'lighting': return '✨';
-      case 'glitter': return '⭐';
+      case 'premium': return '💎';
+      case 'professional': return '🎬';
+      case 'cinematic': return '🎭';
       case 'artistic': return '🎨';
+      case 'luxury': return '✨';
+      case 'fantasy': return '🔮';
+      case 'portrait': return '👤';
+      case 'enhancement': return '⚡';
       case 'vintage': return '📷';
+      case 'lighting': return '💡';
+      case 'nature': return '🌿';
+      case 'social': return '📱';
+      case 'winter': return '❄️';
+      case 'glitter': return '⭐';
       default: return '🎨';
     }
   };
 
   const getCategoryTitle = (category: string) => {
     switch (category) {
+      case 'premium': return 'Premium Collection';
+      case 'professional': return 'Professional Studio';
+      case 'cinematic': return 'Cinematic Effects';
+      case 'artistic': return 'Artistic Masters';
+      case 'luxury': return 'Luxury Collection';
+      case 'fantasy': return 'Fantasy Realm';
+      case 'portrait': return 'Portrait Enhancement';
+      case 'enhancement': return 'HDR & Enhancement';
+      case 'vintage': return 'Film & Vintage';
+      case 'lighting': return 'Advanced Lighting';
+      case 'nature': return 'Nature & Weather';
+      case 'social': return 'Social Media Ready';
       case 'winter': return 'Winter Collection';
-      case 'lighting': return 'Lighting Effects';
       case 'glitter': return 'Glitter & Stars';
-      case 'artistic': return 'Artistic Styles';
-      case 'vintage': return 'Vintage & Retro';
       default: return 'Other Effects';
     }
   };

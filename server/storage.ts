@@ -291,6 +291,244 @@ export class MemStorage implements IStorage {
           galaxySwirl: true
         },
         thumbnailUrl: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Advanced Portrait Effects
+      {
+        name: "Pro Skin Smooth",
+        category: "portrait",
+        type: "skin-enhancement",
+        properties: { 
+          intensity: 75, 
+          opacity: 90, 
+          skinSmoothing: 80,
+          poreReduction: 65,
+          blemishRemoval: 85,
+          naturalLook: 70,
+          preserveTexture: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Eye Enhancement Pro",
+        category: "portrait",
+        type: "eye-enhancement",
+        properties: { 
+          intensity: 80, 
+          opacity: 95, 
+          eyeBrightening: 85,
+          irisDefinition: 75,
+          catchlightAdd: 90,
+          colorEnhance: 70,
+          whiteBalance: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1583195764036-6dc248ac07d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Perfect Teeth",
+        category: "portrait",
+        type: "teeth-whitening",
+        properties: { 
+          intensity: 70, 
+          opacity: 88, 
+          whitening: 85,
+          brightness: 75,
+          naturalWhite: true,
+          gumProtection: 90,
+          teethAlign: false
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1559599189-fe84dea4eb79?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // HDR and Enhancement Effects
+      {
+        name: "HDR Master",
+        category: "enhancement",
+        type: "hdr-processing",
+        properties: { 
+          intensity: 85, 
+          opacity: 95, 
+          dynamicRange: 90,
+          shadowRecovery: 80,
+          highlightRecovery: 75,
+          localContrast: 70,
+          toneMappingStyle: "natural"
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Dramatic Contrast",
+        category: "enhancement",
+        type: "advanced-contrast",
+        properties: { 
+          intensity: 90, 
+          opacity: 92, 
+          midtoneContrast: 85,
+          localAdaptation: 80,
+          shadowDetails: 75,
+          highlightCompression: 70,
+          microContrast: 65
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Color Grade Pro",
+        category: "enhancement",
+        type: "color-grading",
+        properties: { 
+          intensity: 80, 
+          opacity: 90, 
+          colorBalance: 85,
+          selectiveColor: 75,
+          vibrance: 70,
+          saturationMask: true,
+          lutStrength: 65
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Film and Vintage Effects
+      {
+        name: "Analog Film Pro",
+        category: "vintage",
+        type: "film-emulation",
+        properties: { 
+          intensity: 85, 
+          opacity: 90, 
+          filmType: "kodak-portra",
+          filmGrain: 45,
+          colorCurves: "analog",
+          halation: 30,
+          lightLeaks: false
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Instant Camera",
+        category: "vintage",
+        type: "polaroid-effect",
+        properties: { 
+          intensity: 80, 
+          opacity: 95, 
+          borderStyle: "polaroid",
+          fadeAmount: 60,
+          colorShift: "warm",
+          vignetting: 40,
+          authenticAging: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Advanced Lighting Effects
+      {
+        name: "Studio Light Pro",
+        category: "lighting",
+        type: "professional-lighting",
+        properties: { 
+          intensity: 90, 
+          opacity: 95, 
+          keyLight: 85,
+          fillLight: 60,
+          rimLight: 45,
+          backgroundLight: 30,
+          lightTemperature: 5600,
+          softness: 70
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Volumetric Rays",
+        category: "lighting",
+        type: "god-rays",
+        properties: { 
+          intensity: 80, 
+          opacity: 85, 
+          rayCount: 50,
+          rayLength: 120,
+          dustParticles: 60,
+          lightScattering: 75,
+          atmosphericDepth: 80
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Neon Glow",
+        category: "lighting",
+        type: "neon-effect",
+        properties: { 
+          intensity: 85, 
+          opacity: 90, 
+          glowRadius: 25,
+          neonColor: "#ff0080",
+          flickering: false,
+          tubeEffect: true,
+          electricBuzz: 20
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709779652-4ac5ac7021e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Nature and Weather Effects
+      {
+        name: "Autumn Magic",
+        category: "nature", 
+        type: "seasonal-filter",
+        properties: { 
+          intensity: 80, 
+          opacity: 88, 
+          leafColors: "autumn",
+          warmth: 85,
+          goldenHour: true,
+          fallingLeaves: 60,
+          crispness: 75
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1476820865390-c52aeebb9891?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Stormy Drama",
+        category: "nature",
+        type: "weather-effect",
+        properties: { 
+          intensity: 85, 
+          opacity: 90, 
+          stormClouds: 80,
+          lightning: false,
+          rainEffect: 40,
+          dramaTone: 85,
+          moodiness: 75
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Social Media Optimized
+      {
+        name: "Instagram Viral",
+        category: "social",
+        type: "social-optimization",
+        properties: { 
+          intensity: 85, 
+          opacity: 92,
+          vibrancy: 90,
+          popFactor: 85,
+          engagement: "high",
+          hashtagReady: true,
+          trendingStyle: "current"
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "TikTok Perfect",
+        category: "social",
+        type: "mobile-optimization",
+        properties: { 
+          intensity: 88, 
+          opacity: 95,
+          mobileFriendly: true,
+          verticalBoost: 85,
+          attention: 90,
+          youthAppeal: 80,
+          viralPotential: "high"
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
       }
     ];
 

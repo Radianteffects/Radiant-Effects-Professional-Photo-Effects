@@ -317,6 +317,239 @@ export default function PropertiesPanel({
                 </div>
               </div>
             )}
+
+            {/* Advanced Portrait Controls */}
+            {currentEffect.properties.skinSmoothing !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Skin Smoothing</label>
+                <Slider
+                  value={[currentEffect.properties.skinSmoothing]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'skinSmoothing', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Natural</span>
+                  <span>{currentEffect.properties.skinSmoothing}%</span>
+                  <span>Smooth</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.eyeBrightening !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Eye Brightening</label>
+                <Slider
+                  value={[currentEffect.properties.eyeBrightening]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'eyeBrightening', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Subtle</span>
+                  <span>{currentEffect.properties.eyeBrightening}%</span>
+                  <span>Bright</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.whitening !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Teeth Whitening</label>
+                <Slider
+                  value={[currentEffect.properties.whitening]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'whitening', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Natural</span>
+                  <span>{currentEffect.properties.whitening}%</span>
+                  <span>Bright</span>
+                </div>
+              </div>
+            )}
+
+            {/* HDR and Enhancement Controls */}
+            {currentEffect.properties.dynamicRange !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Dynamic Range</label>
+                <Slider
+                  value={[currentEffect.properties.dynamicRange]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'dynamicRange', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Standard</span>
+                  <span>{currentEffect.properties.dynamicRange}%</span>
+                  <span>HDR</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.shadowRecovery !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Shadow Recovery</label>
+                <Slider
+                  value={[currentEffect.properties.shadowRecovery]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'shadowRecovery', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Natural</span>
+                  <span>{currentEffect.properties.shadowRecovery}%</span>
+                  <span>Lifted</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.highlightRecovery !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Highlight Recovery</label>
+                <Slider
+                  value={[currentEffect.properties.highlightRecovery]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'highlightRecovery', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Natural</span>
+                  <span>{currentEffect.properties.highlightRecovery}%</span>
+                  <span>Recovered</span>
+                </div>
+              </div>
+            )}
+
+            {/* Film and Vintage Controls */}
+            {currentEffect.properties.filmGrain !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Film Grain</label>
+                <Slider
+                  value={[currentEffect.properties.filmGrain]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'filmGrain', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Clean</span>
+                  <span>{currentEffect.properties.filmGrain}%</span>
+                  <span>Grainy</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.vignetting !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Vignette</label>
+                <Slider
+                  value={[currentEffect.properties.vignetting]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'vignetting', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>None</span>
+                  <span>{currentEffect.properties.vignetting}%</span>
+                  <span>Strong</span>
+                </div>
+              </div>
+            )}
+
+            {/* Lighting Controls */}
+            {currentEffect.properties.keyLight !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Key Light</label>
+                <Slider
+                  value={[currentEffect.properties.keyLight]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'keyLight', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Soft</span>
+                  <span>{currentEffect.properties.keyLight}%</span>
+                  <span>Bright</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.fillLight !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Fill Light</label>
+                <Slider
+                  value={[currentEffect.properties.fillLight]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'fillLight', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Subtle</span>
+                  <span>{currentEffect.properties.fillLight}%</span>
+                  <span>Strong</span>
+                </div>
+              </div>
+            )}
+
+            {/* Social Media Controls */}
+            {currentEffect.properties.vibrancy !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Vibrancy</label>
+                <Slider
+                  value={[currentEffect.properties.vibrancy]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'vibrancy', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Natural</span>
+                  <span>{currentEffect.properties.vibrancy}%</span>
+                  <span>Vibrant</span>
+                </div>
+              </div>
+            )}
+
+            {currentEffect.properties.popFactor !== undefined && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Pop Factor</label>
+                <Slider
+                  value={[currentEffect.properties.popFactor]}
+                  onValueChange={(value) => handleCustomPropertyChange(currentEffect.id, 'popFactor', value)}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="mb-2"
+                />
+                <div className="flex justify-between text-xs text-gray-400">
+                  <span>Subtle</span>
+                  <span>{currentEffect.properties.popFactor}%</span>
+                  <span>Eye-catching</span>
+                </div>
+              </div>
+            )}
           </>
         ) : (
           <div className="text-center text-gray-400 py-8">
