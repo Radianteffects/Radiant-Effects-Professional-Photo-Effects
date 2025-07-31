@@ -105,11 +105,20 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
       case 'luxury-particle':
         applyLuxuryParticleEffect(ctx, canvas, effect, timestamp);
         break;
+      case 'diamond-sparkle':
+        applyDiamondSparkleEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'silver-sparkle':
+        applySilverSparkleEffect(ctx, canvas, effect, timestamp);
+        break;
       case 'metallic-glow':
         applyMetallicGlowEffect(ctx, canvas, effect, timestamp);
         break;
       case 'gold-leaf':
         applyGoldLeafEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'gold-glitter':
+        applyGoldGlitterEffect(ctx, canvas, effect, timestamp);
         break;
       
       // Professional Effects
@@ -897,6 +906,143 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     }
     
     ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  // Gold Glitter Effect - creates sparkling gold particles
+  const applyGoldGlitterEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 85) / 100;
+    const sparkleCount = Math.floor(intensity * 150);
+    const karat = effect.properties.karat || 24;
+    
+    for (let i = 0; i < sparkleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 54321) + i;
+      const x = (Math.sin(seed * 0.7) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.1) * 0.5 + 0.5) * canvas.height;
+      
+      // Animated sparkle with varying intensity
+      const sparkleTime = timestamp * 0.005 + i * 0.3;
+      const sparkleIntensity = Math.abs(Math.sin(sparkleTime)) * intensity;
+      const size = (2 + Math.sin(sparkleTime * 1.5) * 1.5) * (karat / 24);
+      
+      if (sparkleIntensity > 0.3) {
+        // Golden glitter particle
+        const glitterGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 3);
+        glitterGradient.addColorStop(0, `rgba(255, 215, 0, ${sparkleIntensity})`);
+        glitterGradient.addColorStop(0.3, `rgba(255, 193, 7, ${sparkleIntensity * 0.8})`);
+        glitterGradient.addColorStop(0.6, `rgba(255, 235, 59, ${sparkleIntensity * 0.4})`);
+        glitterGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = glitterGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Add cross sparkle effect for brighter particles
+        if (sparkleIntensity > 0.7) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkleIntensity * 0.8})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x - size * 2, y);
+          ctx.lineTo(x + size * 2, y);
+          ctx.moveTo(x, y - size * 2);
+          ctx.lineTo(x, y + size * 2);
+          ctx.stroke();
+        }
+      }
+    }
+  }, []);
+
+  // Diamond Sparkle Effect - creates brilliant diamond-like sparkles
+  const applyDiamondSparkleEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 95) / 100;
+    const sparkleCount = Math.floor(intensity * 80);
+    const brilliance = (effect.properties.brilliance || 85) / 100;
+    
+    for (let i = 0; i < sparkleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 12345) + i;
+      const x = (Math.sin(seed) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.3) * 0.5 + 0.5) * canvas.height;
+      
+      const sparkleTime = timestamp * 0.008 + i * 0.4;
+      const sparkleIntensity = Math.abs(Math.sin(sparkleTime)) * intensity;
+      const size = (3 + Math.sin(sparkleTime * 2) * 2) * brilliance;
+      
+      if (sparkleIntensity > 0.4) {
+        // Diamond core
+        const diamondGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 2);
+        diamondGradient.addColorStop(0, `rgba(255, 255, 255, ${sparkleIntensity})`);
+        diamondGradient.addColorStop(0.2, `rgba(200, 200, 255, ${sparkleIntensity * 0.9})`);
+        diamondGradient.addColorStop(0.5, `rgba(150, 150, 255, ${sparkleIntensity * 0.6})`);
+        diamondGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = diamondGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Diamond cross sparkle
+        if (sparkleIntensity > 0.6) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkleIntensity})`;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x - size * 3, y);
+          ctx.lineTo(x + size * 3, y);
+          ctx.moveTo(x, y - size * 3);
+          ctx.lineTo(x, y + size * 3);
+          // Diagonal sparkles for extra brilliance
+          ctx.moveTo(x - size * 2, y - size * 2);
+          ctx.lineTo(x + size * 2, y + size * 2);
+          ctx.moveTo(x + size * 2, y - size * 2);
+          ctx.lineTo(x - size * 2, y + size * 2);
+          ctx.stroke();
+        }
+      }
+    }
+  }, []);
+
+  // Silver Sparkle Effect - creates elegant silver sparkles
+  const applySilverSparkleEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 90) / 100;
+    const sparkleCount = Math.floor(intensity * 100);
+    const reflection = (effect.properties.reflection || 80) / 100;
+    
+    for (let i = 0; i < sparkleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 67890) + i;
+      const x = (Math.sin(seed * 0.8) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.2) * 0.5 + 0.5) * canvas.height;
+      
+      const sparkleTime = timestamp * 0.006 + i * 0.25;
+      const sparkleIntensity = Math.abs(Math.sin(sparkleTime)) * intensity;
+      const size = (2.5 + Math.sin(sparkleTime * 1.8) * 1.5) * reflection;
+      
+      if (sparkleIntensity > 0.35) {
+        // Silver sparkle gradient
+        const silverGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 2.5);
+        silverGradient.addColorStop(0, `rgba(240, 240, 255, ${sparkleIntensity})`);
+        silverGradient.addColorStop(0.3, `rgba(220, 220, 235, ${sparkleIntensity * 0.8})`);
+        silverGradient.addColorStop(0.6, `rgba(190, 190, 215, ${sparkleIntensity * 0.5})`);
+        silverGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = silverGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Silver cross sparkle for brighter particles
+        if (sparkleIntensity > 0.7) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkleIntensity * 0.9})`;
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x - size * 2.5, y);
+          ctx.lineTo(x + size * 2.5, y);
+          ctx.moveTo(x, y - size * 2.5);
+          ctx.lineTo(x, y + size * 2.5);
+          ctx.stroke();
+        }
+      }
+    }
   }, []);
 
   return {

@@ -35,9 +35,9 @@ export class MemStorage implements IStorage {
     const templates: Omit<EffectTemplate, 'id'>[] = [
       // Premium Collection
       {
-        name: "Diamond Sparkle Pro",
+        name: "Diamond Sparkle",
         category: "premium",
-        type: "luxury-particle",
+        type: "diamond-sparkle",
         properties: { 
           intensity: 95, 
           opacity: 90, 
@@ -52,9 +52,9 @@ export class MemStorage implements IStorage {
         thumbnailUrl: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
       },
       {
-        name: "Platinum Glow",
-        category: "premium",
-        type: "metallic-glow",
+        name: "Silver Sparkle",
+        category: "premium",  
+        type: "silver-sparkle",
         properties: { 
           intensity: 90, 
           opacity: 85, 
@@ -67,9 +67,9 @@ export class MemStorage implements IStorage {
         thumbnailUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
       },
       {
-        name: "Royal Gold",
+        name: "Gold Glitter",
         category: "premium",
-        type: "gold-leaf",
+        type: "gold-glitter",
         properties: { 
           intensity: 85, 
           opacity: 88, 
