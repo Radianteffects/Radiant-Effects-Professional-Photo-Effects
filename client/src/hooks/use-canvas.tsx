@@ -123,6 +123,26 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         applyEditorialEnhancementEffect(ctx, canvas, effect);
         break;
       
+      // Quick Effect Filters
+      case 'enhancement-filter':
+        applyEnhancementFilter(ctx, canvas, effect);
+        break;
+      case 'vintage-filter':
+        applyVintageFilter(ctx, canvas, effect);
+        break;
+      case 'glamour-filter':
+        applyGlamourFilter(ctx, canvas, effect);
+        break;
+      case 'dreamy-filter':
+        applyDreamyFilter(ctx, canvas, effect);
+        break;
+      case 'pop-art-filter':
+        applyPopArtFilter(ctx, canvas, effect);
+        break;
+      case 'cyberpunk-filter':
+        applyCyberpunkFilter(ctx, canvas, effect);
+        break;
+      
       // Cinematic Effects
       case 'cinematic-grade':
         applyCinematicGradeEffect(ctx, canvas, effect);
@@ -743,6 +763,140 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     celestialGradient.addColorStop(1, 'transparent');
     ctx.fillStyle = celestialGradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }, []);
+
+  // Quick Effect Filter Functions
+  const applyEnhancementFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const brightness = ((effect.properties.brightness || 110) - 100) * intensity / 100;
+    const contrast = ((effect.properties.contrast || 115) - 100) * intensity / 100;
+    const saturation = ((effect.properties.saturation || 105) - 100) * intensity / 100;
+    
+    // Apply brightness adjustment
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = `rgba(255, 255, 255, ${brightness * 0.3})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Apply contrast enhancement
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.fillStyle = `rgba(128, 128, 128, ${contrast * 0.2})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  const applyVintageFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const warmth = (effect.properties.warmth || 75) / 100;
+    const vignetting = (effect.properties.vignetting || 40) / 100;
+    
+    // Apply warm sepia tone
+    ctx.fillStyle = `rgba(205, 133, 63, ${intensity * warmth * 0.3})`;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add vignette effect
+    const vignette = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width * 0.7);
+    vignette.addColorStop(0, 'transparent');
+    vignette.addColorStop(1, `rgba(101, 67, 33, ${vignetting})`);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  const applyGlamourFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const glow = (effect.properties.glow || 40) / 100;
+    const warmth = (effect.properties.warmth || 70) / 100;
+    
+    // Add soft glow
+    ctx.shadowBlur = 20 * intensity;
+    ctx.shadowColor = `rgba(255, 192, 203, ${glow})`;
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = `rgba(255, 228, 225, ${intensity * 0.2})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add warm tone
+    ctx.fillStyle = `rgba(255, 215, 180, ${warmth * intensity * 0.15})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  const applyDreamyFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const softness = (effect.properties.softness || 80) / 100;
+    
+    // Create dreamy soft effect
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = `rgba(230, 230, 255, ${intensity * softness * 0.25})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add pastel tones
+    const pastel = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    pastel.addColorStop(0, `rgba(255, 182, 193, ${intensity * 0.1})`);
+    pastel.addColorStop(0.5, `rgba(221, 160, 221, ${intensity * 0.1})`);
+    pastel.addColorStop(1, `rgba(173, 216, 230, ${intensity * 0.1})`);
+    ctx.fillStyle = pastel;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  const applyPopArtFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const contrast = (effect.properties.contrast || 140) / 100;
+    const saturation = (effect.properties.saturation || 150) / 100;
+    
+    // High contrast overlay
+    ctx.globalCompositeOperation = 'hard-light';
+    ctx.fillStyle = `rgba(255, 0, 150, ${intensity * 0.3})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Vibrant color boost
+    ctx.globalCompositeOperation = 'color';
+    ctx.fillStyle = `rgba(255, 100, 0, ${saturation * intensity * 0.2})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.globalCompositeOperation = 'source-over';
+  }, []);
+
+  const applyCyberpunkFilter = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData) => {
+    const intensity = effect.properties.intensity / 100;
+    const neonGlow = (effect.properties.neonGlow || 70) / 100;
+    const colorShift = (effect.properties.colorShift || 80) / 100;
+    
+    // Neon cyan glow
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = `rgba(0, 255, 255, ${neonGlow * intensity * 0.25})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Magenta color shift
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = `rgba(255, 0, 255, ${colorShift * intensity * 0.15})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add digital grid effect
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.strokeStyle = `rgba(0, 255, 255, ${intensity * 0.1})`;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < canvas.width; i += 20) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, canvas.height);
+      ctx.stroke();
+    }
+    for (let i = 0; i < canvas.height; i += 20) {
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(canvas.width, i);
+      ctx.stroke();
+    }
+    
+    ctx.globalCompositeOperation = 'source-over';
   }, []);
 
   return {

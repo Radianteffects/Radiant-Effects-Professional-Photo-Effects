@@ -289,6 +289,7 @@ export default function Home() {
           activeEffects={activeEffects}
           onEffectUpdate={handleEffectUpdate}
           onEffectRemove={handleEffectRemove}
+          onEffectAdd={handleEffectAdd}
           currentImage={currentImage}
           onExport={handleExport}
           exportLoading={exportMutation.isPending}

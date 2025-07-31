@@ -13,6 +13,7 @@ interface PropertiesPanelProps {
   activeEffects: EffectData[];
   onEffectUpdate: (effectId: string, properties: Partial<EffectData['properties']>) => void;
   onEffectRemove: (effectId: string) => void;
+  onEffectAdd: (effect: EffectData) => void;
   currentImage: string | null;
   onExport: () => void;
   exportLoading: boolean;
@@ -22,6 +23,7 @@ export default function PropertiesPanel({
   activeEffects,
   onEffectUpdate,
   onEffectRemove,
+  onEffectAdd,
   currentImage,
   onExport,
   exportLoading,
@@ -72,6 +74,95 @@ export default function PropertiesPanel({
     }
   };
 
+  const handleQuickEffectApply = (effectId: string) => {
+    // Create effect data based on quick effect type
+    const quickEffectMap: Record<string, any> = {
+      'auto-enhance': {
+        id: `auto-enhance-${Date.now()}`,
+        type: 'enhancement-filter',
+        name: 'Auto Enhance',
+        properties: {
+          intensity: 75,
+          opacity: 90,
+          brightness: 110,
+          contrast: 115,
+          saturation: 105,
+          sharpness: 108
+        }
+      },
+      'vintage': {
+        id: `vintage-${Date.now()}`,
+        type: 'vintage-filter',
+        name: 'Vintage',
+        properties: {
+          intensity: 80,
+          opacity: 85,
+          warmth: 75,
+          vignetting: 40,
+          filmGrain: 35,
+          fadeAmount: 50
+        }
+      },
+      'glamour': {
+        id: `glamour-${Date.now()}`,
+        type: 'glamour-filter',
+        name: 'Glamour',
+        properties: {
+          intensity: 85,
+          opacity: 90,
+          skinSmoothing: 65,
+          brightness: 108,
+          glow: 40,
+          warmth: 70
+        }
+      },
+      'dreamy': {
+        id: `dreamy-${Date.now()}`,
+        type: 'dreamy-filter',
+        name: 'Dreamy',
+        properties: {
+          intensity: 70,
+          opacity: 85,
+          blur: 8,
+          brightness: 105,
+          softness: 80,
+          pastelTones: 60
+        }
+      },
+      'pop-art': {
+        id: `pop-art-${Date.now()}`,
+        type: 'pop-art-filter',
+        name: 'Pop Art',
+        properties: {
+          intensity: 90,
+          opacity: 95,
+          contrast: 140,
+          saturation: 150,
+          colorPosterize: 85,
+          vibrancy: 120
+        }
+      },
+      'cyberpunk': {
+        id: `cyberpunk-${Date.now()}`,
+        type: 'cyberpunk-filter',
+        name: 'Cyberpunk',
+        properties: {
+          intensity: 85,
+          opacity: 90,
+          neonGlow: 70,
+          contrast: 130,
+          colorShift: 80,
+          digitalNoise: 25
+        }
+      }
+    };
+
+    const effectData = quickEffectMap[effectId];
+    if (effectData) {
+      onEffectAdd(effectData);
+    }
+  };
+
   const quickEffects = [
     { id: 'auto-enhance', name: 'Auto Enhance', icon: '🎨', color: 'bg-blue-500' },
     { id: 'vintage', name: 'Vintage', icon: '📷', color: 'bg-amber-500' },
@@ -115,6 +206,7 @@ export default function PropertiesPanel({
             <Button
               key={effect.id}
               variant="outline"
+              onClick={() => handleQuickEffectApply(effect.id)}
               className={`${effect.color} hover:opacity-80 p-2 h-auto flex flex-col items-center border-none text-white`}
             >
               <span className="text-lg mb-1">{effect.icon}</span>
