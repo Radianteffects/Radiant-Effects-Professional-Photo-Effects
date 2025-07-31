@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Play, Pause, RotateCcw, Upload, Camera, Maximize2 } from "lucide-react";
+import { Play, Pause, RotateCcw, Camera, Maximize2, Sparkles, Zap } from "lucide-react";
 import * as THREE from "three";
 
 interface FBXViewerProps {
@@ -17,6 +17,8 @@ export default function FBXViewer({ modelId, shirtGraphic, onModelChange }: FBXV
   const modelRef = useRef<THREE.Group | null>(null);
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const animationRef = useRef<number | null>(null);
+  const lightsRef = useRef<THREE.Group | null>(null);
+  const effectsRef = useRef<THREE.Group | null>(null);
   
   const [isLoading, setIsLoading] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -24,129 +26,290 @@ export default function FBXViewer({ modelId, shirtGraphic, onModelChange }: FBXV
   const [isDragging, setIsDragging] = useState(false);
   const [mouseStart, setMouseStart] = useState({ x: 0, y: 0 });
   const [modelRotation, setModelRotation] = useState({ x: 0, y: 0 });
+  const [quality, setQuality] = useState<'standard' | 'premium' | 'ultra'>('ultra');
 
-  // Available models with different dance styles
+  // Premium models with enhanced specifications
   const models = [
     {
       id: 1,
-      name: "Hip-Hop Dancer",
-      style: "Urban Street",
-      specialty: "Breaking & Popping",
-      color: "#6366f1",
-      animations: ["idle", "dance1", "dance2", "freestyle"]
+      name: "Elite Hip-Hop Performer",
+      style: "Professional Street",
+      specialty: "Advanced Breaking & Popping",
+      color: "#4f46e5",
+      secondaryColor: "#7c3aed",
+      animations: ["professional_idle", "signature_moves", "battle_stance", "victory_dance"],
+      bodyType: "athletic",
+      clothingStyle: "streetwear"
     },
     {
       id: 2,
-      name: "Contemporary Dancer", 
-      style: "Modern Ballet",
-      specialty: "Fluid Movement",
+      name: "Prima Ballerina", 
+      style: "Classical Excellence",
+      specialty: "Grace & Precision",
       color: "#ec4899",
-      animations: ["idle", "contemporary", "spin", "leap"]
+      secondaryColor: "#f97316",
+      animations: ["ballet_positions", "grand_jete", "pirouettes", "arabesque"],
+      bodyType: "elegant",
+      clothingStyle: "ballet"
     },
     {
       id: 3,
-      name: "Breakdancer",
-      style: "B-Boy/B-Girl",
-      specialty: "Power Moves",
-      color: "#10b981",
-      animations: ["idle", "toprock", "freeze", "windmill"]
+      name: "Champion Breakdancer",
+      style: "World-Class B-Boy",
+      specialty: "Power & Flow",
+      color: "#059669",
+      secondaryColor: "#0891b2",
+      animations: ["power_moves", "freeze_combos", "windmill_flow", "battle_ready"],
+      bodyType: "powerful",
+      clothingStyle: "urban"
     }
   ];
 
   const currentModel = models.find(m => m.id === modelId) || models[0];
 
-  // Initialize Three.js scene
+  // Create premium studio lighting setup
+  const createStudioLighting = (scene: THREE.Scene) => {
+    const lightGroup = new THREE.Group();
+    
+    // Key light - main illumination
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    keyLight.position.set(5, 8, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 0.1;
+    keyLight.shadow.camera.far = 50;
+    keyLight.shadow.camera.left = -10;
+    keyLight.shadow.camera.right = 10;
+    keyLight.shadow.camera.top = 10;
+    keyLight.shadow.camera.bottom = -10;
+    lightGroup.add(keyLight);
+    
+    // Fill light - shadow softening
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+    fillLight.position.set(-3, 4, 3);
+    lightGroup.add(fillLight);
+    
+    // Rim light - edge definition
+    const rimLight = new THREE.DirectionalLight(0x66d9ff, 0.6);
+    rimLight.position.set(-5, 6, -5);
+    lightGroup.add(rimLight);
+    
+    // Accent lights
+    const accentLight1 = new THREE.PointLight(0xff6b6b, 0.8, 15);
+    accentLight1.position.set(8, 3, 0);
+    lightGroup.add(accentLight1);
+    
+    const accentLight2 = new THREE.PointLight(0x4ecdc4, 0.8, 15);
+    accentLight2.position.set(-8, 3, 0);
+    lightGroup.add(accentLight2);
+    
+    // Ambient light for overall illumination
+    const ambientLight = new THREE.AmbientLight(0x404040, 0.3);
+    lightGroup.add(ambientLight);
+    
+    scene.add(lightGroup);
+    return lightGroup;
+  };
+
+  // Create professional dancing figure with enhanced geometry
+  const createProfessionalDancer = (modelData: typeof currentModel) => {
+    const group = new THREE.Group();
+    
+    // Enhanced materials with PBR
+    const skinMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xfdbcb4,
+      roughness: 0.8,
+      metalness: 0.0,
+      clearcoat: 0.1,
+      transmission: 0.0
+    });
+    
+    const clothingMaterial = new THREE.MeshPhysicalMaterial({
+      color: modelData.color,
+      roughness: 0.4,
+      metalness: 0.1,
+      clearcoat: 0.3,
+      transmission: 0.0
+    });
+    
+    const accentMaterial = new THREE.MeshPhysicalMaterial({
+      color: modelData.secondaryColor,
+      roughness: 0.2,
+      metalness: 0.6,
+      clearcoat: 0.8,
+      transmission: 0.0
+    });
+    
+    // Create detailed body parts
+    // Head
+    const headGeometry = new THREE.SphereGeometry(0.15, 16, 16);
+    const head = new THREE.Mesh(headGeometry, skinMaterial);
+    head.position.y = 1.75;
+    head.castShadow = true;
+    group.add(head);
+    
+    // Torso - more detailed
+    const torsoGeometry = new THREE.CapsuleGeometry(0.25, 0.8, 8, 16);
+    const torso = new THREE.Mesh(torsoGeometry, clothingMaterial);
+    torso.position.y = 1.2;
+    torso.castShadow = true;
+    group.add(torso);
+    
+    // Arms
+    const armGeometry = new THREE.CapsuleGeometry(0.08, 0.6, 6, 12);
+    const leftArm = new THREE.Mesh(armGeometry, skinMaterial);
+    leftArm.position.set(-0.4, 1.2, 0);
+    leftArm.rotation.z = Math.PI * 0.15;
+    leftArm.castShadow = true;
+    group.add(leftArm);
+    
+    const rightArm = new THREE.Mesh(armGeometry, skinMaterial);
+    rightArm.position.set(0.4, 1.2, 0);
+    rightArm.rotation.z = -Math.PI * 0.15;
+    rightArm.castShadow = true;
+    group.add(rightArm);
+    
+    // Legs
+    const legGeometry = new THREE.CapsuleGeometry(0.12, 0.8, 8, 12);
+    const leftLeg = new THREE.Mesh(legGeometry, clothingMaterial);
+    leftLeg.position.set(-0.15, 0.4, 0);
+    leftLeg.castShadow = true;
+    group.add(leftLeg);
+    
+    const rightLeg = new THREE.Mesh(legGeometry, clothingMaterial);
+    rightLeg.position.set(0.15, 0.4, 0);
+    rightLeg.castShadow = true;
+    group.add(rightLeg);
+    
+    // Shoes/feet
+    const shoeGeometry = new THREE.BoxGeometry(0.08, 0.06, 0.2);
+    const shoeMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0x2c2c2c,
+      roughness: 0.3,
+      metalness: 0.1
+    });
+    
+    const leftShoe = new THREE.Mesh(shoeGeometry, shoeMaterial);
+    leftShoe.position.set(-0.15, 0.03, 0.05);
+    leftShoe.castShadow = true;
+    group.add(leftShoe);
+    
+    const rightShoe = new THREE.Mesh(shoeGeometry, shoeMaterial);
+    rightShoe.position.set(0.15, 0.03, 0.05);
+    rightShoe.castShadow = true;
+    group.add(rightShoe);
+    
+    // Add shirt graphic if provided
+    if (shirtGraphic) {
+      const textureLoader = new THREE.TextureLoader();
+      textureLoader.load(
+        shirtGraphic,
+        (texture) => {
+          const graphicMaterial = new THREE.MeshPhysicalMaterial({
+            map: texture,
+            transparent: true,
+            opacity: 0.9
+          });
+          
+          const graphicGeometry = new THREE.PlaneGeometry(0.3, 0.3);
+          const graphic = new THREE.Mesh(graphicGeometry, graphicMaterial);
+          graphic.position.set(0, 1.2, 0.26);
+          group.add(graphic);
+        },
+        undefined,
+        (error) => console.warn('Failed to load shirt graphic:', error)
+      );
+    }
+    
+    return group;
+  };
+
+  // Initialize premium Three.js scene
   useEffect(() => {
     if (!mountRef.current) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1a1a2e);
     
-    // Add gradient background
-    const geometry = new THREE.PlaneGeometry(2, 2, 1, 1);
-    const material = new THREE.ShaderMaterial({
-      vertexShader: `
-        void main() {
-          gl_Position = vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec2 resolution;
-        void main() {
-          vec2 st = gl_Position.xy / gl_Position.w;
-          vec3 color1 = vec3(0.4, 0.2, 0.8);
-          vec3 color2 = vec3(0.1, 0.1, 0.4);
-          float mixValue = (st.y + 1.0) * 0.5;
-          gl_FragColor = vec4(mix(color1, color2, mixValue), 1.0);
-        }
-      `,
-      uniforms: {
-        resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
-      }
-    });
-    const backgroundMesh = new THREE.Mesh(geometry, material);
-    backgroundMesh.renderOrder = -1;
-    scene.add(backgroundMesh);
+    // Professional gradient background
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const context = canvas.getContext('2d')!;
+    
+    const gradient = context.createLinearGradient(0, 0, 0, 512);
+    gradient.addColorStop(0, '#0f0f23');
+    gradient.addColorStop(0.5, '#16213e');
+    gradient.addColorStop(1, '#1a1a2e');
+    
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 512, 512);
+    
+    const texture = new THREE.CanvasTexture(canvas);
+    scene.background = texture;
 
-    // Camera setup
+    // Camera setup with professional settings
     const camera = new THREE.PerspectiveCamera(
-      75,
+      50, // More natural field of view
       mountRef.current.clientWidth / mountRef.current.clientHeight,
       0.1,
       1000
     );
-    camera.position.set(0, 1.5, 5);
+    camera.position.set(0, 2, 4.5);
+    camera.lookAt(0, 1, 0);
 
-    // Renderer setup
+    // Professional renderer setup
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true,
       alpha: true,
-      powerPreference: "high-performance"
+      powerPreference: "high-performance",
+      stencil: false,
+      depth: true
     });
     renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
     mountRef.current.appendChild(renderer.domElement);
 
-    // Lighting setup
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-    scene.add(ambientLight);
+    // Professional studio lighting
+    const lightGroup = createStudioLighting(scene);
+    lightsRef.current = lightGroup;
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-    directionalLight.position.set(5, 10, 5);
-    directionalLight.castShadow = true;
-    directionalLight.shadow.mapSize.width = 2048;
-    directionalLight.shadow.mapSize.height = 2048;
-    scene.add(directionalLight);
-
-    // Spot lights for dramatic effect
-    const spotLight1 = new THREE.SpotLight(currentModel.color, 1, 100, 0.3, 0.5);
-    spotLight1.position.set(-5, 8, 2);
-    spotLight1.target.position.set(0, 0, 0);
-    scene.add(spotLight1);
-    scene.add(spotLight1.target);
-
-    const spotLight2 = new THREE.SpotLight(0xff6b9d, 0.8, 100, 0.4, 0.5);
-    spotLight2.position.set(5, 6, -2);
-    spotLight2.target.position.set(0, 0, 0);
-    scene.add(spotLight2);
-    scene.add(spotLight2.target);
-
-    // Add platform/stage
-    const platformGeometry = new THREE.CylinderGeometry(3, 3, 0.1, 32);
-    const platformMaterial = new THREE.MeshLambertMaterial({ 
-      color: 0x333333,
+    // Premium stage platform
+    const platformGeometry = new THREE.CylinderGeometry(2.5, 2.5, 0.08, 64);
+    const platformMaterial = new THREE.MeshPhysicalMaterial({ 
+      color: 0x1a1a2a,
+      roughness: 0.1,
+      metalness: 0.8,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
       transparent: true,
-      opacity: 0.7
+      opacity: 0.9
     });
     const platform = new THREE.Mesh(platformGeometry, platformMaterial);
-    platform.position.y = -0.05;
+    platform.position.y = -0.04;
     platform.receiveShadow = true;
     scene.add(platform);
 
-    // Create a procedural dancing figure since we can't load FBX without a file
-    const dancerGroup = createProceduralDancer(currentModel.color);
+    // Add stage edge glow
+    const edgeGeometry = new THREE.TorusGeometry(2.5, 0.02, 8, 32);
+    const edgeMaterial = new THREE.MeshPhysicalMaterial({
+      color: currentModel.color,
+      emissive: currentModel.color,
+      emissiveIntensity: 0.5,
+      transparent: true,
+      opacity: 0.8
+    });
+    const edgeGlow = new THREE.Mesh(edgeGeometry, edgeMaterial);
+    edgeGlow.position.y = 0;
+    scene.add(edgeGlow);
+
+    // Create professional dancing figure
+    const dancerGroup = createProfessionalDancer(currentModel);
     scene.add(dancerGroup);
 
     // Store references
@@ -157,23 +320,71 @@ export default function FBXViewer({ modelId, shirtGraphic, onModelChange }: FBXV
 
     setIsLoading(false);
 
-    // Render loop
+    // Professional animation loop with enhanced dance movements
+    let time = 0;
     const animate = () => {
       animationRef.current = requestAnimationFrame(animate);
+      time += 0.016;
       
       if (mixerRef.current) {
         mixerRef.current.update(0.016);
       }
 
-      // Auto-rotate if not dragging
-      if (!isDragging && isPlaying && modelRef.current) {
-        modelRef.current.rotation.y += 0.01;
+      // Enhanced dance animation
+      if (isPlaying && modelRef.current) {
+        const children = modelRef.current.children;
+        
+        // Animate different body parts for realistic dance movement
+        children.forEach((child, index) => {
+          if (child instanceof THREE.Mesh) {
+            switch(index) {
+              case 0: // Head - subtle bob
+                child.position.y = 1.75 + Math.sin(time * 2) * 0.02;
+                break;
+              case 1: // Torso - main rhythm
+                child.rotation.z = Math.sin(time * 1.5) * 0.1;
+                child.position.y = 1.2 + Math.sin(time * 3) * 0.03;
+                break;
+              case 2: // Left arm - freestyle movement
+                child.rotation.x = Math.sin(time * 2.2) * 0.4;
+                child.rotation.z = Math.PI * 0.15 + Math.cos(time * 1.8) * 0.3;
+                break;
+              case 3: // Right arm - counter movement
+                child.rotation.x = Math.cos(time * 2.5) * 0.4;
+                child.rotation.z = -Math.PI * 0.15 + Math.sin(time * 1.9) * 0.3;
+                break;
+              case 4: // Left leg - step pattern
+                child.rotation.x = Math.sin(time * 3) * 0.2;
+                break;
+              case 5: // Right leg - alternate step
+                child.rotation.x = Math.cos(time * 3) * 0.2;
+                break;
+            }
+          }
+        });
+
+        // Auto-rotate if not dragging
+        if (!isDragging) {
+          modelRef.current.rotation.y += 0.008;
+        }
       }
 
-      // Apply manual rotation
+      // Apply manual rotation with smooth interpolation
       if (modelRef.current) {
-        modelRef.current.rotation.x = modelRotation.x;
-        modelRef.current.rotation.y += modelRotation.y * 0.01;
+        modelRef.current.rotation.x += (modelRotation.x - modelRef.current.rotation.x) * 0.1;
+        if (isDragging) {
+          modelRef.current.rotation.y += modelRotation.y * 0.01;
+        }
+      }
+
+      // Animate lighting for dynamic effects
+      if (lightsRef.current && isPlaying) {
+        const lights = lightsRef.current.children;
+        lights.forEach((light, index) => {
+          if (light instanceof THREE.PointLight) {
+            light.intensity = 0.8 + Math.sin(time * 2 + index) * 0.2;
+          }
+        });
       }
 
       renderer.render(scene, camera);
@@ -213,74 +424,7 @@ export default function FBXViewer({ modelId, shirtGraphic, onModelChange }: FBXV
     };
   }, [modelId, isDragging, isPlaying, modelRotation]);
 
-  // Create a procedural dancing figure
-  const createProceduralDancer = (color: string) => {
-    const group = new THREE.Group();
-    
-    // Body
-    const bodyGeometry = new THREE.CapsuleGeometry(0.3, 1.2, 4, 8);
-    const bodyMaterial = new THREE.MeshPhongMaterial({ 
-      color: color,
-      shininess: 100
-    });
-    const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-    body.position.y = 1;
-    body.castShadow = true;
-    group.add(body);
 
-    // Head
-    const headGeometry = new THREE.SphereGeometry(0.25, 16, 16);
-    const headMaterial = new THREE.MeshPhongMaterial({ 
-      color: 0xffdbac,
-      shininess: 50
-    });
-    const head = new THREE.Mesh(headGeometry, headMaterial);
-    head.position.y = 2;
-    head.castShadow = true;
-    group.add(head);
-
-    // Arms
-    const armGeometry = new THREE.CapsuleGeometry(0.1, 0.8, 4, 8);
-    const armMaterial = new THREE.MeshPhongMaterial({ color: 0xffdbac });
-    
-    const leftArm = new THREE.Mesh(armGeometry, armMaterial);
-    leftArm.position.set(-0.5, 1.2, 0);
-    leftArm.castShadow = true;
-    group.add(leftArm);
-    
-    const rightArm = new THREE.Mesh(armGeometry, armMaterial);
-    rightArm.position.set(0.5, 1.2, 0);
-    rightArm.castShadow = true;
-    group.add(rightArm);
-
-    // Legs
-    const legGeometry = new THREE.CapsuleGeometry(0.15, 1, 4, 8);
-    const legMaterial = new THREE.MeshPhongMaterial({ color: 0x333333 });
-    
-    const leftLeg = new THREE.Mesh(legGeometry, legMaterial);
-    leftLeg.position.set(-0.2, 0.2, 0);
-    leftLeg.castShadow = true;
-    group.add(leftLeg);
-    
-    const rightLeg = new THREE.Mesh(legGeometry, legMaterial);
-    rightLeg.position.set(0.2, 0.2, 0);
-    rightLeg.castShadow = true;
-    group.add(rightLeg);
-
-    // Add shirt graphic if provided
-    if (shirtGraphic) {
-      const loader = new THREE.TextureLoader();
-      loader.load(shirtGraphic, (texture) => {
-        const shirtMaterial = new THREE.MeshPhongMaterial({ 
-          map: texture,
-          transparent: true
-        });
-        body.material = shirtMaterial;
-      });
-    }
-
-    return group;
-  };
 
   // Mouse interaction handlers
   const handleMouseDown = (e: React.MouseEvent) => {
