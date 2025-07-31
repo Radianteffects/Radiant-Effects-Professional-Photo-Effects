@@ -57,7 +57,7 @@ export default function Home() {
         imageUrl: currentImage,
         effects: activeEffects,
         exportSettings: { format: 'jpg' as const, quality: 90 },
-        timestamp: Date.now(),
+        createdAt: new Date().toISOString(),
       };
       OfflineStorage.saveProject(project);
     }
