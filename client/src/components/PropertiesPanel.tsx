@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload } from "lucide-react";
+import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload, Maximize2 } from "lucide-react";
 import ThreeDViewer from './ThreeDViewer';
 import FBXViewer from './FBXViewer';
+import ModelPreviewScreen from './ModelPreviewScreen';
 import type { EffectData, ExportSettings } from "@shared/schema";
 
 interface PropertiesPanelProps {
@@ -32,6 +33,7 @@ export default function PropertiesPanel({
   const [shirtGraphic, setShirtGraphic] = useState<string | null>(null);
   const [show3DViewer, setShow3DViewer] = useState(false);
   const [viewerType, setViewerType] = useState<'css' | 'fbx'>('fbx');
+  const [showFullPreview, setShowFullPreview] = useState(false);
 
   const currentEffect = activeEffects[activeEffects.length - 1];
 
@@ -55,6 +57,10 @@ export default function PropertiesPanel({
     onEffectUpdate(effectId, { [property]: value[0] });
   };
 
+  const toggle3DViewer = () => {
+    setShow3DViewer(!show3DViewer);
+  };
+
   const handleShirtGraphicUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type.startsWith('image/')) {
@@ -64,10 +70,6 @@ export default function PropertiesPanel({
       };
       reader.readAsDataURL(file);
     }
-  };
-
-  const toggle3DViewer = () => {
-    setShow3DViewer(!show3DViewer);
   };
 
   const quickEffects = [
@@ -393,6 +395,15 @@ export default function PropertiesPanel({
                 <Button
                   variant="outline"
                   size="sm"
+                  onClick={() => setShowFullPreview(true)}
+                  className="text-xs border-purple-500/30 hover:bg-purple-500/10 text-purple-400"
+                >
+                  <Maximize2 className="w-3 h-3 mr-1" />
+                  Full Preview
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={toggle3DViewer}
                   className="text-xs border-dark-border hover:bg-gray-800"
                 >
@@ -562,6 +573,14 @@ export default function PropertiesPanel({
           </div>
         </div>
       </div>
+
+      {/* Clean Preview Screen Modal */}
+      <ModelPreviewScreen
+        modelId={selectedModel}
+        shirtGraphic={shirtGraphic || undefined}
+        onClose={() => setShowFullPreview(false)}
+        isVisible={showFullPreview}
+      />
     </div>
   );
 }
