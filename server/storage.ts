@@ -499,6 +499,114 @@ export class MemStorage implements IStorage {
         thumbnailUrl: "https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
       },
 
+      // Glitter Collection
+      {
+        name: "Pink Glitter",
+        category: "glitter",
+        type: "pink-glitter",
+        properties: { 
+          intensity: 88, 
+          opacity: 90, 
+          size: 110, 
+          speed: 5,
+          sparkleCount: 120,
+          color: "#ff69b4",
+          shimmer: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Blue Glitter",
+        category: "glitter",
+        type: "blue-glitter",
+        properties: { 
+          intensity: 85, 
+          opacity: 88, 
+          size: 105, 
+          speed: 6,
+          sparkleCount: 110,
+          color: "#1e90ff",
+          shimmer: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Purple Glitter",
+        category: "glitter",
+        type: "purple-glitter", 
+        properties: { 
+          intensity: 90, 
+          opacity: 92, 
+          size: 115, 
+          speed: 5,
+          sparkleCount: 130,
+          color: "#8a2be2",
+          shimmer: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Rainbow Glitter",
+        category: "glitter",
+        type: "rainbow-glitter",
+        properties: { 
+          intensity: 95, 
+          opacity: 88, 
+          size: 120, 
+          speed: 7,
+          sparkleCount: 150,
+          colorShift: true,
+          prismatic: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
+      // Winter Effects
+      {
+        name: "Snow Effect",
+        category: "winter",
+        type: "snow-effect",
+        properties: { 
+          intensity: 80, 
+          opacity: 85, 
+          size: 90, 
+          speed: 3,
+          snowflakeCount: 200,
+          driftPattern: "natural",
+          accumulation: false
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Frost Effect",
+        category: "winter",
+        type: "frost-effect",
+        properties: { 
+          intensity: 75, 
+          opacity: 90, 
+          crystallization: 85,
+          icePattern: "natural",
+          freezeStrength: 70,
+          edgeFrost: true
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1546026423-cc4642628d2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+      {
+        name: "Ice Crystals",
+        category: "winter",
+        type: "ice-crystals",
+        properties: { 
+          intensity: 85, 
+          opacity: 88, 
+          crystalSize: 110,
+          crystalCount: 80,
+          refraction: true,
+          hexagonal: true,
+          clarity: 95
+        },
+        thumbnailUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200"
+      },
+
       // Social Media Optimized
       {
         name: "Instagram Viral",

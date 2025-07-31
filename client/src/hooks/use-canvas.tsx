@@ -152,6 +152,31 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         applyCyberpunkFilter(ctx, canvas, effect);
         break;
       
+      // Glitter Effects
+      case 'pink-glitter':
+        applyColoredGlitterEffect(ctx, canvas, effect, timestamp, '#ff69b4');
+        break;
+      case 'blue-glitter':
+        applyColoredGlitterEffect(ctx, canvas, effect, timestamp, '#1e90ff');
+        break;
+      case 'purple-glitter':
+        applyColoredGlitterEffect(ctx, canvas, effect, timestamp, '#8a2be2');
+        break;
+      case 'rainbow-glitter':
+        applyRainbowGlitterEffect(ctx, canvas, effect, timestamp);
+        break;
+      
+      // Winter Effects
+      case 'snow-effect':
+        applySnowEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'frost-effect':
+        applyFrostEffect(ctx, canvas, effect, timestamp);
+        break;
+      case 'ice-crystals':
+        applyIceCrystalsEffect(ctx, canvas, effect, timestamp);
+        break;
+      
       // Cinematic Effects
       case 'cinematic-grade':
         applyCinematicGradeEffect(ctx, canvas, effect);
@@ -1044,6 +1069,279 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
       }
     }
   }, []);
+
+  // Colored Glitter Effect - creates sparkles in any color
+  const applyColoredGlitterEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number, color: string) => {
+    const intensity = (effect.properties.intensity || 88) / 100;
+    const sparkleCount = Math.floor(intensity * (effect.properties.sparkleCount || 120));
+    const shimmer = effect.properties.shimmer !== false;
+    
+    for (let i = 0; i < sparkleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 11111) + i;
+      const x = (Math.sin(seed * 0.9) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.4) * 0.5 + 0.5) * canvas.height;
+      
+      const sparkleTime = timestamp * 0.007 + i * 0.2;
+      const sparkleIntensity = shimmer ? Math.abs(Math.sin(sparkleTime)) * intensity : intensity;
+      const size = (2 + Math.sin(sparkleTime * 1.3) * 1.5);
+      
+      if (sparkleIntensity > 0.3) {
+        // Convert hex color to RGB for manipulation
+        const rgb = hexToRgb(color);
+        
+        const glitterGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 3);
+        glitterGradient.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${sparkleIntensity})`);
+        glitterGradient.addColorStop(0.3, `rgba(${Math.min(255, rgb.r + 50)}, ${Math.min(255, rgb.g + 50)}, ${Math.min(255, rgb.b + 50)}, ${sparkleIntensity * 0.8})`);
+        glitterGradient.addColorStop(0.6, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${sparkleIntensity * 0.4})`);
+        glitterGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = glitterGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Add sparkle cross for brighter particles
+        if (sparkleIntensity > 0.6) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkleIntensity * 0.7})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x - size * 2, y);
+          ctx.lineTo(x + size * 2, y);
+          ctx.moveTo(x, y - size * 2);
+          ctx.lineTo(x, y + size * 2);
+          ctx.stroke();
+        }
+      }
+    }
+  }, []);
+
+  // Rainbow Glitter Effect - creates multicolor shifting glitter
+  const applyRainbowGlitterEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 95) / 100;
+    const sparkleCount = Math.floor(intensity * (effect.properties.sparkleCount || 150));
+    const colorShift = effect.properties.colorShift !== false;
+    
+    for (let i = 0; i < sparkleCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 22222) + i;
+      const x = (Math.sin(seed * 0.85) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.25) * 0.5 + 0.5) * canvas.height;
+      
+      const sparkleTime = timestamp * 0.008 + i * 0.15;
+      const sparkleIntensity = Math.abs(Math.sin(sparkleTime)) * intensity;
+      const size = (2.5 + Math.sin(sparkleTime * 1.5) * 2);
+      
+      if (sparkleIntensity > 0.35) {
+        // Rainbow color calculation
+        const hue = colorShift ? ((timestamp * 0.001 + i * 0.1) % 1) * 360 : (i * 60) % 360;
+        const color = hslToRgb(hue / 360, 1, 0.5);
+        
+        const rainbowGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 3);
+        rainbowGradient.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${sparkleIntensity})`);
+        rainbowGradient.addColorStop(0.3, `rgba(255, 255, 255, ${sparkleIntensity * 0.8})`);
+        rainbowGradient.addColorStop(0.6, `rgba(${color.r}, ${color.g}, ${color.b}, ${sparkleIntensity * 0.4})`);
+        rainbowGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = rainbowGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Prismatic cross sparkle
+        if (sparkleIntensity > 0.7) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkleIntensity})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x - size * 2.5, y);
+          ctx.lineTo(x + size * 2.5, y);
+          ctx.moveTo(x, y - size * 2.5);
+          ctx.lineTo(x, y + size * 2.5);
+          ctx.stroke();
+        }
+      }
+    }
+  }, []);
+
+  // Snow Effect - creates falling snowflakes
+  const applySnowEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 80) / 100;
+    const snowflakeCount = Math.floor(intensity * (effect.properties.snowflakeCount || 200));
+    const speed = (effect.properties.speed || 3) / 10;
+    
+    for (let i = 0; i < snowflakeCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 33333) + i;
+      const baseX = (Math.sin(seed * 0.7) * 0.5 + 0.5) * canvas.width;
+      const baseY = (Math.cos(seed * 1.1) * 0.5 + 0.5) * canvas.height;
+      
+      // Animated falling motion
+      const fallOffset = (timestamp * speed + i * 100) % (canvas.height + 100);
+      const x = baseX + Math.sin(timestamp * 0.001 + i * 0.1) * 20; // Drift
+      const y = (baseY + fallOffset) % (canvas.height + 100) - 50;
+      
+      if (y > -10 && y < canvas.height + 10) {
+        const size = 2 + (seed % 3);
+        const opacity = 0.6 + (seed % 40) / 100;
+        
+        // Snowflake shape
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity * intensity})`;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Snowflake details for larger flakes
+        if (size > 3) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * intensity * 0.7})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          for (let spoke = 0; spoke < 6; spoke++) {
+            const angle = (spoke / 6) * Math.PI * 2;
+            const spokeLength = size * 1.5;
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.cos(angle) * spokeLength, y + Math.sin(angle) * spokeLength);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+  }, []);
+
+  // Frost Effect - creates frost patterns on edges
+  const applyFrostEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 75) / 100;
+    const crystallization = (effect.properties.crystallization || 85) / 100;
+    const edgeFrost = effect.properties.edgeFrost !== false;
+    
+    // Edge frost pattern
+    if (edgeFrost) {
+      const frostGradient = ctx.createRadialGradient(
+        canvas.width / 2, canvas.height / 2, 0,
+        canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.8
+      );
+      frostGradient.addColorStop(0, 'transparent');
+      frostGradient.addColorStop(0.6, `rgba(200, 220, 255, ${intensity * 0.1})`);
+      frostGradient.addColorStop(1, `rgba(255, 255, 255, ${intensity * 0.4})`);
+      
+      ctx.fillStyle = frostGradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    
+    // Frost crystal formations
+    const crystalCount = Math.floor(crystallization * 100);
+    for (let i = 0; i < crystalCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 44444) + i;
+      const x = (Math.sin(seed * 0.6) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.3) * 0.5 + 0.5) * canvas.height;
+      
+      const crystalSize = 1 + (seed % 4);
+      const branches = 4 + (seed % 4);
+      
+      ctx.strokeStyle = `rgba(230, 240, 255, ${intensity * 0.6})`;
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      
+      for (let branch = 0; branch < branches; branch++) {
+        const angle = (branch / branches) * Math.PI * 2;
+        const length = crystalSize * (3 + Math.sin(timestamp * 0.002 + i * 0.1));
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+        
+        // Sub-branches
+        const subX = x + Math.cos(angle) * length * 0.7;
+        const subY = y + Math.sin(angle) * length * 0.7;
+        ctx.moveTo(subX, subY);
+        ctx.lineTo(subX + Math.cos(angle + 0.5) * length * 0.3, subY + Math.sin(angle + 0.5) * length * 0.3);
+        ctx.moveTo(subX, subY);
+        ctx.lineTo(subX + Math.cos(angle - 0.5) * length * 0.3, subY + Math.sin(angle - 0.5) * length * 0.3);
+      }
+      ctx.stroke();
+    }
+  }, []);
+
+  // Ice Crystals Effect - creates large hexagonal ice crystals
+  const applyIceCrystalsEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const intensity = (effect.properties.intensity || 85) / 100;
+    const crystalCount = Math.floor(intensity * (effect.properties.crystalCount || 80));
+    const clarity = (effect.properties.clarity || 95) / 100;
+    const hexagonal = effect.properties.hexagonal !== false;
+    
+    for (let i = 0; i < crystalCount; i++) {
+      const seed = (effect.id ? effect.id.hashCode() : 55555) + i;
+      const x = (Math.sin(seed * 0.8) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(seed * 1.2) * 0.5 + 0.5) * canvas.height;
+      
+      const crystalSize = 5 + (seed % 15);
+      const rotation = timestamp * 0.0005 + seed * 0.1;
+      
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      
+      if (hexagonal) {
+        // Hexagonal ice crystal
+        ctx.strokeStyle = `rgba(200, 230, 255, ${clarity * intensity})`;
+        ctx.fillStyle = `rgba(220, 240, 255, ${clarity * intensity * 0.3})`;
+        ctx.lineWidth = 1;
+        
+        ctx.beginPath();
+        for (let side = 0; side < 6; side++) {
+          const angle = (side / 6) * Math.PI * 2;
+          const px = Math.cos(angle) * crystalSize;
+          const py = Math.sin(angle) * crystalSize;
+          if (side === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        
+        // Internal crystal structure
+        ctx.beginPath();
+        for (let spoke = 0; spoke < 6; spoke++) {
+          const angle = (spoke / 6) * Math.PI * 2;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(angle) * crystalSize * 0.8, Math.sin(angle) * crystalSize * 0.8);
+        }
+        ctx.stroke();
+      }
+      
+      ctx.restore();
+    }
+  }, []);
+
+  // Helper functions for color conversion
+  const hexToRgb = (hex: string) => {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result ? {
+      r: parseInt(result[1], 16),
+      g: parseInt(result[2], 16),
+      b: parseInt(result[3], 16)
+    } : { r: 255, g: 255, b: 255 };
+  };
+
+  const hslToRgb = (h: number, s: number, l: number) => {
+    let r, g, b;
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      const hue2rgb = (p: number, q: number, t: number) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1/3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1/3);
+    }
+    return {
+      r: Math.round(r * 255),
+      g: Math.round(g * 255),
+      b: Math.round(b * 255)
+    };
+  };
 
   return {
     drawImageWithEffects,
