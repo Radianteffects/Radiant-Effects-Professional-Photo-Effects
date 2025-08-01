@@ -140,19 +140,14 @@ export default function EffectsSidebar({
 
   return (
     <aside className="w-80 bg-dark-surface border-r border-dark-border flex flex-col text-white">
-      {/* Upload Section */}
-      <div className="p-6 border-b border-dark-border">
+      {/* Upload Section - Fixed at top */}
+      <div className="p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-10">
         <label htmlFor="file-upload" className="block">
-          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-6 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 hover:scale-105 group bg-radiant-primary/5">
-            <div className="relative">
-              <CloudUpload className="h-16 w-16 text-radiant-primary mx-auto mb-3 group-hover:animate-bounce drop-shadow-lg" />
-              <div className="absolute -top-1 -right-1 w-6 h-6 bg-radiant-accent rounded-full flex items-center justify-center animate-pulse">
-                <span className="text-xs font-bold text-black">+</span>
-              </div>
-            </div>
-            <h3 className="text-lg font-bold mb-2 group-hover:text-radiant-primary transition-colors text-white">Drop photos here</h3>
-            <p className="text-gray-200 text-sm mb-3">or click to browse</p>
-            <Button className="bg-radiant-primary hover:bg-blue-600 pulse-glow text-sm px-4 py-2">
+          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-4 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 group bg-radiant-primary/5">
+            <CloudUpload className="h-10 w-10 text-radiant-primary mx-auto mb-2 group-hover:scale-110 transition-transform" />
+            <h3 className="text-sm font-bold mb-1 group-hover:text-radiant-primary transition-colors text-white">Drop photos here</h3>
+            <p className="text-gray-300 text-xs mb-2">or click to browse</p>
+            <Button size="sm" className="bg-radiant-primary hover:bg-blue-600 text-xs px-3 py-1">
               Choose Files
             </Button>
           </div>
@@ -166,113 +161,139 @@ export default function EffectsSidebar({
         </label>
       </div>
 
-      {/* Sample Photos */}
-      <div className="p-6 border-b border-dark-border">
-        <h3 className="text-lg font-semibold mb-4 flex items-center">
-          <Images className="mr-2 text-radiant-accent" />
-          Sample Photos
-        </h3>
-        <div className="grid grid-cols-3 gap-2">
-          {samplePhotos.map((photo) => (
-            <Card
-              key={photo.id}
-              className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-radiant-primary/20"
-              onClick={() => handleSamplePhotoSelect(photo)}
-            >
-              <img
-                src={photo.url}
-                alt={photo.name}
-                className="w-full h-16 object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center p-3">
-                <div className="text-center slide-in-up">
-                  <span className="text-white text-sm font-bold drop-shadow-lg">{photo.name} ✨</span>
-                </div>
-              </div>
-            </Card>
-          ))}
+      {/* Search - Fixed below upload */}
+      <div className="p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-[140px] z-10">
+        <div className="relative">
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+          <Input
+            type="text"
+            placeholder="Search photos & effects..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full bg-dark-bg border-dark-border pl-10 focus:border-radiant-primary text-sm"
+          />
         </div>
       </div>
 
-      {/* Effects Library */}
+      {/* Scrollable Content Area */}
       <div className="flex-1 overflow-y-auto">
-        <div className="p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold flex items-center">
-              <Sparkles className="mr-2 text-radiant-secondary" />
+        {/* Sample Photos Section */}
+        <div className="p-4">
+          <h3 className="text-sm font-semibold mb-3 flex items-center text-radiant-accent">
+            <Images className="mr-2 h-4 w-4" />
+            Sample Photos
+          </h3>
+          <div className="space-y-2">
+            {samplePhotos.map((photo, index) => (
+              <Card
+                key={photo.id}
+                className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-radiant-primary/20"
+                onClick={() => handleSamplePhotoSelect(photo)}
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <div className="flex items-center p-2 space-x-3">
+                  <div className="flex-shrink-0">
+                    <img
+                      src={photo.url}
+                      alt={photo.name}
+                      className="w-12 h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                      {photo.name}
+                    </p>
+                    <p className="text-xs text-gray-400">Sample photo</p>
+                  </div>
+                  <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="w-2 h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Effects Library Section */}
+        <div className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-semibold flex items-center text-radiant-accent">
+              <Sparkles className="mr-2 h-4 w-4" />
               Effects Library
             </h3>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowFavorites(!showFavorites)}
-              className="text-gray-200 hover:text-white"
+              className="text-gray-400 hover:text-white h-6 w-6 p-0"
             >
-              <Star className="h-4 w-4" />
+              <Star className="h-3 w-3" />
             </Button>
           </div>
 
-          {/* Search */}
-          <div className="relative mb-6">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-200" />
-            <Input
-              type="text"
-              placeholder="Search effects..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-dark-bg border-dark-border pl-10 focus:border-radiant-primary"
-            />
-          </div>
-
           {/* Effect Categories */}
-          {Object.entries(groupedEffects).map(([category, templates]) => (
-            <div key={category} className="mb-6">
-              <h4 className="text-md font-medium mb-3 text-radiant-accent">
-                {getCategoryIcon(category)} {getCategoryTitle(category)}
-              </h4>
-              <div className="grid grid-cols-2 gap-3">
-                {templates.map((template, index) => (
-                  <Card
-                    key={template.id}
-                    className="bg-dark-bg rounded-lg p-3 cursor-pointer hover:bg-gray-800 transition-all duration-300 border-dark-border hover:border-radiant-primary hover:scale-105 hover:shadow-lg hover:shadow-radiant-primary/20 group bounce-in"
-                    onClick={() => handleEffectSelect(template)}
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    {template.thumbnailUrl ? (
-                      <img
-                        src={template.thumbnailUrl}
-                        alt={template.name}
-                        className="w-full h-16 object-cover rounded mb-2 group-hover:scale-110 transition-transform duration-300"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className={`w-full h-16 rounded mb-2 flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
-                        category === 'glitter' 
-                          ? 'bg-gradient-to-br from-yellow-400 to-yellow-600'
-                          : category === 'lighting'
-                          ? 'bg-gradient-to-br from-orange-400 to-pink-400'
-                          : category === 'winter'
-                          ? 'bg-gradient-to-br from-cyan-400 to-blue-400'
-                          : category === 'premium'
-                          ? 'bg-gradient-to-br from-purple-400 to-pink-400'
-                          : category === 'natural'
-                          ? 'bg-gradient-to-br from-green-400 to-emerald-400'
-                          : category === 'abstract'
-                          ? 'bg-gradient-to-br from-purple-500 to-indigo-500'
-                          : 'bg-gradient-to-br from-purple-400 to-pink-400'
-                      }`}>
-                        <span className="text-white text-3xl group-hover:animate-pulse">
-                          {(template as any).visualIcon || '✨'}
-                        </span>
+          <div className="space-y-4">
+            {Object.entries(groupedEffects).map(([category, templates]) => (
+              <div key={category}>
+                <h4 className="text-xs font-medium mb-2 text-gray-300 uppercase tracking-wide">
+                  {getCategoryIcon(category)} {getCategoryTitle(category)}
+                </h4>
+                <div className="space-y-1">
+                  {templates.map((template, index) => (
+                    <Card
+                      key={template.id}
+                      className="bg-dark-bg rounded-lg cursor-pointer hover:bg-gray-800 transition-all duration-200 border-dark-border hover:border-radiant-primary group"
+                      onClick={() => handleEffectSelect(template)}
+                      style={{ animationDelay: `${index * 0.03}s` }}
+                    >
+                      <div className="flex items-center p-2 space-x-3">
+                        <div className="flex-shrink-0">
+                          {template.thumbnailUrl ? (
+                            <img
+                              src={template.thumbnailUrl}
+                              alt={template.name}
+                              className="w-10 h-10 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
+                              category === 'glitter' 
+                                ? 'bg-gradient-to-br from-yellow-400 to-yellow-600'
+                                : category === 'lighting'
+                                ? 'bg-gradient-to-br from-orange-400 to-pink-400'
+                                : category === 'winter'
+                                ? 'bg-gradient-to-br from-cyan-400 to-blue-400'
+                                : category === 'premium'
+                                ? 'bg-gradient-to-br from-purple-400 to-pink-400'
+                                : category === 'natural'
+                                ? 'bg-gradient-to-br from-green-400 to-emerald-400'
+                                : category === 'abstract'
+                                ? 'bg-gradient-to-br from-purple-500 to-indigo-500'
+                                : 'bg-gradient-to-br from-purple-400 to-pink-400'
+                            }`}>
+                              <span className="text-white text-lg">
+                                {(template as any).visualIcon || '✨'}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                            {template.name}
+                          </p>
+                          <p className="text-xs text-gray-400 capitalize">{category} effect</p>
+                        </div>
+                        <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="w-2 h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                        </div>
                       </div>
-                    )}
-                    <p className="text-xs text-center text-gray-300 group-hover:text-radiant-primary transition-colors">{template.name}</p>
-                  </Card>
-                ))}
+                    </Card>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </aside>
