@@ -141,12 +141,17 @@ export default function EffectsSidebar({
       {/* Upload Section */}
       <div className="p-6 border-b border-dark-border">
         <label htmlFor="file-upload" className="block">
-          <div className="border-2 border-dashed border-dark-border rounded-xl p-8 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/5 hover:scale-105 group">
-            <CloudUpload className="h-12 w-12 text-radiant-primary mx-auto mb-4 group-hover:animate-bounce" />
-            <h3 className="text-lg font-semibold mb-2 group-hover:text-radiant-primary transition-colors">Drop photos here</h3>
-            <p className="text-gray-200 text-sm mb-4">or click to browse</p>
-            <Button className="bg-radiant-primary hover:bg-blue-600 pulse-glow">
-              Choose Files ✨
+          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-6 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 hover:scale-105 group bg-radiant-primary/5">
+            <div className="relative">
+              <CloudUpload className="h-16 w-16 text-radiant-primary mx-auto mb-3 group-hover:animate-bounce drop-shadow-lg" />
+              <div className="absolute -top-1 -right-1 w-6 h-6 bg-radiant-accent rounded-full flex items-center justify-center animate-pulse">
+                <span className="text-xs font-bold text-black">+</span>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold mb-2 group-hover:text-radiant-primary transition-colors text-white">Drop photos here</h3>
+            <p className="text-gray-200 text-sm mb-3">or click to browse</p>
+            <Button className="bg-radiant-primary hover:bg-blue-600 pulse-glow text-sm px-4 py-2">
+              Choose Files
             </Button>
           </div>
           <input
@@ -165,7 +170,7 @@ export default function EffectsSidebar({
           <Images className="mr-2 text-radiant-accent" />
           Sample Photos
         </h3>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-2">
           {samplePhotos.map((photo) => (
             <Card
               key={photo.id}
@@ -175,7 +180,7 @@ export default function EffectsSidebar({
               <img
                 src={photo.url}
                 alt={photo.name}
-                className="w-full h-20 object-cover"
+                className="w-full h-16 object-cover"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center p-3">
