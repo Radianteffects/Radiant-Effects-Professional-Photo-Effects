@@ -21,6 +21,11 @@ function App() {
   const [showTutorial, setShowTutorial] = useState(false);
 
   useEffect(() => {
+    // Apply dark theme immediately
+    document.documentElement.classList.add('dark');
+    document.body.style.backgroundColor = 'hsl(240, 15%, 9%)';
+    document.body.style.color = 'hsl(0, 0%, 95%)';
+    
     // Show tutorial for first-time users
     const tutorialSeen = localStorage.getItem('radiant-effects-tutorial-seen');
     if (!tutorialSeen) {
