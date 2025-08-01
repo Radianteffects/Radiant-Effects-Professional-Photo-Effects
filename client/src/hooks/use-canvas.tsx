@@ -316,6 +316,74 @@ export function useCanvas() {
     }
   }, []);
 
+  // Rose Gold Shimmer Effect
+  const applyRoseGoldShimmerEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
+    const particleCount = Math.floor(((effect.properties.particleCount || 140) * (effect.properties.intensity || 90)) / 10000);
+    const baseSize = (effect.properties.size || 8) / 4;
+    const speed = (effect.properties.speed || 0.4) * 0.001;
+    
+    // Rose gold color palette
+    const roseGoldColors = ['#E8B4B8', '#D4A574', '#C9A96E', '#B76E79', '#E2A478'];
+    const seed = effect.id ? effect.id.hashCode() : 55555;
+    
+    for (let i = 0; i < particleCount; i++) {
+      const particleSeed = seed + i;
+      const baseX = (Math.sin(particleSeed * 0.8) * 0.5 + 0.5) * canvas.width;
+      const baseY = (Math.cos(particleSeed * 1.1) * 0.5 + 0.5) * canvas.height;
+      
+      // Gentle floating motion
+      const x = baseX + Math.sin(timestamp * speed + i * 0.12) * 18;
+      const y = baseY + Math.cos(timestamp * speed * 0.6 + i * 0.18) * 12;
+      
+      const shimmerPhase = (timestamp * 0.003 + i * 0.4) % (Math.PI * 2);
+      const shimmer = 0.3 + Math.sin(shimmerPhase) * 0.7;
+      const size = baseSize * (0.8 + shimmer * 0.4);
+      
+      // Color variation for organic feel
+      const colorIndex = Math.floor((i * 0.3 + timestamp * 0.0005) % roseGoldColors.length);
+      const baseColor = roseGoldColors[colorIndex];
+      
+      // Main rose gold particle
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, size * 3);
+      gradient.addColorStop(0, `${baseColor}${Math.floor(shimmer * 255).toString(16).padStart(2, '0')}`);
+      gradient.addColorStop(0.4, `${baseColor}${Math.floor(shimmer * 180).toString(16).padStart(2, '0')}`);
+      gradient.addColorStop(0.8, `${baseColor}${Math.floor(shimmer * 100).toString(16).padStart(2, '0')}`);
+      gradient.addColorStop(1, 'transparent');
+      
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Elegant shimmer rays for brighter particles
+      if (shimmer > 0.6) {
+        const rays = 6;
+        for (let ray = 0; ray < rays; ray++) {
+          const angle = (ray / rays) * Math.PI * 2 + timestamp * 0.0008;
+          const rayLength = size * (1.2 + shimmer * 0.8);
+          
+          ctx.strokeStyle = `#F4E4BC${Math.floor(shimmer * 150).toString(16).padStart(2, '0')}`;
+          ctx.lineWidth = Math.max(0.3, size * 0.15);
+          
+          ctx.beginPath();
+          ctx.moveTo(x - rayLength * Math.cos(angle), y - rayLength * Math.sin(angle));
+          ctx.lineTo(x + rayLength * Math.cos(angle), y + rayLength * Math.sin(angle));
+          ctx.stroke();
+        }
+        
+        // Soft golden center highlight
+        const centerGradient = ctx.createRadialGradient(x, y, 0, x, y, size * 0.8);
+        centerGradient.addColorStop(0, `#F5E6D3${Math.floor(shimmer * 200).toString(16).padStart(2, '0')}`);
+        centerGradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = centerGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }, []);
+
   // Basic effects for fallback
   const applyAnimatedGlowEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
     const intensity = (effect.properties.intensity || 50) / 100;
@@ -367,6 +435,8 @@ export function useCanvas() {
             applySnowEffect(ctx, canvas, effect, timestamp);
           } else if (effect.name === 'Rainbow Sparkles') {
             applyRainbowGlitterEffect(ctx, canvas, effect, timestamp);
+          } else if (effect.name === 'Rose Gold Shimmer') {
+            applyRoseGoldShimmerEffect(ctx, canvas, effect, timestamp);
           } else {
             applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
           }
@@ -384,7 +454,7 @@ export function useCanvas() {
           applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
       }
     });
-  }, [fitImageToCanvas, applyAnimatedParticleEffect, applyDiamondSparkleEffect, applySilverSparkleEffect, applySnowEffect, applyColoredGlitterEffect, applyRainbowGlitterEffect, applyAnimatedGlowEffect, applyFilterEffect, applyOverlayEffect]);
+  }, [fitImageToCanvas, applyAnimatedParticleEffect, applyDiamondSparkleEffect, applySilverSparkleEffect, applySnowEffect, applyColoredGlitterEffect, applyRainbowGlitterEffect, applyRoseGoldShimmerEffect, applyAnimatedGlowEffect, applyFilterEffect, applyOverlayEffect]);
 
   return {
     drawImageWithEffects,
