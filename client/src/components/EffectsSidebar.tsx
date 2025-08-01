@@ -139,15 +139,15 @@ export default function EffectsSidebar({
   };
 
   return (
-    <aside className="w-80 bg-dark-surface border-r border-dark-border flex flex-col text-white">
+    <aside className="w-80 sm:w-80 w-full bg-dark-surface border-r border-dark-border flex flex-col text-white">
       {/* Upload Section - Fixed at top */}
-      <div className="p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-10">
+      <div className="p-2 sm:p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-10">
         <label htmlFor="file-upload" className="block">
-          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-4 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 group bg-radiant-primary/5">
-            <CloudUpload className="h-10 w-10 text-radiant-primary mx-auto mb-2 group-hover:scale-110 transition-transform" />
-            <h3 className="text-sm font-bold mb-1 group-hover:text-radiant-primary transition-colors text-white">Drop photos here</h3>
-            <p className="text-gray-300 text-xs mb-2">or click to browse</p>
-            <Button size="sm" className="bg-radiant-primary hover:bg-blue-600 text-xs px-3 py-1">
+          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-2 sm:p-4 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 group bg-radiant-primary/5">
+            <CloudUpload className="h-6 w-6 sm:h-10 sm:w-10 text-radiant-primary mx-auto mb-1 sm:mb-2 group-hover:scale-110 transition-transform" />
+            <h3 className="text-xs sm:text-sm font-bold mb-1 group-hover:text-radiant-primary transition-colors text-white">Drop photos</h3>
+            <p className="text-gray-300 text-xs mb-1 sm:mb-2 hidden sm:block">or click to browse</p>
+            <Button size="sm" className="bg-radiant-primary hover:bg-blue-600 text-xs px-2 sm:px-3 py-1">
               Choose Files
             </Button>
           </div>
@@ -162,15 +162,15 @@ export default function EffectsSidebar({
       </div>
 
       {/* Search - Fixed below upload */}
-      <div className="p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-[140px] z-10">
+      <div className="p-2 sm:p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-[80px] sm:top-[140px] z-10">
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-2.5 h-3 w-3 sm:h-4 sm:w-4 text-gray-400" />
           <Input
             type="text"
-            placeholder="Search photos & effects..."
+            placeholder="Search..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-dark-bg border-dark-border pl-10 focus:border-radiant-primary text-sm"
+            className="w-full bg-dark-bg border-dark-border pl-8 sm:pl-10 focus:border-radiant-primary text-xs sm:text-sm h-8 sm:h-10"
           />
         </div>
       </div>
@@ -178,12 +178,12 @@ export default function EffectsSidebar({
       {/* Scrollable Content Area */}
       <div className="flex-1 overflow-y-auto">
         {/* Sample Photos Section */}
-        <div className="p-4">
-          <h3 className="text-sm font-semibold mb-3 flex items-center text-radiant-accent">
-            <Images className="mr-2 h-4 w-4" />
+        <div className="p-2 sm:p-4">
+          <h3 className="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 flex items-center text-radiant-accent">
+            <Images className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
             Sample Photos
           </h3>
-          <div className="space-y-2">
+          <div className="space-y-1 sm:space-y-2">
             {samplePhotos.map((photo, index) => (
               <Card
                 key={photo.id}
@@ -191,23 +191,23 @@ export default function EffectsSidebar({
                 onClick={() => handleSamplePhotoSelect(photo)}
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
-                <div className="flex items-center p-2 space-x-3">
+                <div className="flex items-center p-1 sm:p-2 space-x-2 sm:space-x-3">
                   <div className="flex-shrink-0">
                     <img
                       src={photo.url}
                       alt={photo.name}
-                      className="w-12 h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                      className="w-8 h-8 sm:w-12 sm:h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
                       loading="lazy"
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                    <p className="text-xs sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
                       {photo.name}
                     </p>
-                    <p className="text-xs text-gray-400">Sample photo</p>
+                    <p className="text-xs text-gray-400 hidden sm:block">Sample photo</p>
                   </div>
                   <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-2 h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                    <div className="w-1 h-1 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
                   </div>
                 </div>
               </Card>
@@ -216,28 +216,28 @@ export default function EffectsSidebar({
         </div>
 
         {/* Effects Library Section */}
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold flex items-center text-radiant-accent">
-              <Sparkles className="mr-2 h-4 w-4" />
+        <div className="p-2 sm:p-4">
+          <div className="flex items-center justify-between mb-2 sm:mb-3">
+            <h3 className="text-xs sm:text-sm font-semibold flex items-center text-radiant-accent">
+              <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
               Effects Library
             </h3>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowFavorites(!showFavorites)}
-              className="text-gray-400 hover:text-white h-6 w-6 p-0"
+              className="text-gray-400 hover:text-white h-4 w-4 sm:h-6 sm:w-6 p-0"
             >
-              <Star className="h-3 w-3" />
+              <Star className="h-2 w-2 sm:h-3 sm:w-3" />
             </Button>
           </div>
 
           {/* Effect Categories */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {Object.entries(groupedEffects).map(([category, templates]) => (
               <div key={category}>
-                <h4 className="text-xs font-medium mb-2 text-gray-300 uppercase tracking-wide">
-                  {getCategoryIcon(category)} {getCategoryTitle(category)}
+                <h4 className="text-xs font-medium mb-1 sm:mb-2 text-gray-300 uppercase tracking-wide">
+                  {getCategoryIcon(category)} <span className="hidden sm:inline">{getCategoryTitle(category)}</span>
                 </h4>
                 <div className="space-y-1">
                   {templates.map((template, index) => (
@@ -247,17 +247,17 @@ export default function EffectsSidebar({
                       onClick={() => handleEffectSelect(template)}
                       style={{ animationDelay: `${index * 0.03}s` }}
                     >
-                      <div className="flex items-center p-2 space-x-3">
+                      <div className="flex items-center p-1 sm:p-2 space-x-2 sm:space-x-3">
                         <div className="flex-shrink-0">
                           {template.thumbnailUrl ? (
                             <img
                               src={template.thumbnailUrl}
                               alt={template.name}
-                              className="w-10 h-10 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                              className="w-6 h-6 sm:w-10 sm:h-10 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
                               loading="lazy"
                             />
                           ) : (
-                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
+                            <div className={`w-6 h-6 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
                               category === 'glitter' 
                                 ? 'bg-gradient-to-br from-yellow-400 to-yellow-600'
                                 : category === 'lighting'
@@ -272,20 +272,20 @@ export default function EffectsSidebar({
                                 ? 'bg-gradient-to-br from-purple-500 to-indigo-500'
                                 : 'bg-gradient-to-br from-purple-400 to-pink-400'
                             }`}>
-                              <span className="text-white text-lg">
+                              <span className="text-white text-sm sm:text-lg">
                                 {(template as any).visualIcon || '✨'}
                               </span>
                             </div>
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                          <p className="text-xs sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
                             {template.name}
                           </p>
-                          <p className="text-xs text-gray-400 capitalize">{category} effect</p>
+                          <p className="text-xs text-gray-400 capitalize hidden sm:block">{category} effect</p>
                         </div>
                         <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <div className="w-2 h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                          <div className="w-1 h-1 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
                         </div>
                       </div>
                     </Card>

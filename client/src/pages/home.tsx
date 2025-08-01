@@ -302,46 +302,49 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
       {/* App Header */}
-      <header className="bg-dark-surface border-b border-dark-border px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-radiant-primary to-radiant-secondary rounded-lg flex items-center justify-center">
-              <WandSparkles className="text-white text-xl" />
+      <header className="bg-dark-surface border-b border-dark-border px-2 sm:px-6 py-2 sm:py-4 flex items-center justify-between">
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-radiant-primary to-radiant-secondary rounded-lg flex items-center justify-center">
+              <WandSparkles className="text-white text-lg sm:text-xl" />
             </div>
-            <div>
+            <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-white">Radiant Effects</h1>
               <p className="text-xs text-gray-200">Professional Photo Effects</p>
+            </div>
+            <div className="sm:hidden">
+              <h1 className="text-lg font-bold text-white">Radiant</h1>
             </div>
           </div>
 
           {/* Undo/Redo Controls */}
-          <div className="flex items-center space-x-1 border-l border-dark-border pl-4">
+          <div className="flex items-center space-x-1 border-l border-dark-border pl-2 sm:pl-4">
             <Button
               variant="ghost"
               size="sm"
               onClick={handleUndo}
               disabled={historyIndex <= 0}
-              className="p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
+              className="p-1 sm:p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
               title="Undo (Ctrl+Z)"
             >
-              <Undo2 className="h-4 w-4" />
+              <Undo2 className="h-3 w-3 sm:h-4 sm:w-4" />
             </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={handleRedo}
               disabled={historyIndex >= effectHistory.length - 1}
-              className="p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
+              className="p-1 sm:p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
               title="Redo (Ctrl+Y)"
             >
-              <Redo2 className="h-4 w-4" />
+              <Redo2 className="h-3 w-3 sm:h-4 sm:w-4" />
             </Button>
           </div>
         </div>
         
-        <div className="flex items-center space-x-4">
-          {/* Offline Status Indicator */}
-          <div className={`flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+        <div className="flex items-center space-x-1 sm:space-x-4">
+          {/* Offline Status Indicator - Hidden on small mobile */}
+          <div className={`hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
             isOnline 
               ? 'bg-green-900/20 text-green-400 border border-green-700/30' 
               : 'bg-orange-900/20 text-orange-400 border border-orange-700/30'
@@ -354,7 +357,7 @@ export default function Home() {
             ) : (
               <>
                 <WifiOff className="w-3 h-3" />
-                <span>Offline Mode</span>
+                <span>Offline</span>
                 <HardDrive className="w-3 h-3" />
               </>
             )}
@@ -362,39 +365,84 @@ export default function Home() {
 
           <Button 
             onClick={handleNewProject}
-            className="bg-radiant-primary hover:bg-blue-600 hover:scale-105 transition-all duration-300 pulse-glow"
+            size="sm"
+            className="bg-radiant-primary hover:bg-blue-600 transition-all duration-300 pulse-glow text-xs sm:text-sm"
             disabled={createProjectMutation.isPending}
           >
-            <Plus className="mr-2 h-4 w-4" />
-            New Project ✨
+            <Plus className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+            <span className="hidden sm:inline">New Project ✨</span>
+            <span className="sm:hidden">New</span>
           </Button>
           <Button 
             onClick={handleExport}
             variant="outline"
+            size="sm"
             disabled={exportMutation.isPending || !currentImage}
             title={isOffline ? "Export works offline using local processing" : "Export image"}
-            className="hover:scale-105 transition-all duration-300"
+            className="transition-all duration-300 text-xs sm:text-sm"
           >
-            <Download className="mr-2 h-4 w-4" />
-            Export 📸
+            <Download className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+            <span className="hidden sm:inline">Export 📸</span>
+            <span className="sm:hidden">Save</span>
           </Button>
           <Button 
             onClick={() => {
               window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
-              // Trigger donation success event for thank you modal
               window.dispatchEvent(new Event('donation-success'));
             }}
-            className="bg-radiant-accent hover:bg-yellow-500 text-black hover:scale-105 transition-all duration-300 shimmer"
+            size="sm"
+            className="bg-radiant-accent hover:bg-yellow-500 text-black transition-all duration-300 shimmer text-xs sm:text-sm"
             disabled={isOffline}
             title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects via PayPal"}
           >
-            <Heart className="mr-2 h-4 w-4" />
-            Support ($2) 💖
+            <Heart className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+            <span className="hidden sm:inline">Support ($2) 💖</span>
+            <span className="sm:hidden">$2</span>
           </Button>
         </div>
       </header>
 
-      <div className="flex h-[calc(100vh-73px)]">
+      {/* Mobile Layout: Stack vertically */}
+      <div className="block sm:hidden h-[calc(100vh-60px)]">
+        {/* Mobile Canvas */}
+        <div className="h-1/2 border-b border-dark-border">
+          <MainCanvas
+            currentImage={currentImage}
+            activeEffects={effectsVisible ? activeEffects : []}
+          />
+        </div>
+        
+        {/* Mobile Effects & Properties Tabs */}
+        <div className="h-1/2 flex">
+          <div className="w-1/2 border-r border-dark-border">
+            <EffectsSidebar 
+              effectTemplates={effectTemplates}
+              samplePhotos={samplePhotos}
+              onImageSelect={handleImageSelect}
+              onEffectAdd={handleEffectAdd}
+            />
+          </div>
+          <div className="w-1/2">
+            <PropertiesPanel
+              activeEffects={activeEffects}
+              onEffectUpdate={handleEffectUpdate}
+              onEffectRemove={handleEffectRemove}
+              onEffectAdd={handleEffectAdd}
+              onToggleAllEffects={handleToggleAllEffects}
+              effectsVisible={effectsVisible}
+              currentImage={currentImage}
+              onExport={handleExport}
+              exportLoading={exportMutation.isPending}
+              onImageProcessed={(processedImageUrl) => {
+                setCurrentImage(processedImageUrl);
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Layout: Side by side */}
+      <div className="hidden sm:flex h-[calc(100vh-73px)]">
         <EffectsSidebar 
           effectTemplates={effectTemplates}
           samplePhotos={samplePhotos}
