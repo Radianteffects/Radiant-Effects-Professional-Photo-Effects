@@ -1,7 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { X, Heart, Coffee, Star } from 'lucide-react';
-import PayPalButtonWithTracking from './PayPalButtonWithTracking';
+import { X, Heart, Coffee, Star, ExternalLink } from 'lucide-react';
 
 interface DonationPromptProps {
   isOpen: boolean;
@@ -43,14 +42,22 @@ export default function DonationPrompt({ isOpen, onClose, onSnooze }: DonationPr
               <span className="text-sm font-medium">Buy us a coffee?</span>
             </div>
             
-            <PayPalButtonWithTracking
-              amount="2.00"
-              currency="USD"
-              intent="CAPTURE"
-            />
+            <Button
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 font-semibold transition-all duration-300 hover:scale-105"
+              onClick={() => {
+                window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
+                // Trigger donation success event for thank you modal
+                window.dispatchEvent(new Event('donation-success'));
+                onClose();
+              }}
+            >
+              <Heart className="w-4 h-4 mr-2 text-red-400" />
+              Donate $2.00
+              <ExternalLink className="w-3 h-3 ml-2" />
+            </Button>
             
             <p className="text-xs text-gray-300 mt-2">
-              Just $2.00 to support development
+              Secure PayPal.me donation - opens in new window
             </p>
           </div>
           

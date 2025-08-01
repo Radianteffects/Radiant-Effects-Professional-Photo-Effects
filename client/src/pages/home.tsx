@@ -379,10 +379,14 @@ export default function Home() {
             Export 📸
           </Button>
           <Button 
-            onClick={() => setShowSupport(true)}
+            onClick={() => {
+              window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
+              // Trigger donation success event for thank you modal
+              window.dispatchEvent(new Event('donation-success'));
+            }}
             className="bg-radiant-accent hover:bg-yellow-500 text-black hover:scale-105 transition-all duration-300 shimmer"
             disabled={isOffline}
-            title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects"}
+            title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects via PayPal"}
           >
             <Heart className="mr-2 h-4 w-4" />
             Support ($2) 💖
