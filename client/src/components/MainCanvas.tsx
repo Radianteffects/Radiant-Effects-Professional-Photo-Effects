@@ -10,13 +10,11 @@ import type { EffectData } from "@shared/schema";
 interface MainCanvasProps {
   currentImage: string | null;
   activeEffects: EffectData[];
-  onShowTutorial: () => void;
 }
 
 export default function MainCanvas({ 
   currentImage, 
-  activeEffects, 
-  onShowTutorial 
+  activeEffects
 }: MainCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [zoomLevel, setZoomLevel] = useState(100);
@@ -151,14 +149,7 @@ export default function MainCanvas({
             <Video className="mr-1 h-4 w-4" />
             Social Ads
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onShowTutorial}
-          >
-            <HelpCircle className="mr-1 h-4 w-4" />
-            Tutorial
-          </Button>
+
           <Button
             variant="outline"
             size="sm"

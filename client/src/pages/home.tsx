@@ -5,7 +5,7 @@ import { useOffline } from "@/hooks/use-offline";
 import EffectsSidebar from "@/components/EffectsSidebar";
 import MainCanvas from "@/components/MainCanvas";
 import PropertiesPanel from "@/components/PropertiesPanel";
-import TutorialModal from "@/components/TutorialModal";
+
 import SupportModal from "@/components/SupportModal";
 import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
@@ -20,7 +20,7 @@ import type { EffectData, ExportSettings } from "@shared/schema";
 export default function Home() {
   const [currentImage, setCurrentImage] = useState<string | null>(null);
   const [activeEffects, setActiveEffects] = useState<EffectData[]>([]);
-  const [showTutorial, setShowTutorial] = useState(false);
+
   const [showSupport, setShowSupport] = useState(false);
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const { toast } = useToast();
@@ -29,14 +29,7 @@ export default function Home() {
   const donationPrompt = useDonationPrompt();
   const thankYou = useThankYou();
 
-  // Check if this is the user's first visit
-  useEffect(() => {
-    const hasVisited = localStorage.getItem('radiant-effects-visited');
-    if (!hasVisited) {
-      setShowTutorial(true);
-      localStorage.setItem('radiant-effects-visited', 'true');
-    }
-  }, []);
+
 
   // Listen for donation success events
   useEffect(() => {
@@ -302,7 +295,6 @@ export default function Home() {
         <MainCanvas
           currentImage={currentImage}
           activeEffects={activeEffects}
-          onShowTutorial={() => setShowTutorial(true)}
         />
         
         <PropertiesPanel
@@ -319,11 +311,7 @@ export default function Home() {
         />
       </div>
 
-      <TutorialModal 
-        isOpen={showTutorial} 
-        onClose={() => setShowTutorial(false)} 
-      />
-      
+
       <SupportModal 
         isOpen={showSupport} 
         onClose={() => setShowSupport(false)} 
