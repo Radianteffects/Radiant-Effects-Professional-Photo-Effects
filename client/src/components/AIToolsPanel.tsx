@@ -144,7 +144,7 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
 
       {/* Etsy Store Advertisement */}
       <div className="mt-4">
-        <EtsyStoreAd storeUrl="YOUR_ETSY_STORE_LINK_HERE" />
+        <EtsyStoreAd storeUrl="https://www.etsy.com/shop/RadiantEffects" />
       </div>
     </div>
   );

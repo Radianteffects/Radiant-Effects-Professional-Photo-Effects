@@ -12,6 +12,8 @@ Radiant Effects is a full-stack photo editing application built with React and E
 - **Tutorial Removal**: Eliminated initial tutorial modal for streamlined user experience
 - **Sample Images Fix**: Replaced two broken Unsplash URLs (Portrait Model, City Lights) with working alternatives
 - **API Infrastructure**: Complete AI processing pipeline with progress tracking and error handling
+- **PayPal Integration Fix**: Resolved secure link issues by adding proper /paypal/ route prefixes for all endpoints
+- **Etsy Store Advertisement**: Added promotional card for RadiantEffects Etsy store in AI Tools panel with professional design and call-to-action
 
 ## User Preferences
 
