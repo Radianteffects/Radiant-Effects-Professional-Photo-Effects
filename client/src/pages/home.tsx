@@ -11,7 +11,7 @@ import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -22,6 +22,8 @@ export default function Home() {
   const [activeEffects, setActiveEffects] = useState<EffectData[]>([]);
   const [hiddenEffects, setHiddenEffects] = useState<EffectData[]>([]);
   const [effectsVisible, setEffectsVisible] = useState(true);
+  const [effectHistory, setEffectHistory] = useState<EffectData[][]>([[]]);
+  const [historyIndex, setHistoryIndex] = useState(0);
 
   const [showSupport, setShowSupport] = useState(false);
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
@@ -58,6 +60,24 @@ export default function Home() {
       });
     }
   }, [isOnline, hasBeenOffline, toast]);
+
+  // Keyboard shortcuts for undo/redo
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey) {
+        if (event.key === 'z' && !event.shiftKey) {
+          event.preventDefault();
+          handleUndo();
+        } else if ((event.key === 'y') || (event.key === 'z' && event.shiftKey)) {
+          event.preventDefault();
+          handleRedo();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [historyIndex, effectHistory]);
 
   // Auto-save projects locally when offline
   useEffect(() => {
@@ -192,7 +212,9 @@ export default function Home() {
   };
 
   const handleEffectAdd = (effectData: EffectData) => {
-    setActiveEffects(prev => [...prev, effectData]);
+    const newEffects = [...activeEffects, effectData];
+    setActiveEffects(newEffects);
+    addToHistory(newEffects);
     trackEffectApplied(); // Track for donation prompt
     donationPrompt.maybeShowRandomPrompt(); // Maybe show random donation prompt
     toast({
@@ -202,21 +224,57 @@ export default function Home() {
   };
 
   const handleEffectUpdate = (effectId: string, updatedProperties: Partial<EffectData['properties']>) => {
-    setActiveEffects(prev => 
-      prev.map(effect => 
-        effect.id === effectId 
-          ? { ...effect, properties: { ...effect.properties, ...updatedProperties } }
-          : effect
-      )
+    const newEffects = activeEffects.map(effect => 
+      effect.id === effectId 
+        ? { ...effect, properties: { ...effect.properties, ...updatedProperties } }
+        : effect
     );
+    setActiveEffects(newEffects);
+    addToHistory(newEffects);
   };
 
   const handleEffectRemove = (effectId: string) => {
-    setActiveEffects(prev => prev.filter(effect => effect.id !== effectId));
+    const newEffects = activeEffects.filter(effect => effect.id !== effectId);
+    setActiveEffects(newEffects);
+    addToHistory(newEffects);
     toast({
       title: "Effect Removed",
       description: "Effect has been removed from your image.",
     });
+  };
+
+  // History management functions
+  const addToHistory = (effects: EffectData[]) => {
+    const newHistory = effectHistory.slice(0, historyIndex + 1);
+    newHistory.push([...effects]);
+    setEffectHistory(newHistory);
+    setHistoryIndex(newHistory.length - 1);
+  };
+
+  const handleUndo = () => {
+    if (historyIndex > 0) {
+      const previousIndex = historyIndex - 1;
+      const previousEffects = effectHistory[previousIndex];
+      setActiveEffects([...previousEffects]);
+      setHistoryIndex(previousIndex);
+      toast({
+        title: "Undone",
+        description: "Previous action has been undone.",
+      });
+    }
+  };
+
+  const handleRedo = () => {
+    if (historyIndex < effectHistory.length - 1) {
+      const nextIndex = historyIndex + 1;
+      const nextEffects = effectHistory[nextIndex];
+      setActiveEffects([...nextEffects]);
+      setHistoryIndex(nextIndex);
+      toast({
+        title: "Redone",
+        description: "Action has been redone.",
+      });
+    }
   };
 
   const handleToggleAllEffects = () => {
@@ -254,6 +312,30 @@ export default function Home() {
               <h1 className="text-xl font-bold text-white">Radiant Effects</h1>
               <p className="text-xs text-gray-200">Professional Photo Effects</p>
             </div>
+          </div>
+
+          {/* Undo/Redo Controls */}
+          <div className="flex items-center space-x-1 border-l border-dark-border pl-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleUndo}
+              disabled={historyIndex <= 0}
+              className="p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
+              title="Undo (Ctrl+Z)"
+            >
+              <Undo2 className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleRedo}
+              disabled={historyIndex >= effectHistory.length - 1}
+              className="p-2 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-gray-300 hover:text-white"
+              title="Redo (Ctrl+Y)"
+            >
+              <Redo2 className="h-4 w-4" />
+            </Button>
           </div>
         </div>
         
