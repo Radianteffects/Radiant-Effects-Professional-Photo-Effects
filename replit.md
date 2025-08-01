@@ -8,6 +8,12 @@ Radiant Effects is a full-stack photo editing application built with React and E
 
 Preferred communication style: Simple, everyday language.
 
+## Business Model
+
+Target Market: Print-on-demand (POD) creators and storefronts (Shopify/Etsy sellers)
+Pricing: $1 service charge per use
+Positioning: Dual-purpose tool for photo editing AND content creator showcasing on 3D models
+
 ## System Architecture
 
 The application follows a monorepo structure with clear separation between client and server code:
@@ -36,17 +42,21 @@ The application follows a monorepo structure with clear separation between clien
 
 ### Core Features
 1. **Image Upload & Management**: File upload with validation, sample photo gallery
-2. **Effect System**: Modular effect templates (winter, lighting, glitter categories)
+2. **Effect System**: Modular effect templates (glitter, winter, lighting, premium categories)
 3. **Real-time Canvas Editing**: Live preview with undo/redo functionality
-4. **Export System**: Multiple format support (JPG, PNG, WebP) with quality settings
-5. **3D Preview**: T-shirt mockup visualization using Three.js
+4. **Download System**: 
+   - Quick Download: Direct canvas-to-file download with current effects applied
+   - Export System: Server-processed export with multiple format support (JPG, PNG, WebP)
+5. **3D Preview**: T-shirt mockup visualization using Three.js for POD creators
+6. **Content Creator Tools**: Showcase edited images on 3D models for customer engagement
 
 ### UI Components
 - **Effects Sidebar**: Browse and search effect templates by category
 - **Main Canvas**: Primary editing workspace with zoom and tool controls
 - **Properties Panel**: Real-time effect parameter adjustment (intensity, opacity, size, speed)
 - **Tutorial System**: First-time user onboarding modal
-- **Support Modal**: User engagement with PayPal integration
+- **Support Modal**: User engagement with PayPal integration ($1 pricing model)
+- **Download Interface**: Quick download button in properties panel for instant file saving
 
 ### Data Models
 - **Projects**: Image projects with applied effects and export settings

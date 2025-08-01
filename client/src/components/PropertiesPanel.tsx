@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload, Maximize2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import ThreeDViewer from './ThreeDViewer';
 import FBXViewer from './FBXViewer';
 import ModelPreviewScreen from './ModelPreviewScreen';
@@ -38,9 +39,66 @@ export default function PropertiesPanel({
   const [showFullPreview, setShowFullPreview] = useState(false);
 
   const currentEffect = activeEffects[activeEffects.length - 1];
+  const { toast } = useToast();
 
   const handleIntensityChange = (effectId: string, value: number[]) => {
     onEffectUpdate(effectId, { intensity: value[0] });
+  };
+
+  const handleQuickDownload = () => {
+    if (!currentImage) {
+      toast({
+        title: "No Image Selected",
+        description: "Please select or upload an image first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Get the canvas from MainCanvas component
+    const canvas = document.querySelector('canvas') as HTMLCanvasElement;
+    if (!canvas) {
+      toast({
+        title: "Canvas Not Found",
+        description: "Please wait for the image to load completely.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      // Convert canvas to blob and download
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          toast({
+            title: "Download Failed",
+            description: "Unable to generate image data.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `radiant-effects-${Date.now()}.${exportFormat}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        toast({
+          title: "Download Complete",
+          description: "Your edited image has been downloaded successfully!",
+        });
+      }, `image/${exportFormat}`, exportFormat === 'jpg' ? exportQuality / 100 : undefined);
+    } catch (error) {
+      toast({
+        title: "Download Failed",
+        description: "An error occurred while downloading the image.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleOpacityChange = (effectId: string, value: number[]) => {
@@ -888,12 +946,13 @@ export default function PropertiesPanel({
               {exportLoading ? 'Exporting...' : 'Export Image'}
             </Button>
             <Button
+              onClick={handleQuickDownload}
               variant="outline"
-              className="w-full bg-radiant-secondary hover:bg-purple-600 text-white border-radiant-secondary"
+              className="w-full border-radiant-accent text-radiant-accent hover:bg-radiant-accent hover:text-black"
               disabled={!currentImage}
             >
-              <Share className="mr-2 h-4 w-4" />
-              Share to Social
+              <Download className="mr-2 h-4 w-4" />
+              Quick Download
             </Button>
           </div>
         </div>

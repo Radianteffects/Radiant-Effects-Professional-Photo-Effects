@@ -220,7 +220,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       {
         id: "portrait1",
         name: "Portrait Sample",
-        url: "https://images.unsplash.com/photo-1494790108755-2616b612b77c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+        url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         category: "portrait"
       },
       {

@@ -266,7 +266,7 @@ export default function Home() {
             title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects"}
           >
             <Heart className="mr-2 h-4 w-4" />
-            Support ($2)
+            Support ($1)
           </Button>
         </div>
       </header>
