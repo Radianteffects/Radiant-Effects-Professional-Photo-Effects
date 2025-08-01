@@ -244,29 +244,30 @@ export default function Home() {
 
           <Button 
             onClick={handleNewProject}
-            className="bg-radiant-primary hover:bg-blue-600"
+            className="bg-radiant-primary hover:bg-blue-600 hover:scale-105 transition-all duration-300 pulse-glow"
             disabled={createProjectMutation.isPending}
           >
             <Plus className="mr-2 h-4 w-4" />
-            New Project
+            New Project ✨
           </Button>
           <Button 
             onClick={handleExport}
             variant="outline"
             disabled={exportMutation.isPending || !currentImage}
             title={isOffline ? "Export works offline using local processing" : "Export image"}
+            className="hover:scale-105 transition-all duration-300"
           >
             <Download className="mr-2 h-4 w-4" />
-            Export
+            Export 📸
           </Button>
           <Button 
             onClick={() => setShowSupport(true)}
-            className="bg-radiant-accent hover:bg-yellow-500 text-black"
+            className="bg-radiant-accent hover:bg-yellow-500 text-black hover:scale-105 transition-all duration-300 shimmer"
             disabled={isOffline}
             title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects"}
           >
             <Heart className="mr-2 h-4 w-4" />
-            Support ($1)
+            Support ($1) 💖
           </Button>
         </div>
       </header>

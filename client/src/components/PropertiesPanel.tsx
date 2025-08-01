@@ -260,14 +260,15 @@ export default function PropertiesPanel({
           Quick Effects
         </h3>
         <div className="grid grid-cols-3 gap-2">
-          {quickEffects.map((effect) => (
+          {quickEffects.map((effect, index) => (
             <Button
               key={effect.id}
               variant="outline"
               onClick={() => handleQuickEffectApply(effect.id)}
-              className={`${effect.color} hover:opacity-80 p-2 h-auto flex flex-col items-center border-none text-white`}
+              className={`${effect.color} hover:opacity-80 hover:scale-110 p-2 h-auto flex flex-col items-center border-none text-white transition-all duration-300 group bounce-in`}
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <span className="text-lg mb-1">{effect.icon}</span>
+              <span className="text-lg mb-1 group-hover:animate-bounce">{effect.icon}</span>
               <span className="text-xs font-medium">{effect.name}</span>
             </Button>
           ))}
@@ -284,14 +285,14 @@ export default function PropertiesPanel({
         {currentEffect ? (
           <>
             {/* Current Effect */}
-            <Card className="mb-4 p-3 bg-dark-bg border-dark-border">
+            <Card className="mb-4 p-3 bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 bounce-in">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">{currentEffect.name}</span>
+                <span className="text-sm font-medium text-radiant-primary">✨ {currentEffect.name}</span>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => onEffectRemove(currentEffect.id)}
-                  className="text-gray-200 hover:text-white p-1 h-auto"
+                  className="text-gray-200 hover:text-red-400 hover:scale-110 transition-all duration-300 p-1 h-auto"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -948,11 +949,11 @@ export default function PropertiesPanel({
             <Button
               onClick={handleQuickDownload}
               variant="outline"
-              className="w-full border-radiant-accent text-radiant-accent hover:bg-radiant-accent hover:text-black"
+              className="w-full border-radiant-accent text-radiant-accent hover:bg-radiant-accent hover:text-black hover:scale-105 transition-all duration-300 shimmer"
               disabled={!currentImage}
             >
               <Download className="mr-2 h-4 w-4" />
-              Quick Download
+              Quick Download ⚡
             </Button>
           </div>
         </div>

@@ -141,12 +141,12 @@ export default function EffectsSidebar({
       {/* Upload Section */}
       <div className="p-6 border-b border-dark-border">
         <label htmlFor="file-upload" className="block">
-          <div className="border-2 border-dashed border-dark-border rounded-xl p-8 text-center hover:border-radiant-primary transition-colors cursor-pointer">
-            <CloudUpload className="h-12 w-12 text-radiant-primary mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Drop photos here</h3>
+          <div className="border-2 border-dashed border-dark-border rounded-xl p-8 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/5 hover:scale-105 group">
+            <CloudUpload className="h-12 w-12 text-radiant-primary mx-auto mb-4 group-hover:animate-bounce" />
+            <h3 className="text-lg font-semibold mb-2 group-hover:text-radiant-primary transition-colors">Drop photos here</h3>
             <p className="text-gray-200 text-sm mb-4">or click to browse</p>
-            <Button className="bg-radiant-primary hover:bg-blue-600">
-              Choose Files
+            <Button className="bg-radiant-primary hover:bg-blue-600 pulse-glow">
+              Choose Files ✨
             </Button>
           </div>
           <input
@@ -169,7 +169,7 @@ export default function EffectsSidebar({
           {samplePhotos.map((photo) => (
             <Card
               key={photo.id}
-              className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-colors"
+              className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-radiant-primary/20"
               onClick={() => handleSamplePhotoSelect(photo)}
             >
               <img
@@ -178,10 +178,10 @@ export default function EffectsSidebar({
                 className="w-full h-20 object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all flex items-center justify-center">
-                <span className="text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                  {photo.name}
-                </span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center p-3">
+                <div className="text-center slide-in-up">
+                  <span className="text-white text-sm font-bold drop-shadow-lg">{photo.name} ✨</span>
+                </div>
               </div>
             </Card>
           ))}
@@ -225,33 +225,37 @@ export default function EffectsSidebar({
                 {getCategoryIcon(category)} {getCategoryTitle(category)}
               </h4>
               <div className="grid grid-cols-2 gap-3">
-                {templates.map((template) => (
+                {templates.map((template, index) => (
                   <Card
                     key={template.id}
-                    className="bg-dark-bg rounded-lg p-3 cursor-pointer hover:bg-gray-800 transition-colors border-dark-border"
+                    className="bg-dark-bg rounded-lg p-3 cursor-pointer hover:bg-gray-800 transition-all duration-300 border-dark-border hover:border-radiant-primary hover:scale-105 hover:shadow-lg hover:shadow-radiant-primary/20 group bounce-in"
                     onClick={() => handleEffectSelect(template)}
+                    style={{ animationDelay: `${index * 0.1}s` }}
                   >
                     {template.thumbnailUrl ? (
                       <img
                         src={template.thumbnailUrl}
                         alt={template.name}
-                        className="w-full h-16 object-cover rounded mb-2"
+                        className="w-full h-16 object-cover rounded mb-2 group-hover:scale-110 transition-transform duration-300"
                         loading="lazy"
                       />
                     ) : (
-                      <div className={`w-full h-16 rounded mb-2 flex items-center justify-center ${
+                      <div className={`w-full h-16 rounded mb-2 flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
                         category === 'glitter' 
                           ? 'bg-gradient-to-br from-yellow-400 to-yellow-600'
                           : category === 'lighting'
                           ? 'bg-gradient-to-br from-orange-400 to-pink-400'
-                          : 'bg-gradient-to-br from-blue-400 to-purple-400'
+                          : category === 'winter'
+                          ? 'bg-gradient-to-br from-cyan-400 to-blue-400'
+                          : 'bg-gradient-to-br from-purple-400 to-pink-400'
                       }`}>
-                        {category === 'glitter' && <Sparkles className="text-white text-2xl" />}
-                        {category === 'lighting' && <Star className="text-white text-2xl" />}
-                        {category === 'winter' && <span className="text-white text-2xl">❄️</span>}
+                        {category === 'glitter' && <Sparkles className="text-white text-2xl group-hover:animate-spin" />}
+                        {category === 'lighting' && <Star className="text-white text-2xl group-hover:animate-pulse" />}
+                        {category === 'winter' && <span className="text-white text-2xl group-hover:animate-bounce">❄️</span>}
+                        {!['glitter', 'lighting', 'winter'].includes(category) && <Sparkles className="text-white text-2xl group-hover:animate-pulse" />}
                       </div>
                     )}
-                    <p className="text-xs text-center text-gray-300">{template.name}</p>
+                    <p className="text-xs text-center text-gray-300 group-hover:text-radiant-primary transition-colors">{template.name}</p>
                   </Card>
                 ))}
               </div>

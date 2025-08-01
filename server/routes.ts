@@ -219,38 +219,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const samplePhotos = [
       {
         id: "portrait1",
-        name: "Portrait Sample",
-        url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+        name: "Portrait Model",
+        url: "https://images.unsplash.com/photo-1494790108755-2616c2e21a67?w=400&h=400&fit=crop&crop=face",
         category: "portrait"
       },
       {
         id: "landscape1", 
-        name: "Landscape Sample",
-        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+        name: "Mountain Vista",
+        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
         category: "landscape"
       },
       {
         id: "urban1",
-        name: "Urban Sample",
-        url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+        name: "City Lights",
+        url: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1f?w=400&h=300&fit=crop",
         category: "urban"
       },
       {
         id: "nature1",
-        name: "Nature Sample", 
-        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+        name: "Forest Path", 
+        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop",
         category: "nature"
       },
       {
         id: "fashion1",
-        name: "Fashion Sample",
-        url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", 
+        name: "Fashion Style",
+        url: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=300&fit=crop", 
         category: "fashion"
       },
       {
         id: "architecture1",
-        name: "Architecture Sample",
-        url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+        name: "Modern Building",
+        url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop",
         category: "architecture"
       }
     ];
