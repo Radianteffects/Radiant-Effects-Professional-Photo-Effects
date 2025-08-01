@@ -10,9 +10,9 @@ Preferred communication style: Simple, everyday language.
 
 ## Business Model
 
-Target Market: Print-on-demand (POD) creators and storefronts (Shopify/Etsy sellers)
-Pricing: $1 service charge per use
-Positioning: Dual-purpose tool for photo editing AND content creator showcasing on 3D models
+Target Market: Visual effects creators, content creators, and POD creators
+Pricing: Free photo effects application
+Positioning: Professional-grade photo editing tool with real-time effects and 3D model showcasing
 
 ## System Architecture
 
