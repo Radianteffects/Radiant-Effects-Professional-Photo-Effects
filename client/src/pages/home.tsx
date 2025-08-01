@@ -312,6 +312,9 @@ export default function Home() {
           currentImage={currentImage}
           onExport={handleExport}
           exportLoading={exportMutation.isPending}
+          onImageProcessed={(processedImageUrl) => {
+            setCurrentImage(processedImageUrl);
+          }}
         />
       </div>
 

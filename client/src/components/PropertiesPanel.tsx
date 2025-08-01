@@ -5,6 +5,7 @@ import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Bolt, SlidersHorizontal, Download, Share, X, Box, Shirt, Upload, Maximize2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import AIToolsPanel from './AIToolsPanel';
 import ThreeDViewer from './ThreeDViewer';
 import FBXViewer from './FBXViewer';
 import ModelPreviewScreen from './ModelPreviewScreen';
@@ -18,6 +19,7 @@ interface PropertiesPanelProps {
   currentImage: string | null;
   onExport: () => void;
   exportLoading: boolean;
+  onImageProcessed?: (processedImageUrl: string) => void;
 }
 
 export default function PropertiesPanel({
@@ -28,6 +30,7 @@ export default function PropertiesPanel({
   currentImage,
   onExport,
   exportLoading,
+  onImageProcessed,
 }: PropertiesPanelProps) {
   const [exportFormat, setExportFormat] = useState<'jpg' | 'png' | 'webp'>('jpg');
   const [exportQuality, setExportQuality] = useState(90);
@@ -253,6 +256,12 @@ export default function PropertiesPanel({
 
   return (
     <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto text-white">
+      {/* AI Tools Panel */}
+      <AIToolsPanel 
+        currentImageUrl={currentImage} 
+        onImageProcessed={onImageProcessed || (() => {})} 
+      />
+
       {/* Quick Effects */}
       <div className="p-6 border-b border-dark-border">
         <h3 className="text-lg font-semibold mb-4 flex items-center">

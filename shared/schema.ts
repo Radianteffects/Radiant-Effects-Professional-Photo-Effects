@@ -36,6 +36,16 @@ export type EffectData = {
   };
 };
 
+export type AIProcessingData = {
+  id: string;
+  type: 'background-removal' | 'auto-enhancement' | 'object-removal';
+  status: 'pending' | 'processing' | 'completed' | 'failed';
+  originalImageUrl: string;
+  processedImageUrl?: string;
+  progress?: number;
+  error?: string;
+};
+
 export type ExportSettings = {
   format: 'jpg' | 'png' | 'webp';
   quality: number;
