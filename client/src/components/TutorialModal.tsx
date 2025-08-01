@@ -20,28 +20,56 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
     onClose();
   };
 
+  // Auto-close after 10 seconds if user doesn't interact
+  useEffect(() => {
+    if (isOpen) {
+      const timer = setTimeout(() => {
+        skipTutorial();
+      }, 10000);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-[60vw] sm:max-w-xs bg-dark-bg border-dark-border max-h-[40vh] overflow-y-auto">
+    <Dialog open={isOpen} onOpenChange={skipTutorial} modal={true}>
+      <DialogContent 
+        className="max-w-[60vw] sm:max-w-xs bg-dark-bg border-dark-border max-h-[40vh] overflow-y-auto dialog-content"
+        style={{ zIndex: 10000, pointerEvents: 'auto' }}
+        onPointerDownOutside={skipTutorial}
+        onEscapeKeyDown={skipTutorial}
+        onInteractOutside={skipTutorial}
+      >
         <DialogHeader>
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-white text-xs sm:text-sm">
+            <DialogTitle 
+              className="text-white text-xs sm:text-sm cursor-pointer" 
+              onClick={skipTutorial}
+            >
               Radiant Effects
             </DialogTitle>
-            <Button variant="ghost" size="sm" onClick={skipTutorial}>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={skipTutorial}
+              className="hover:bg-gray-700 hover:text-white pointer-events-auto cursor-pointer"
+              style={{ zIndex: 10001 }}
+            >
               <X className="h-3 w-3" />
             </Button>
           </div>
         </DialogHeader>
         
-        <div className="py-1 space-y-1 sm:space-y-2">
+        <div 
+          className="py-1 space-y-1 sm:space-y-2 pointer-events-auto cursor-pointer"
+          onClick={skipTutorial}
+        >
           {/* Minimal intro */}
           <div className="text-center">
             <h2 className="text-sm font-bold text-white mb-1">
               VFX Studio
             </h2>
             <p className="text-gray-300 text-xs">
-              34 effects ready
+              34 effects ready - Tap anywhere to start
             </p>
           </div>
 
@@ -59,8 +87,12 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
           {/* CTA */}
           <div className="text-center">
             <Button 
-              onClick={skipTutorial}
-              className="bg-gradient-to-r from-radiant-primary to-radiant-secondary hover:opacity-90 text-white px-3 py-1 text-xs font-medium w-full"
+              onClick={(e) => {
+                e.stopPropagation();
+                skipTutorial();
+              }}
+              className="bg-gradient-to-r from-radiant-primary to-radiant-secondary hover:opacity-90 text-white px-3 py-1 text-xs font-medium w-full pointer-events-auto cursor-pointer"
+              style={{ zIndex: 10001 }}
             >
               Launch Studio
             </Button>
