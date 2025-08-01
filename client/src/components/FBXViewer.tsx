@@ -206,9 +206,6 @@ export default function FBXViewer({ modelId, shirtGraphic, onModelChange }: FBXV
       textureLoader.load(
         shirtGraphic,
         (texture) => {
-          // Fix upside down texture issue
-          texture.flipY = false;
-          
           const graphicMaterial = new THREE.MeshPhysicalMaterial({
             map: texture,
             transparent: true,
