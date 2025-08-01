@@ -394,6 +394,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Sample photos endpoint with reliable working URLs
   app.get("/api/sample-photos", async (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
     const samplePhotos = [
       {
         id: "portrait1",
