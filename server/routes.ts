@@ -392,13 +392,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Sample photos endpoint
+  // Sample photos endpoint with reliable working URLs
   app.get("/api/sample-photos", async (req, res) => {
     const samplePhotos = [
       {
         id: "portrait1",
         name: "Portrait Model",
-        url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+        url: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
         category: "portrait"
       },
       {
@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       {
         id: "urban1",
         name: "City Lights",
-        url: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=300&fit=crop",
+        url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=300&fit=crop",
         category: "urban"
       },
       {
