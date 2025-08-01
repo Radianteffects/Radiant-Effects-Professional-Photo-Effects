@@ -266,6 +266,11 @@ export function useCanvas() {
     }
   }, []);
 
+  // Helper function to get effect color
+  const getEffectColor = (effect: EffectData) => {
+    return effect.properties.sparkleColor || '#FFD700';
+  };
+
   // Rainbow Glitter Effect
   const applyRainbowGlitterEffect = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, effect: EffectData, timestamp: number) => {
     const particleCount = Math.floor(((effect.properties.particleCount || 120) * (effect.properties.intensity || 85)) / 10000);
@@ -606,20 +611,22 @@ export function useCanvas() {
       switch (effect.type) {
         case 'particle':
           // Handle all particle effects based on effect name
+          const effectColor = getEffectColor(effect);
+          
           if (effect.name === 'Golden Rain') {
-            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effect.properties.sparkleColor || '#FFA500');
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           } else if (effect.name === 'Diamond Sparkle') {
-            applyDiamondSparkleEffect(ctx, canvas, effect, timestamp);
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           } else if (effect.name === 'Silver Dust') {
-            applySilverSparkleEffect(ctx, canvas, effect, timestamp);
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           } else if (effect.name === 'Snowfall') {
-            applySnowEffect(ctx, canvas, effect, timestamp);
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           } else if (effect.name === 'Winter Frost') {
             applyWinterFrostEffect(ctx, canvas, effect, timestamp);
           } else if (effect.name === 'Ice Crystals') {
             applyIceCrystalsEffect(ctx, canvas, effect, timestamp);
           } else if (effect.name === 'Blizzard') {
-            applyBlizzardEffect(ctx, canvas, effect, timestamp);
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           } else if (effect.name === 'Frozen Breath') {
             applyFrozenBreathEffect(ctx, canvas, effect, timestamp);
           } else if (effect.name === 'Rainbow Sparkles') {
@@ -627,7 +634,7 @@ export function useCanvas() {
           } else if (effect.name === 'Rose Gold Shimmer') {
             applyRoseGoldShimmerEffect(ctx, canvas, effect, timestamp);
           } else {
-            applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
+            applyColoredGlitterEffect(ctx, canvas, effect, timestamp, effectColor);
           }
           break;
         case 'glow':
@@ -647,7 +654,7 @@ export function useCanvas() {
           applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
       }
     });
-  }, [fitImageToCanvas, applyAnimatedParticleEffect, applyDiamondSparkleEffect, applySilverSparkleEffect, applySnowEffect, applyWinterFrostEffect, applyIceCrystalsEffect, applyBlizzardEffect, applyFrozenBreathEffect, applyColoredGlitterEffect, applyRainbowGlitterEffect, applyRoseGoldShimmerEffect, applyAnimatedGlowEffect, applyFilterEffect, applyOverlayEffect]);
+  }, [fitImageToCanvas, applyAnimatedParticleEffect, getEffectColor, applySnowEffect, applyWinterFrostEffect, applyIceCrystalsEffect, applyBlizzardEffect, applyFrozenBreathEffect, applyColoredGlitterEffect, applyRainbowGlitterEffect, applyRoseGoldShimmerEffect, applyAnimatedGlowEffect, applyFilterEffect, applyOverlayEffect]);
 
   return {
     drawImageWithEffects,

@@ -116,6 +116,10 @@ export default function PropertiesPanel({
     onEffectUpdate(effectId, { speed: value[0] });
   };
 
+  const handleColorChange = (effectId: string, color: string) => {
+    onEffectUpdate(effectId, { sparkleColor: color });
+  };
+
   const handleCustomPropertyChange = (effectId: string, property: string, value: number[]) => {
     onEffectUpdate(effectId, { [property]: value[0] });
   };
@@ -258,7 +262,7 @@ export default function PropertiesPanel({
     <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto text-white">
       {/* AI Tools Panel */}
       <AIToolsPanel 
-        currentImageUrl={currentImage} 
+        currentImageUrl={currentImage || undefined} 
         onImageProcessed={onImageProcessed || (() => {})} 
       />
 
@@ -378,6 +382,55 @@ export default function PropertiesPanel({
                   <span>Slow</span>
                   <span>{getSpeedLabel(currentEffect.properties.speed)}</span>
                   <span>Fast</span>
+                </div>
+              </div>
+            )}
+
+            {/* Color Control (for particle effects) */}
+            {(currentEffect.type === 'particle' || currentEffect.properties.sparkleColor !== undefined) && (
+              <div className="mb-6">
+                <label className="block text-sm font-medium mb-2">Particle Color</label>
+                <div className="flex items-center space-x-3">
+                  <input
+                    type="color"
+                    value={currentEffect.properties.sparkleColor || '#FFD700'}
+                    onChange={(e) => handleColorChange(currentEffect.id, e.target.value)}
+                    className="w-16 h-10 border-2 border-dark-border rounded-lg cursor-pointer bg-dark-bg hover:border-radiant-primary transition-all duration-300"
+                    title="Choose particle color"
+                  />
+                  <div className="flex-1">
+                    <div className="text-xs text-gray-200 mb-1">Custom Color</div>
+                    <div className="text-sm font-mono text-radiant-primary">
+                      {currentEffect.properties.sparkleColor || '#FFD700'}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Preset Color Options */}
+                <div className="mt-3">
+                  <div className="text-xs text-gray-200 mb-2">Quick Colors:</div>
+                  <div className="flex space-x-2 flex-wrap">
+                    {[
+                      { color: '#FFD700', name: 'Gold' },
+                      { color: '#C0C0C0', name: 'Silver' },
+                      { color: '#E8B4B8', name: 'Rose Gold' },
+                      { color: '#FF6B6B', name: 'Red' },
+                      { color: '#4ECDC4', name: 'Cyan' },
+                      { color: '#45B7D1', name: 'Blue' },
+                      { color: '#96CEB4', name: 'Green' },
+                      { color: '#FFEAA7', name: 'Yellow' },
+                      { color: '#DDA0DD', name: 'Purple' },
+                      { color: '#FFFFFF', name: 'White' }
+                    ].map((preset) => (
+                      <button
+                        key={preset.color}
+                        onClick={() => handleColorChange(currentEffect.id, preset.color)}
+                        className="w-8 h-8 rounded-full border-2 border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-110"
+                        style={{ backgroundColor: preset.color }}
+                        title={preset.name}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
