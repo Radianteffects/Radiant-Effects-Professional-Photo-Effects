@@ -8,6 +8,7 @@ import {
   Upload
 } from "lucide-react";
 import { useDonationPrompt } from "@/hooks/use-donation-prompt";
+import EtsyStoreAd from "./EtsyStoreAd";
 
 interface AIToolsPanelProps {
   currentImageUrl?: string;
@@ -139,6 +140,11 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
           <Sparkles className="h-4 w-4 mr-2" />
           Your donations help us fund development of these AI features - coming soon!
         </p>
+      </div>
+
+      {/* Etsy Store Advertisement */}
+      <div className="mt-4">
+        <EtsyStoreAd storeUrl="YOUR_ETSY_STORE_LINK_HERE" />
       </div>
     </div>
   );
