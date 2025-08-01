@@ -392,206 +392,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Sample photos endpoint with reliable working URLs
+  // Sample photos endpoint with offline-compatible local images
   app.get("/api/sample-photos", async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
     const samplePhotos = [
-      // Original 6 photos
+      // Core sample photos - using local SVG assets for offline compatibility
       {
         id: "portrait1",
         name: "Portrait Model",
-        url: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
+        url: "/samples/portrait-model.svg",
         category: "portrait"
       },
       {
         id: "landscape1", 
         name: "Mountain Vista",
-        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+        url: "/samples/mountain-vista.svg",
         category: "landscape"
       },
       {
         id: "urban1",
         name: "City Lights",
-        url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=300&fit=crop",
+        url: "/samples/city-lights.svg",
         category: "urban"
       },
       {
         id: "nature1",
         name: "Forest Path", 
-        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop",
+        url: "/samples/forest-path.svg",
         category: "nature"
       },
       {
         id: "fashion1",
         name: "Fashion Style",
-        url: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=300&fit=crop", 
+        url: "/samples/fashion-style.svg", 
         category: "fashion"
       },
       {
         id: "architecture1",
         name: "Modern Building",
-        url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop",
+        url: "/samples/modern-building.svg",
         category: "architecture"
       },
       
-      // Holiday Photos (7 photos)
+      // Additional core samples - focusing on effect-testing variety
       {
-        id: "christmas1",
-        name: "Christmas Tree",
-        url: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      {
-        id: "halloween1",
-        name: "Halloween Pumpkins",
-        url: "https://images.unsplash.com/photo-1509557965043-3d0531c27367?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      {
-        id: "easter1",
-        name: "Easter Eggs",
-        url: "https://images.unsplash.com/photo-1522057306405-267195bd5a51?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      {
-        id: "valentine1",
-        name: "Valentine Hearts",
-        url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      {
-        id: "thanksgiving1",
-        name: "Autumn Harvest",
-        url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      {
-        id: "newyear1",
-        name: "Fireworks Display",
-        url: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=400&h=300&fit=crop",
-        category: "holiday"
+        id: "abstract1",
+        name: "Abstract Art",
+        url: "/samples/abstract-art.svg",
+        category: "abstract"
       },
       {
         id: "winter1",
-        name: "Winter Wonderland",
-        url: "https://images.unsplash.com/photo-1548687774-7e3b94120d25?w=400&h=300&fit=crop",
-        category: "holiday"
-      },
-      
-      // Anime & Fantasy (6 photos)
-      {
-        id: "anime1",
-        name: "Kawaii Cosplay",
-        url: "https://images.unsplash.com/photo-1613376023733-0a73315d9b06?w=400&h=300&fit=crop",
-        category: "anime"
-      },
-      {
-        id: "anime2",
-        name: "Manga Art Studio",
-        url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop",
-        category: "anime"
-      },
-      {
-        id: "fantasy1",
-        name: "Mystical Creature",
-        url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop",
-        category: "fantasy"
-      },
-      {
-        id: "unicorn1",
-        name: "White Unicorn",
-        url: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&h=300&fit=crop",
-        category: "fantasy"
-      },
-      {
-        id: "anime3",
-        name: "Tokyo Neon Vibes",
-        url: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=400&h=300&fit=crop",
-        category: "anime"
-      },
-      {
-        id: "fantasy2",
-        name: "Magical Castle",
-        url: "https://images.unsplash.com/photo-1520637836862-4d197d17c93a?w=400&h=300&fit=crop",
-        category: "fantasy"
-      },
-      
-      // Nature Scenes (8 photos)
-      {
-        id: "nature2",
-        name: "Ocean Waves",
-        url: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature3",
-        name: "Cherry Blossoms",
-        url: "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature4",
-        name: "Sunset Beach",
-        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature5",
-        name: "Tropical Paradise",
-        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature6",
-        name: "Northern Lights",
-        url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature7",
-        name: "Waterfall Cascade",
-        url: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature8",
-        name: "Desert Dunes",
-        url: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      {
-        id: "nature9",
-        name: "Mountain Lake",
-        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-        category: "nature"
-      },
-      
-      // Additional Portraits & Lifestyle (4 photos)
-      {
-        id: "portrait2",
-        name: "Elegant Woman",
-        url: "https://images.unsplash.com/photo-1494790108755-2616c056ca66?w=400&h=400&fit=crop&crop=face",
-        category: "portrait"
-      },
-      {
-        id: "lifestyle1",
-        name: "Coffee & Books",
-        url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop",
-        category: "lifestyle"
-      },
-      {
-        id: "lifestyle2",
-        name: "Cozy Reading",
-        url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop",
-        category: "lifestyle"
-      },
-      {
-        id: "portrait3",
-        name: "Young Artist",
-        url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
-        category: "portrait"
+        name: "Winter Scene",
+        url: "/samples/winter-scene.svg",
+        category: "winter"
       }
     ];
 
