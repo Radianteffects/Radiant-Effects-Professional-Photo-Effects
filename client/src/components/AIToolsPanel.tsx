@@ -32,7 +32,7 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
     donationPrompt.showPrompt();
     toast({
       title: "AI Background Removal",
-      description: "Support us to unlock AI-powered background removal!",
+      description: "Help us fund development of AI background removal features!",
     });
   };
 
@@ -49,8 +49,8 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
     // Show donation prompt for AI enhancement feature
     donationPrompt.showPrompt();
     toast({
-      title: "AI Auto-Enhancement",
-      description: "Support us to unlock AI-powered quality enhancement!",
+      title: "AI Auto-Enhancement", 
+      description: "Help us fund development of AI quality enhancement features!",
     });
   };
 
@@ -81,12 +81,12 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
                 Remove Background
               </h4>
               <p className="text-xs text-gray-400">
-                Support us to unlock this feature
+                Help fund this feature development
               </p>
             </div>
           </div>
           <p className="text-xs text-gray-300">
-            Donate $2 to unlock AI-powered background removal with precise edge detection
+            Support development: Help us fund AI-powered background removal with precise edge detection
           </p>
         </Card>
 
@@ -104,12 +104,12 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
                 Auto-Enhance
               </h4>
               <p className="text-xs text-gray-400">
-                Support us to unlock this feature
+                Help fund this feature development
               </p>
             </div>
           </div>
           <p className="text-xs text-gray-300">
-            Donate $2 to unlock AI-powered color, contrast, brightness, and sharpness enhancement
+            Support development: Help us fund AI-powered color, contrast, brightness, and sharpness enhancement
           </p>
         </Card>
 
@@ -137,7 +137,7 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
       <div className="mt-4 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
         <p className="text-xs text-blue-300 flex items-center">
           <Sparkles className="h-4 w-4 mr-2" />
-          AI features support our free app development - click any AI tool to donate!
+          Your donations help us fund development of these AI features - coming soon!
         </p>
       </div>
     </div>
