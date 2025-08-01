@@ -20,6 +20,8 @@ import type { EffectData, ExportSettings } from "@shared/schema";
 export default function Home() {
   const [currentImage, setCurrentImage] = useState<string | null>(null);
   const [activeEffects, setActiveEffects] = useState<EffectData[]>([]);
+  const [hiddenEffects, setHiddenEffects] = useState<EffectData[]>([]);
+  const [effectsVisible, setEffectsVisible] = useState(true);
 
   const [showSupport, setShowSupport] = useState(false);
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
@@ -217,12 +219,26 @@ export default function Home() {
     });
   };
 
-  const handleRemoveAllEffects = () => {
-    setActiveEffects([]);
-    toast({
-      title: "All Effects Removed",
-      description: "All effects have been cleared from your image.",
-    });
+  const handleToggleAllEffects = () => {
+    if (effectsVisible) {
+      // Hide effects: move active effects to hidden and clear active
+      setHiddenEffects(activeEffects);
+      setActiveEffects([]);
+      setEffectsVisible(false);
+      toast({
+        title: "Effects Hidden",
+        description: "All effects are temporarily hidden. Click again to restore.",
+      });
+    } else {
+      // Show effects: restore hidden effects to active
+      setActiveEffects(hiddenEffects);
+      setHiddenEffects([]);
+      setEffectsVisible(true);
+      toast({
+        title: "Effects Restored",
+        description: "All effects have been restored to your image.",
+      });
+    }
   };
 
   return (
@@ -302,7 +318,7 @@ export default function Home() {
         
         <MainCanvas
           currentImage={currentImage}
-          activeEffects={activeEffects}
+          activeEffects={effectsVisible ? activeEffects : []}
         />
         
         <PropertiesPanel
@@ -310,7 +326,8 @@ export default function Home() {
           onEffectUpdate={handleEffectUpdate}
           onEffectRemove={handleEffectRemove}
           onEffectAdd={handleEffectAdd}
-          onRemoveAllEffects={handleRemoveAllEffects}
+          onToggleAllEffects={handleToggleAllEffects}
+          effectsVisible={effectsVisible}
           currentImage={currentImage}
           onExport={handleExport}
           exportLoading={exportMutation.isPending}

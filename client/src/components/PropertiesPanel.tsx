@@ -17,7 +17,8 @@ interface PropertiesPanelProps {
   onEffectUpdate: (effectId: string, properties: Partial<EffectData['properties']>) => void;
   onEffectRemove: (effectId: string) => void;
   onEffectAdd: (effect: EffectData) => void;
-  onRemoveAllEffects: () => void;
+  onToggleAllEffects: () => void;
+  effectsVisible: boolean;
   currentImage: string | null;
   onExport: () => void;
   exportLoading: boolean;
@@ -29,7 +30,8 @@ export default function PropertiesPanel({
   onEffectUpdate,
   onEffectRemove,
   onEffectAdd,
-  onRemoveAllEffects,
+  onToggleAllEffects,
+  effectsVisible,
   currentImage,
   onExport,
   exportLoading,
@@ -304,15 +306,19 @@ export default function PropertiesPanel({
             <SlidersHorizontal className="mr-2 text-radiant-primary" />
             Effect Properties
           </h3>
-          {activeEffects.length > 0 && (
+          {(activeEffects.length > 0 || !effectsVisible) && (
             <Button
               variant="outline"
               size="sm"
-              onClick={onRemoveAllEffects}
-              className="text-red-400 border-red-400/50 hover:bg-red-400/10 hover:border-red-400 transition-all duration-300"
+              onClick={onToggleAllEffects}
+              className={`border transition-all duration-300 ${
+                effectsVisible
+                  ? "text-red-400 border-red-400/50 hover:bg-red-400/10 hover:border-red-400"
+                  : "text-green-400 border-green-400/50 hover:bg-green-400/10 hover:border-green-400"
+              }`}
             >
               <X className="h-4 w-4 mr-1" />
-              Remove All
+              {effectsVisible ? "Hide All" : "Show All"}
             </Button>
           )}
         </div>
