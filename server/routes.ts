@@ -398,53 +398,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
     const samplePhotos = [
-      // Professional AI-generated sample photos for effect testing
+      // High-quality free stock photos for effect testing
       {
         id: "portrait1",
         name: "Professional Portrait",
-        url: "/samples/portrait-professional.jpg",
+        url: "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1",
         category: "portrait"
       },
       {
         id: "landscape1", 
-        name: "Scenic Mountain Vista",
-        url: "/samples/landscape-mountain.jpg",
+        name: "Mountain Landscape",
+        url: "https://images.pexels.com/photos/33109/fall-autumn-red-season.jpg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "landscape"
       },
       {
         id: "urban1",
-        name: "City Nightscape",
-        url: "/samples/urban-cityscape.jpg",
+        name: "City Architecture",
+        url: "https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "urban"
       },
       {
         id: "nature1",
-        name: "Forest Trail", 
-        url: "/samples/nature-forest.jpg",
+        name: "Forest Path", 
+        url: "https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "nature"
       },
       {
         id: "fashion1",
-        name: "Fashion Photography",
-        url: "/samples/fashion-style.jpg", 
+        name: "Fashion Model",
+        url: "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1", 
         category: "fashion"
       },
       {
         id: "architecture1",
-        name: "Modern Architecture",
-        url: "/samples/architecture-modern.jpg",
+        name: "Modern Building",
+        url: "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "architecture"
       },
       {
         id: "abstract1",
-        name: "Abstract Art",
-        url: "/samples/abstract-colorful.jpg",
+        name: "Color Splash",
+        url: "https://images.pexels.com/photos/1314410/pexels-photo-1314410.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "abstract"
       },
       {
         id: "lifestyle1",
-        name: "Lifestyle Scene",
-        url: "/samples/lifestyle-cozy.jpg",
+        name: "Coffee & Books",
+        url: "https://images.pexels.com/photos/1002638/pexels-photo-1002638.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
         category: "lifestyle"
       }
     ];
