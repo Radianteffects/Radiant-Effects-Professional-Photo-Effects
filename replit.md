@@ -4,6 +4,15 @@
 
 Radiant Effects is a full-stack photo editing application built with React and Express.js that allows users to apply professional visual effects to their photos. The application features a modern UI with drag-and-drop functionality, real-time effect previews, and export capabilities for social media platforms.
 
+## Recent Changes (January 2025)
+
+### Completed Features
+- **AI Tools Integration**: Background removal and auto-enhancement with Anthropic API
+- **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection
+- **Tutorial Removal**: Eliminated initial tutorial modal for streamlined user experience
+- **Sample Images Fix**: Replaced two broken Unsplash URLs (Portrait Model, City Lights) with working alternatives
+- **API Infrastructure**: Complete AI processing pipeline with progress tracking and error handling
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -84,11 +93,12 @@ The application follows a monorepo structure with clear separation between clien
 7. **Smart Donation System**: Strategic prompts during usage with celebratory thank you modal
 
 ### UI Components
-- **Effects Sidebar**: Browse and search effect templates by category
-- **Main Canvas**: Primary editing workspace with zoom and tool controls
+- **Effects Sidebar**: Browse and search effect templates by category, plus AI Tools panel
+- **Main Canvas**: Primary editing workspace with zoom and tool controls (tutorial button removed)
 - **Properties Panel**: Real-time effect parameter adjustment (intensity, opacity, size, speed)
-- **Tutorial System**: Professional single-screen intro showcasing VFX capabilities, workflow steps, and feature highlights
+- **AI Tools Panel**: Background removal and auto-enhancement with progress tracking
 - **Support Modal**: User engagement with PayPal integration ($2.00 donation model)
+- **Donation Prompts**: Strategic timing - initial after 3 seconds, then 12% chance on effect selection
 - **Download Interface**: Quick download button in properties panel for instant file saving
 
 ### Data Models
