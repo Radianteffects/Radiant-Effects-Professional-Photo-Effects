@@ -392,62 +392,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Sample photos endpoint with offline-compatible local images
+  // Sample photos endpoint with AI-generated local images
   app.get("/api/sample-photos", async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
     const samplePhotos = [
-      // Core sample photos - using local SVG assets for offline compatibility
+      // Professional AI-generated sample photos for effect testing
       {
         id: "portrait1",
-        name: "Portrait Model",
-        url: "/samples/portrait-model.svg",
+        name: "Professional Portrait",
+        url: "/samples/portrait-professional.jpg",
         category: "portrait"
       },
       {
         id: "landscape1", 
-        name: "Mountain Vista",
-        url: "/samples/mountain-vista.svg",
+        name: "Scenic Mountain Vista",
+        url: "/samples/landscape-mountain.jpg",
         category: "landscape"
       },
       {
         id: "urban1",
-        name: "City Lights",
-        url: "/samples/city-lights.svg",
+        name: "City Nightscape",
+        url: "/samples/urban-cityscape.jpg",
         category: "urban"
       },
       {
         id: "nature1",
-        name: "Forest Path", 
-        url: "/samples/forest-path.svg",
+        name: "Forest Trail", 
+        url: "/samples/nature-forest.jpg",
         category: "nature"
       },
       {
         id: "fashion1",
-        name: "Fashion Style",
-        url: "/samples/fashion-style.svg", 
+        name: "Fashion Photography",
+        url: "/samples/fashion-style.jpg", 
         category: "fashion"
       },
       {
         id: "architecture1",
-        name: "Modern Building",
-        url: "/samples/modern-building.svg",
+        name: "Modern Architecture",
+        url: "/samples/architecture-modern.jpg",
         category: "architecture"
       },
-      
-      // Additional core samples - focusing on effect-testing variety
       {
         id: "abstract1",
         name: "Abstract Art",
-        url: "/samples/abstract-art.svg",
+        url: "/samples/abstract-colorful.jpg",
         category: "abstract"
       },
       {
-        id: "winter1",
-        name: "Winter Scene",
-        url: "/samples/winter-scene.svg",
-        category: "winter"
+        id: "lifestyle1",
+        name: "Lifestyle Scene",
+        url: "/samples/lifestyle-cozy.jpg",
+        category: "lifestyle"
       }
     ];
 
