@@ -42,13 +42,20 @@ The application follows a monorepo structure with clear separation between clien
 
 ### Core Features
 1. **Image Upload & Management**: File upload with validation, sample photo gallery
-2. **Effect System**: Modular effect templates (glitter, winter, lighting, premium categories)
+2. **Effect System**: Comprehensive effect library with 34+ professional templates across categories:
+   - **Glitter Effects**: Diamond Sparkle, Golden Rain, Silver Dust, Rose Gold Shimmer, Rainbow Sparkles, Crystal Prism
+   - **Winter Effects**: Winter Frost, Snowfall, Ice Crystals, Blizzard, Frozen Breath
+   - **Lighting Effects**: Golden Hour, Cinematic Glow, Neon Lights, Sunset Glow, Studio Lights, Moonlight
+   - **Premium Effects**: Holographic, Oil Painting, Watercolor, Cyberpunk, Film Noir, Vintage Film, 3D Pop, Liquid Metal
+   - **Natural Effects**: Rain Drops, Flower Petals, Autumn Leaves, Fireflies, Ocean Waves
+   - **Abstract Effects**: Geometric Patterns, Fractal Dreams, Kaleidoscope, Color Splash
 3. **Real-time Canvas Editing**: Live preview with undo/redo functionality
 4. **Download System**: 
    - Quick Download: Direct canvas-to-file download with current effects applied
    - Export System: Server-processed export with multiple format support (JPG, PNG, WebP)
 5. **3D Preview**: T-shirt mockup visualization using Three.js for POD creators
 6. **Content Creator Tools**: Showcase edited images on 3D models for customer engagement
+7. **Smart Donation System**: Strategic prompts during usage with celebratory thank you modal
 
 ### UI Components
 - **Effects Sidebar**: Browse and search effect templates by category

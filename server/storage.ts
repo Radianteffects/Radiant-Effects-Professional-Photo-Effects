@@ -33,6 +33,7 @@ export class MemStorage implements IStorage {
 
   private initializeEffectTemplates() {
     const templates: Omit<EffectTemplate, 'id'>[] = [
+      // GLITTER EFFECTS
       {
         name: "Diamond Sparkle",
         category: "glitter",
@@ -62,6 +63,64 @@ export class MemStorage implements IStorage {
         thumbnailUrl: null
       },
       {
+        name: "Silver Dust",
+        category: "glitter",
+        type: "particle",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.6,
+          size: 6,
+          speed: 0.4,
+          particleCount: 200,
+          sparkleColor: "#C0C0C0"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Rose Gold Shimmer",
+        category: "glitter",
+        type: "particle",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.8,
+          size: 14,
+          speed: 0.3,
+          particleCount: 80,
+          sparkleColor: "#E8B4B8"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Rainbow Sparkles",
+        category: "glitter",
+        type: "particle",
+        properties: {
+          intensity: 0.85,
+          opacity: 0.75,
+          size: 10,
+          speed: 0.6,
+          particleCount: 120,
+          sparkleColor: "#FF69B4"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Crystal Prism",
+        category: "glitter",
+        type: "particle",
+        properties: {
+          intensity: 0.95,
+          opacity: 0.9,
+          size: 16,
+          speed: 0.2,
+          particleCount: 60,
+          sparkleColor: "#FFFFFF"
+        },
+        thumbnailUrl: null
+      },
+
+      // WINTER EFFECTS
+      {
         name: "Winter Frost",
         category: "winter",
         type: "particle",
@@ -75,6 +134,63 @@ export class MemStorage implements IStorage {
         },
         thumbnailUrl: null
       },
+      {
+        name: "Snowfall",
+        category: "winter",
+        type: "particle",
+        properties: {
+          intensity: 0.8,
+          opacity: 0.7,
+          size: 8,
+          speed: 0.4,
+          particleCount: 150,
+          sparkleColor: "#F0F8FF"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Ice Crystals",
+        category: "winter",
+        type: "particle",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.8,
+          size: 12,
+          speed: 0.2,
+          particleCount: 70,
+          sparkleColor: "#B0E0E6"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Blizzard",
+        category: "winter",
+        type: "particle",
+        properties: {
+          intensity: 1.0,
+          opacity: 0.9,
+          size: 6,
+          speed: 0.9,
+          particleCount: 250,
+          sparkleColor: "#FFFFFF"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Frozen Breath",
+        category: "winter",
+        type: "filter",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.5,
+          coolness: 0.8,
+          saturation: 0.7,
+          brightness: 1.1
+        },
+        thumbnailUrl: null
+      },
+
+      // LIGHTING EFFECTS
       {
         name: "Golden Hour",
         category: "lighting",
@@ -98,6 +214,289 @@ export class MemStorage implements IStorage {
           glowRadius: 20,
           glowIntensity: 0.8,
           color: "#FF6B35"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Neon Lights",
+        category: "lighting",
+        type: "filter",
+        properties: {
+          intensity: 0.95,
+          opacity: 0.7,
+          glowRadius: 25,
+          glowIntensity: 1.0,
+          color: "#00FFFF"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Sunset Glow",
+        category: "lighting",
+        type: "filter",
+        properties: {
+          intensity: 0.85,
+          opacity: 0.6,
+          warmth: 0.9,
+          saturation: 1.3,
+          brightness: 1.0
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Studio Lights",
+        category: "lighting",
+        type: "filter",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.5,
+          contrast: 1.2,
+          brightness: 1.15,
+          highlights: 1.1
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Moonlight",
+        category: "lighting",
+        type: "filter",
+        properties: {
+          intensity: 0.6,
+          opacity: 0.4,
+          coolness: 0.8,
+          saturation: 0.8,
+          brightness: 0.9
+        },
+        thumbnailUrl: null
+      },
+
+      // PREMIUM EFFECTS
+      {
+        name: "Holographic",
+        category: "premium",
+        type: "shader",
+        properties: {
+          intensity: 1.0,
+          opacity: 0.8,
+          refraction: 0.7,
+          dispersion: 0.9,
+          shimmer: 0.8
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Oil Painting",
+        category: "premium",
+        type: "filter",
+        properties: {
+          intensity: 0.8,
+          opacity: 0.9,
+          brushSize: 15,
+          texture: 0.7,
+          saturation: 1.1
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Watercolor",
+        category: "premium",
+        type: "filter",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.8,
+          bleeding: 0.6,
+          transparency: 0.7,
+          softness: 0.8
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Cyberpunk",
+        category: "premium",
+        type: "shader",
+        properties: {
+          intensity: 0.95,
+          opacity: 0.85,
+          glitch: 0.3,
+          neonGlow: 0.9,
+          chromatic: 0.4
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Film Noir",
+        category: "premium",
+        type: "filter",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.8,
+          contrast: 1.5,
+          grain: 0.3,
+          vignette: 0.7
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Vintage Film",
+        category: "premium",
+        type: "filter",
+        properties: {
+          intensity: 0.8,
+          opacity: 0.7,
+          grain: 0.4,
+          fade: 0.3,
+          sepia: 0.2
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "3D Pop",
+        category: "premium",
+        type: "shader",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.8,
+          depth: 0.7,
+          shadow: 0.6,
+          highlight: 0.8
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Liquid Metal",
+        category: "premium",
+        type: "shader",
+        properties: {
+          intensity: 1.0,
+          opacity: 0.9,
+          reflection: 0.8,
+          fluidity: 0.7,
+          metallic: 0.9
+        },
+        thumbnailUrl: null
+      },
+
+      // NATURE EFFECTS
+      {
+        name: "Rain Drops",
+        category: "natural",
+        type: "particle",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.6,
+          size: 4,
+          speed: 0.8,
+          particleCount: 200,
+          sparkleColor: "#87CEEB"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Flower Petals",
+        category: "natural",
+        type: "particle",
+        properties: {
+          intensity: 0.6,
+          opacity: 0.7,
+          size: 12,
+          speed: 0.3,
+          particleCount: 50,
+          sparkleColor: "#FFB6C1"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Autumn Leaves",
+        category: "natural",
+        type: "particle",
+        properties: {
+          intensity: 0.8,
+          opacity: 0.8,
+          size: 14,
+          speed: 0.4,
+          particleCount: 60,
+          sparkleColor: "#FF8C00"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Fireflies",
+        category: "natural",
+        type: "particle",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.8,
+          size: 6,
+          speed: 0.2,
+          particleCount: 30,
+          sparkleColor: "#FFFF00"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Ocean Waves",
+        category: "natural",
+        type: "filter",
+        properties: {
+          intensity: 0.7,
+          opacity: 0.6,
+          fluidity: 0.8,
+          transparency: 0.7,
+          color: "#006994"
+        },
+        thumbnailUrl: null
+      },
+
+      // ABSTRACT EFFECTS
+      {
+        name: "Geometric Patterns",
+        category: "abstract",
+        type: "overlay",
+        properties: {
+          intensity: 0.8,
+          opacity: 0.5,
+          complexity: 0.7,
+          symmetry: 0.8,
+          color: "#FF1493"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Fractal Dreams",
+        category: "abstract",
+        type: "shader",
+        properties: {
+          intensity: 0.9,
+          opacity: 0.7,
+          iterations: 8,
+          zoom: 0.6,
+          color: "#9400D3"
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Kaleidoscope",
+        category: "abstract",
+        type: "shader",
+        properties: {
+          intensity: 1.0,
+          opacity: 0.8,
+          segments: 12,
+          rotation: 0.5,
+          symmetry: 1.0
+        },
+        thumbnailUrl: null
+      },
+      {
+        name: "Color Splash",
+        category: "abstract",
+        type: "filter",
+        properties: {
+          intensity: 0.85,
+          opacity: 0.9,
+          vibrance: 1.5,
+          saturation: 2.0,
+          hue: 0.3
         },
         thumbnailUrl: null
       }
