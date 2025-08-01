@@ -108,10 +108,11 @@ export default function EffectsSidebar({
       case 'enhancement': return '⚡';
       case 'vintage': return '📷';
       case 'lighting': return '💡';
-      case 'nature': return '🌿';
+      case 'natural': return '🌿';
       case 'social': return '📱';
       case 'winter': return '❄️';
       case 'glitter': return '⭐';
+      case 'abstract': return '🌀';
       default: return '🎨';
     }
   };
@@ -128,7 +129,8 @@ export default function EffectsSidebar({
       case 'enhancement': return 'HDR & Enhancement';
       case 'vintage': return 'Film & Vintage';
       case 'lighting': return 'Advanced Lighting';
-      case 'nature': return 'Nature & Weather';
+      case 'natural': return 'Nature & Weather';
+      case 'abstract': return 'Abstract Art';
       case 'social': return 'Social Media Ready';
       case 'winter': return 'Winter Collection';
       case 'glitter': return 'Glitter & Stars';
@@ -252,12 +254,17 @@ export default function EffectsSidebar({
                           ? 'bg-gradient-to-br from-orange-400 to-pink-400'
                           : category === 'winter'
                           ? 'bg-gradient-to-br from-cyan-400 to-blue-400'
+                          : category === 'premium'
+                          ? 'bg-gradient-to-br from-purple-400 to-pink-400'
+                          : category === 'natural'
+                          ? 'bg-gradient-to-br from-green-400 to-emerald-400'
+                          : category === 'abstract'
+                          ? 'bg-gradient-to-br from-purple-500 to-indigo-500'
                           : 'bg-gradient-to-br from-purple-400 to-pink-400'
                       }`}>
-                        {category === 'glitter' && <Sparkles className="text-white text-2xl group-hover:animate-spin" />}
-                        {category === 'lighting' && <Star className="text-white text-2xl group-hover:animate-pulse" />}
-                        {category === 'winter' && <span className="text-white text-2xl group-hover:animate-bounce">❄️</span>}
-                        {!['glitter', 'lighting', 'winter'].includes(category) && <Sparkles className="text-white text-2xl group-hover:animate-pulse" />}
+                        <span className="text-white text-3xl group-hover:animate-pulse">
+                          {(template as any).visualIcon || '✨'}
+                        </span>
                       </div>
                     )}
                     <p className="text-xs text-center text-gray-300 group-hover:text-radiant-primary transition-colors">{template.name}</p>

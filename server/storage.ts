@@ -46,7 +46,8 @@ export class MemStorage implements IStorage {
           particleCount: 100,
           sparkleColor: "#FFD700"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "💎"
       },
       {
         name: "Golden Rain",
@@ -60,7 +61,8 @@ export class MemStorage implements IStorage {
           particleCount: 150,
           sparkleColor: "#FFA500"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌧️"
       },
       {
         name: "Silver Dust",
@@ -74,7 +76,8 @@ export class MemStorage implements IStorage {
           particleCount: 200,
           sparkleColor: "#C0C0C0"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "✨"
       },
       {
         name: "Rose Gold Shimmer",
@@ -88,7 +91,8 @@ export class MemStorage implements IStorage {
           particleCount: 80,
           sparkleColor: "#E8B4B8"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌹"
       },
       {
         name: "Rainbow Sparkles",
@@ -102,7 +106,8 @@ export class MemStorage implements IStorage {
           particleCount: 120,
           sparkleColor: "#FF69B4"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌈"
       },
       {
         name: "Crystal Prism",
@@ -116,7 +121,8 @@ export class MemStorage implements IStorage {
           particleCount: 60,
           sparkleColor: "#FFFFFF"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🔮"
       },
 
       // WINTER EFFECTS
@@ -132,7 +138,8 @@ export class MemStorage implements IStorage {
           particleCount: 80,
           sparkleColor: "#FFFFFF"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "❄️"
       },
       {
         name: "Snowfall",
@@ -146,7 +153,8 @@ export class MemStorage implements IStorage {
           particleCount: 150,
           sparkleColor: "#F0F8FF"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌨️"
       },
       {
         name: "Ice Crystals",
@@ -160,7 +168,8 @@ export class MemStorage implements IStorage {
           particleCount: 70,
           sparkleColor: "#B0E0E6"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🧊"
       },
       {
         name: "Blizzard",
@@ -174,7 +183,8 @@ export class MemStorage implements IStorage {
           particleCount: 250,
           sparkleColor: "#FFFFFF"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌪️"
       },
       {
         name: "Frozen Breath",
@@ -187,7 +197,8 @@ export class MemStorage implements IStorage {
           saturation: 0.7,
           brightness: 1.1
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "💨"
       },
 
       // LIGHTING EFFECTS
@@ -202,7 +213,8 @@ export class MemStorage implements IStorage {
           saturation: 1.2,
           brightness: 1.1
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌅"
       },
       {
         name: "Cinematic Glow",
@@ -215,7 +227,8 @@ export class MemStorage implements IStorage {
           glowIntensity: 0.8,
           color: "#FF6B35"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🎬"
       },
       {
         name: "Neon Lights",
@@ -228,7 +241,8 @@ export class MemStorage implements IStorage {
           glowIntensity: 1.0,
           color: "#00FFFF"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "💡"
       },
       {
         name: "Sunset Glow",
@@ -241,7 +255,8 @@ export class MemStorage implements IStorage {
           saturation: 1.3,
           brightness: 1.0
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌇"
       },
       {
         name: "Studio Lights",
@@ -254,7 +269,8 @@ export class MemStorage implements IStorage {
           brightness: 1.15,
           highlights: 1.1
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "💻"
       },
       {
         name: "Moonlight",
@@ -267,7 +283,8 @@ export class MemStorage implements IStorage {
           saturation: 0.8,
           brightness: 0.9
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌙"
       },
 
       // PREMIUM EFFECTS
@@ -282,7 +299,8 @@ export class MemStorage implements IStorage {
           dispersion: 0.9,
           shimmer: 0.8
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌀"
       },
       {
         name: "Oil Painting",
@@ -295,7 +313,8 @@ export class MemStorage implements IStorage {
           texture: 0.7,
           saturation: 1.1
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🎨"
       },
       {
         name: "Watercolor",
@@ -308,7 +327,8 @@ export class MemStorage implements IStorage {
           transparency: 0.7,
           softness: 0.8
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🖌️"
       },
       {
         name: "Cyberpunk",
@@ -321,7 +341,8 @@ export class MemStorage implements IStorage {
           neonGlow: 0.9,
           chromatic: 0.4
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🤖"
       },
       {
         name: "Film Noir",
@@ -334,7 +355,8 @@ export class MemStorage implements IStorage {
           grain: 0.3,
           vignette: 0.7
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🎭"
       },
       {
         name: "Vintage Film",
@@ -347,7 +369,8 @@ export class MemStorage implements IStorage {
           fade: 0.3,
           sepia: 0.2
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "📽️"
       },
       {
         name: "3D Pop",
@@ -360,7 +383,8 @@ export class MemStorage implements IStorage {
           shadow: 0.6,
           highlight: 0.8
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "📦"
       },
       {
         name: "Liquid Metal",
@@ -373,7 +397,8 @@ export class MemStorage implements IStorage {
           fluidity: 0.7,
           metallic: 0.9
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌊"
       },
 
       // NATURE EFFECTS
@@ -389,7 +414,8 @@ export class MemStorage implements IStorage {
           particleCount: 200,
           sparkleColor: "#87CEEB"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "💧"
       },
       {
         name: "Flower Petals",
@@ -403,7 +429,8 @@ export class MemStorage implements IStorage {
           particleCount: 50,
           sparkleColor: "#FFB6C1"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌸"
       },
       {
         name: "Autumn Leaves",
@@ -417,7 +444,8 @@ export class MemStorage implements IStorage {
           particleCount: 60,
           sparkleColor: "#FF8C00"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🍂"
       },
       {
         name: "Fireflies",
@@ -431,7 +459,8 @@ export class MemStorage implements IStorage {
           particleCount: 30,
           sparkleColor: "#FFFF00"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🪲"
       },
       {
         name: "Ocean Waves",
@@ -444,7 +473,8 @@ export class MemStorage implements IStorage {
           transparency: 0.7,
           color: "#006994"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌊"
       },
 
       // ABSTRACT EFFECTS
@@ -459,7 +489,8 @@ export class MemStorage implements IStorage {
           symmetry: 0.8,
           color: "#FF1493"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "⬢"
       },
       {
         name: "Fractal Dreams",
@@ -472,7 +503,8 @@ export class MemStorage implements IStorage {
           zoom: 0.6,
           color: "#9400D3"
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🌀"
       },
       {
         name: "Kaleidoscope",
@@ -485,7 +517,8 @@ export class MemStorage implements IStorage {
           rotation: 0.5,
           symmetry: 1.0
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🔄"
       },
       {
         name: "Color Splash",
@@ -498,7 +531,8 @@ export class MemStorage implements IStorage {
           saturation: 2.0,
           hue: 0.3
         },
-        thumbnailUrl: null
+        thumbnailUrl: null,
+        visualIcon: "🎨"
       }
     ];
 

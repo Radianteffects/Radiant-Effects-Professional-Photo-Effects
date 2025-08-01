@@ -19,6 +19,7 @@ export const effectTemplates = pgTable("effect_templates", {
   type: text("type").notNull(),
   properties: jsonb("properties").$type<Record<string, any>>().notNull(),
   thumbnailUrl: text("thumbnail_url"),
+  visualIcon: text("visual_icon"),
 });
 
 export type EffectData = {
