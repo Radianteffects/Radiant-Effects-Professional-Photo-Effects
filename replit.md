@@ -55,7 +55,7 @@ The application follows a monorepo structure with clear separation between clien
 - **Main Canvas**: Primary editing workspace with zoom and tool controls
 - **Properties Panel**: Real-time effect parameter adjustment (intensity, opacity, size, speed)
 - **Tutorial System**: First-time user onboarding modal
-- **Support Modal**: User engagement with PayPal integration ($1 pricing model)
+- **Support Modal**: User engagement with PayPal integration ($2.00 donation model)
 - **Download Interface**: Quick download button in properties panel for instant file saving
 
 ### Data Models

@@ -49,7 +49,7 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
     },
     {
       title: "Output & Delivery Pipeline",
-      content: "Professional export options with codec selection, quality profiles, and resolution targeting. Optimized for web delivery, print production, and client deliverables with $1 processing fee.",
+      content: "Professional export options with codec selection, quality profiles, and resolution targeting. Optimized for web delivery, print production, and client deliverables. Completely free with optional $2.00 support donations.",
       image: "🎯",
       tip: "Maintains color accuracy and dynamic range for professional output",
       category: "DELIVERY"
