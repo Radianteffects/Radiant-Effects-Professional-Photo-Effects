@@ -398,7 +398,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       {
         id: "portrait1",
         name: "Portrait Model",
-        url: "https://images.unsplash.com/photo-1494790108755-2616c2e21a67?w=400&h=400&fit=crop&crop=face",
+        url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
         category: "portrait"
       },
       {
@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       {
         id: "urban1",
         name: "City Lights",
-        url: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1f?w=400&h=300&fit=crop",
+        url: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=300&fit=crop",
         category: "urban"
       },
       {
