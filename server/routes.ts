@@ -433,6 +433,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
         name: "Modern Building",
         url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop",
         category: "architecture"
+      },
+      // Winter themed
+      {
+        id: "winter1",
+        name: "Snowy Mountains",
+        url: "https://images.unsplash.com/photo-1551524164-687a55dd1126?w=400&h=300&fit=crop",
+        category: "winter"
+      },
+      {
+        id: "winter2", 
+        name: "Frozen Lake",
+        url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop",
+        category: "winter"
+      },
+      // Summer themed
+      {
+        id: "summer1",
+        name: "Beach Paradise",
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+        category: "summer"
+      },
+      {
+        id: "summer2",
+        name: "Tropical Sunset",
+        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+        category: "summer"
+      },
+      // Halloween themed
+      {
+        id: "halloween1",
+        name: "Spooky Forest",
+        url: "https://images.unsplash.com/photo-1509715513011-e394f0cb20c4?w=400&h=300&fit=crop",
+        category: "halloween"
+      },
+      {
+        id: "halloween2",
+        name: "Haunted House",
+        url: "https://images.unsplash.com/photo-1520637836862-4d197d17c11a?w=400&h=300&fit=crop",
+        category: "halloween"
+      },
+      // Anime/Animated style
+      {
+        id: "anime1",
+        name: "Cherry Blossoms",
+        url: "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=300&fit=crop",
+        category: "anime"
+      },
+      {
+        id: "anime2",
+        name: "Japanese Garden",
+        url: "https://images.unsplash.com/photo-1480796927426-f609979314bd?w=400&h=300&fit=crop",
+        category: "anime"
+      },
+      // Nature themed
+      {
+        id: "nature2",
+        name: "Waterfall Vista",
+        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+        category: "nature"
+      },
+      // Christmas themed
+      {
+        id: "christmas1",
+        name: "Christmas Lights",
+        url: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&h=300&fit=crop",
+        category: "christmas"
       }
     ];
 
