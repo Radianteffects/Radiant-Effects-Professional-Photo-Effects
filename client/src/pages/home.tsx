@@ -217,6 +217,14 @@ export default function Home() {
     });
   };
 
+  const handleRemoveAllEffects = () => {
+    setActiveEffects([]);
+    toast({
+      title: "All Effects Removed",
+      description: "All effects have been cleared from your image.",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
       {/* App Header */}
@@ -302,6 +310,7 @@ export default function Home() {
           onEffectUpdate={handleEffectUpdate}
           onEffectRemove={handleEffectRemove}
           onEffectAdd={handleEffectAdd}
+          onRemoveAllEffects={handleRemoveAllEffects}
           currentImage={currentImage}
           onExport={handleExport}
           exportLoading={exportMutation.isPending}

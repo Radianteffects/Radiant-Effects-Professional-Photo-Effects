@@ -17,6 +17,7 @@ interface PropertiesPanelProps {
   onEffectUpdate: (effectId: string, properties: Partial<EffectData['properties']>) => void;
   onEffectRemove: (effectId: string) => void;
   onEffectAdd: (effect: EffectData) => void;
+  onRemoveAllEffects: () => void;
   currentImage: string | null;
   onExport: () => void;
   exportLoading: boolean;
@@ -28,6 +29,7 @@ export default function PropertiesPanel({
   onEffectUpdate,
   onEffectRemove,
   onEffectAdd,
+  onRemoveAllEffects,
   currentImage,
   onExport,
   exportLoading,
@@ -297,10 +299,23 @@ export default function PropertiesPanel({
 
       {/* Effect Controls */}
       <div className="p-6 border-b border-dark-border">
-        <h3 className="text-lg font-semibold mb-4 flex items-center">
-          <SlidersHorizontal className="mr-2 text-radiant-primary" />
-          Effect Properties
-        </h3>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold flex items-center">
+            <SlidersHorizontal className="mr-2 text-radiant-primary" />
+            Effect Properties
+          </h3>
+          {activeEffects.length > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onRemoveAllEffects}
+              className="text-red-400 border-red-400/50 hover:bg-red-400/10 hover:border-red-400 transition-all duration-300"
+            >
+              <X className="h-4 w-4 mr-1" />
+              Remove All
+            </Button>
+          )}
+        </div>
         
         {currentEffect ? (
           <>
@@ -750,9 +765,16 @@ export default function PropertiesPanel({
             )}
           </>
         ) : (
-          <div className="text-center text-gray-100 py-8">
-            <SlidersHorizontal className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p className="text-sm">Select an effect to adjust properties</p>
+          <div className="text-center py-8 text-gray-400">
+            <div className="mb-4">
+              <SlidersHorizontal className="h-12 w-12 mx-auto text-gray-600 mb-3" />
+              <p className="text-sm font-medium mb-1">No effects applied</p>
+              <p className="text-xs">Select an effect from the sidebar to get started</p>
+            </div>
+            <div className="text-xs text-gray-500 bg-dark-bg/50 rounded-lg p-3">
+              <p className="mb-1">💡 Quick tip:</p>
+              <p>Try the Quick Effects above for instant transformations!</p>
+            </div>
           </div>
         )}
       </div>

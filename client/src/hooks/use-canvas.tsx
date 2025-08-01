@@ -106,6 +106,9 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         // Continue animation if effects require it
         if (effects.some(effect => ['particle', 'glow', 'sparkle'].includes(effect.type))) {
           animationRef.current = requestAnimationFrame(animate);
+        } else if (effects.length === 0 && particleRenderer.current) {
+          // Clear all particles when no effects are active
+          particleRenderer.current.clearParticles();
         }
       };
       
