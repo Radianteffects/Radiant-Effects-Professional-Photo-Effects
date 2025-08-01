@@ -31,7 +31,11 @@ export type EffectData = {
     opacity: number;
     size: number;
     speed?: number;
-    color?: string;
+    color: string;
+    particleCount?: number;
+    particleType?: 'diamond' | 'sparkle' | 'snowflake' | 'raindrop' | 'petal' | 'leaf' | 'firefly' | 'bubble' | 'star';
+    animationSpeed?: number;
+    blendMode?: string;
     [key: string]: any;
   };
 };

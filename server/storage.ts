@@ -39,12 +39,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.8,
-          opacity: 0.7,
+          intensity: 80,
+          opacity: 70,
           size: 12,
           speed: 0.5,
           particleCount: 100,
-          sparkleColor: "#FFD700"
+          color: "#FFD700",
+          particleType: "diamond",
+          animationSpeed: 3
         },
         thumbnailUrl: null,
         visualIcon: "💎"
@@ -54,12 +56,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.6,
-          opacity: 0.5,
+          intensity: 60,
+          opacity: 50,
           size: 8,
           speed: 0.8,
           particleCount: 150,
-          sparkleColor: "#FFA500"
+          color: "#FFA500",
+          particleType: "raindrop",
+          animationSpeed: 4
         },
         thumbnailUrl: null,
         visualIcon: "🌧️"
@@ -69,12 +73,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.7,
-          opacity: 0.6,
+          intensity: 70,
+          opacity: 60,
           size: 6,
           speed: 0.4,
           particleCount: 200,
-          sparkleColor: "#C0C0C0"
+          color: "#C0C0C0",
+          particleType: "sparkle",
+          animationSpeed: 2
         },
         thumbnailUrl: null,
         visualIcon: "✨"
@@ -84,12 +90,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.9,
-          opacity: 0.8,
+          intensity: 90,
+          opacity: 80,
           size: 14,
           speed: 0.3,
           particleCount: 80,
-          sparkleColor: "#E8B4B8"
+          color: "#E8B4B8",
+          particleType: "sparkle",
+          animationSpeed: 1
         },
         thumbnailUrl: null,
         visualIcon: "🌹"
@@ -99,12 +107,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.85,
-          opacity: 0.75,
+          intensity: 85,
+          opacity: 75,
           size: 10,
           speed: 0.6,
           particleCount: 120,
-          sparkleColor: "#FF69B4"
+          color: "#FF69B4",
+          particleType: "star",
+          animationSpeed: 3
         },
         thumbnailUrl: null,
         visualIcon: "🌈"
@@ -114,12 +124,14 @@ export class MemStorage implements IStorage {
         category: "glitter",
         type: "particle",
         properties: {
-          intensity: 0.95,
-          opacity: 0.9,
+          intensity: 95,
+          opacity: 90,
           size: 16,
           speed: 0.2,
           particleCount: 60,
-          sparkleColor: "#FFFFFF"
+          color: "#FFFFFF",
+          particleType: "diamond",
+          animationSpeed: 1
         },
         thumbnailUrl: null,
         visualIcon: "🔮"
@@ -131,12 +143,14 @@ export class MemStorage implements IStorage {
         category: "winter",
         type: "particle",
         properties: {
-          intensity: 0.7,
-          opacity: 0.6,
+          intensity: 70,
+          opacity: 60,
           size: 10,
           speed: 0.3,
           particleCount: 80,
-          sparkleColor: "#FFFFFF"
+          color: "#FFFFFF",
+          particleType: "snowflake",
+          animationSpeed: 2
         },
         thumbnailUrl: null,
         visualIcon: "❄️"
@@ -146,12 +160,14 @@ export class MemStorage implements IStorage {
         category: "winter",
         type: "particle",
         properties: {
-          intensity: 0.8,
-          opacity: 0.7,
+          intensity: 80,
+          opacity: 70,
           size: 8,
           speed: 0.4,
           particleCount: 150,
-          sparkleColor: "#F0F8FF"
+          color: "#F0F8FF",
+          particleType: "snowflake",
+          animationSpeed: 3
         },
         thumbnailUrl: null,
         visualIcon: "🌨️"
@@ -161,12 +177,14 @@ export class MemStorage implements IStorage {
         category: "winter",
         type: "particle",
         properties: {
-          intensity: 0.9,
-          opacity: 0.8,
+          intensity: 90,
+          opacity: 80,
           size: 12,
           speed: 0.2,
           particleCount: 70,
-          sparkleColor: "#B0E0E6"
+          color: "#B0E0E6",
+          particleType: "snowflake",
+          animationSpeed: 1
         },
         thumbnailUrl: null,
         visualIcon: "🧊"
@@ -176,12 +194,14 @@ export class MemStorage implements IStorage {
         category: "winter",
         type: "particle",
         properties: {
-          intensity: 1.0,
-          opacity: 0.9,
+          intensity: 100,
+          opacity: 90,
           size: 6,
           speed: 0.9,
           particleCount: 250,
-          sparkleColor: "#FFFFFF"
+          color: "#FFFFFF",
+          particleType: "snowflake",
+          animationSpeed: 6
         },
         thumbnailUrl: null,
         visualIcon: "🌪️"
@@ -407,12 +427,14 @@ export class MemStorage implements IStorage {
         category: "natural",
         type: "particle",
         properties: {
-          intensity: 0.7,
-          opacity: 0.6,
+          intensity: 70,
+          opacity: 60,
           size: 4,
           speed: 0.8,
           particleCount: 200,
-          sparkleColor: "#87CEEB"
+          color: "#87CEEB",
+          particleType: "raindrop",
+          animationSpeed: 5
         },
         thumbnailUrl: null,
         visualIcon: "💧"
@@ -422,12 +444,14 @@ export class MemStorage implements IStorage {
         category: "natural",
         type: "particle",
         properties: {
-          intensity: 0.6,
-          opacity: 0.7,
+          intensity: 60,
+          opacity: 70,
           size: 12,
           speed: 0.3,
           particleCount: 50,
-          sparkleColor: "#FFB6C1"
+          color: "#FFB6C1",
+          particleType: "petal",
+          animationSpeed: 2
         },
         thumbnailUrl: null,
         visualIcon: "🌸"
@@ -437,12 +461,14 @@ export class MemStorage implements IStorage {
         category: "natural",
         type: "particle",
         properties: {
-          intensity: 0.8,
-          opacity: 0.8,
+          intensity: 80,
+          opacity: 80,
           size: 14,
           speed: 0.4,
           particleCount: 60,
-          sparkleColor: "#FF8C00"
+          color: "#FF8C00",
+          particleType: "leaf",
+          animationSpeed: 3
         },
         thumbnailUrl: null,
         visualIcon: "🍂"
@@ -452,12 +478,14 @@ export class MemStorage implements IStorage {
         category: "natural",
         type: "particle",
         properties: {
-          intensity: 0.9,
-          opacity: 0.8,
+          intensity: 90,
+          opacity: 80,
           size: 6,
           speed: 0.2,
           particleCount: 30,
-          sparkleColor: "#FFFF00"
+          color: "#FFFF00",
+          particleType: "firefly",
+          animationSpeed: 1
         },
         thumbnailUrl: null,
         visualIcon: "🪲"

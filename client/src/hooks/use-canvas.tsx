@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
 import type { EffectData } from "@shared/schema";
+import { ParticleRenderer } from "@/lib/particle-renderer";
 
 // Helper function for consistent random seed
 declare global {
@@ -22,6 +23,7 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
   const imageCache = useRef<HTMLImageElement | null>(null);
   const animationRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
+  const particleRenderer = useRef<ParticleRenderer | null>(null);
 
   const drawImageWithEffects = useCallback((imageUrl: string, effects: EffectData[]) => {
     const canvas = canvasRef.current;
@@ -35,6 +37,11 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     
     img.onload = () => {
       imageCache.current = img;
+      
+      // Initialize particle renderer
+      if (!particleRenderer.current) {
+        particleRenderer.current = new ParticleRenderer(canvas);
+      }
       
       // Start animation loop for dynamic effects
       const animate = (timestamp: number) => {
@@ -69,7 +76,32 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         // Apply effects with animation
         effects.forEach(effect => {
           applyAnimatedEffect(ctx, canvas, effect, timestamp);
+          
+          // Handle particle effects
+          if (effect.type === 'particle' && particleRenderer.current) {
+            const particleType = effect.properties.particleType || 'sparkle';
+            const color = effect.properties.color || '#FFFFFF';
+            const size = (effect.properties.size || 50) / 5; // Scale for particles
+            const intensity = effect.properties.intensity || 50;
+            const count = effect.properties.particleCount || 50;
+            
+            // Add particles periodically
+            if (timestamp % 100 < 16) { // Add particles every ~100ms
+              particleRenderer.current.addParticles(
+                particleType,
+                Math.floor(count / 10), // Add fraction each frame
+                color,
+                size,
+                intensity
+              );
+            }
+          }
         });
+        
+        // Render particles
+        if (particleRenderer.current) {
+          particleRenderer.current.render();
+        }
         
         // Continue animation if effects require it
         if (effects.some(effect => ['particle', 'glow', 'sparkle'].includes(effect.type))) {
@@ -101,6 +133,12 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     ctx.globalAlpha = effect.properties.opacity / 100;
     
     switch (effect.type) {
+      // New Particle System
+      case 'particle':
+        // Particle effects are now handled in the main animation loop
+        // with the ParticleRenderer system
+        break;
+        
       // Premium Effects
       case 'luxury-particle':
         applyLuxuryParticleEffect(ctx, canvas, effect, timestamp);

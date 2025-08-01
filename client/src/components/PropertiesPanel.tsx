@@ -9,6 +9,7 @@ import AIToolsPanel from './AIToolsPanel';
 import ThreeDViewer from './ThreeDViewer';
 import FBXViewer from './FBXViewer';
 import ModelPreviewScreen from './ModelPreviewScreen';
+import ColorWheel from './ColorWheel';
 import type { EffectData, ExportSettings } from "@shared/schema";
 
 interface PropertiesPanelProps {
@@ -47,6 +48,8 @@ export default function PropertiesPanel({
   const handleIntensityChange = (effectId: string, value: number[]) => {
     onEffectUpdate(effectId, { intensity: value[0] });
   };
+
+
 
   const handleQuickDownload = () => {
     if (!currentImage) {
@@ -114,6 +117,14 @@ export default function PropertiesPanel({
 
   const handleSpeedChange = (effectId: string, value: number[]) => {
     onEffectUpdate(effectId, { speed: value[0] });
+  };
+
+  const handleColorChange = (effectId: string, color: string) => {
+    onEffectUpdate(effectId, { color });
+  };
+
+  const handleParticleCountChange = (effectId: string, value: number[]) => {
+    onEffectUpdate(effectId, { particleCount: value[0] });
   };
 
   const handleCustomPropertyChange = (effectId: string, property: string, value: number[]) => {
@@ -258,7 +269,7 @@ export default function PropertiesPanel({
     <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto text-white">
       {/* AI Tools Panel */}
       <AIToolsPanel 
-        currentImageUrl={currentImage} 
+        currentImageUrl={currentImage || undefined} 
         onImageProcessed={onImageProcessed || (() => {})} 
       />
 
@@ -359,6 +370,33 @@ export default function PropertiesPanel({
                 <span>Small</span>
                 <span>{getSizeLabel(currentEffect.properties.size)}</span>
                 <span>Large</span>
+              </div>
+            </div>
+
+            {/* Color Wheel */}
+            <div className="mb-6">
+              <ColorWheel
+                value={currentEffect.properties.color || '#FFFFFF'}
+                onChange={(color) => handleColorChange(currentEffect.id, color)}
+                label="Particle Color"
+              />
+            </div>
+
+            {/* Particle Count */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium mb-2">Particle Count</label>
+              <Slider
+                value={[currentEffect.properties.particleCount || 50]}
+                onValueChange={(value) => handleParticleCountChange(currentEffect.id, value)}
+                max={200}
+                min={10}
+                step={5}
+                className="mb-2"
+              />
+              <div className="flex justify-between text-xs text-gray-200">
+                <span>10</span>
+                <span>{currentEffect.properties.particleCount || 50} particles</span>
+                <span>200</span>
               </div>
             </div>
 
