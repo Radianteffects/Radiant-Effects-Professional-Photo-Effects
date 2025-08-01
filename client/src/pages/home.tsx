@@ -206,7 +206,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg text-gray-100 overflow-hidden">
+    <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
       {/* App Header */}
       <header className="bg-dark-surface border-b border-dark-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-4">
@@ -216,7 +216,7 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">Radiant Effects</h1>
-              <p className="text-xs text-gray-400">Professional Photo Effects</p>
+              <p className="text-xs text-gray-200">Professional Photo Effects</p>
             </div>
           </div>
         </div>

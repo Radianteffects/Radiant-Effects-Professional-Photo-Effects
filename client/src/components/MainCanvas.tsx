@@ -100,7 +100,7 @@ export default function MainCanvas({
             size="sm"
             onClick={handleUndo}
             disabled={undoStack.length === 0}
-            className="text-gray-400 hover:text-white"
+            className="text-gray-200 hover:text-white"
           >
             <Undo className="h-4 w-4" />
           </Button>
@@ -109,17 +109,17 @@ export default function MainCanvas({
             size="sm"
             onClick={handleRedo}
             disabled={redoStack.length === 0}
-            className="text-gray-400 hover:text-white"
+            className="text-gray-200 hover:text-white"
           >
             <Redo className="h-4 w-4" />
           </Button>
-          <span className="text-gray-400">|</span>
-          <span className="text-sm text-gray-400">{zoomLevel}%</span>
+          <span className="text-gray-200">|</span>
+          <span className="text-sm text-gray-200">{zoomLevel}%</span>
           <Button
             variant="ghost"
             size="sm"
             onClick={handleFitToScreen}
-            className="text-gray-400 hover:text-white"
+            className="text-gray-200 hover:text-white"
           >
             <ExpandIcon className="h-4 w-4" />
           </Button>
@@ -244,7 +244,7 @@ export default function MainCanvas({
               </div>
             </div>
           ) : (
-            <div className="text-center text-gray-400">
+            <div className="text-center text-gray-200">
               <div className="w-32 h-32 mx-auto mb-6 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center">
                 <PaintbrushVertical className="h-16 w-16" />
               </div>

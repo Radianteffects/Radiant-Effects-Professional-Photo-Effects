@@ -126,7 +126,7 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
               Previous
             </Button>
             
-            <span className="text-sm text-gray-400">
+            <span className="text-sm text-gray-200">
               {currentStep + 1} of {tutorialSteps.length}
             </span>
             
@@ -143,7 +143,7 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
           
           {currentStep === 0 && (
             <div className="mt-4">
-              <Button variant="ghost" onClick={skipTutorial} className="text-gray-400 hover:text-white">
+              <Button variant="ghost" onClick={skipTutorial} className="text-gray-200 hover:text-white">
                 Skip Tutorial
               </Button>
             </div>

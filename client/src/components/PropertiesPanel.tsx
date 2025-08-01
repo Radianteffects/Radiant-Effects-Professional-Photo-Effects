@@ -252,7 +252,7 @@ export default function PropertiesPanel({
   };
 
   return (
-    <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto">
+    <div className="w-80 bg-dark-surface border-l border-dark-border overflow-y-auto text-white">
       {/* Quick Effects */}
       <div className="p-6 border-b border-dark-border">
         <h3 className="text-lg font-semibold mb-4 flex items-center">
@@ -291,7 +291,7 @@ export default function PropertiesPanel({
                   variant="ghost"
                   size="sm"
                   onClick={() => onEffectRemove(currentEffect.id)}
-                  className="text-gray-400 hover:text-white p-1 h-auto"
+                  className="text-gray-200 hover:text-white p-1 h-auto"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -309,7 +309,7 @@ export default function PropertiesPanel({
                 step={1}
                 className="mb-2"
               />
-              <div className="flex justify-between text-xs text-gray-400">
+              <div className="flex justify-between text-xs text-gray-200">
                 <span>0%</span>
                 <span>{currentEffect.properties.intensity}%</span>
                 <span>100%</span>
@@ -327,7 +327,7 @@ export default function PropertiesPanel({
                 step={1}
                 className="mb-2"
               />
-              <div className="flex justify-between text-xs text-gray-400">
+              <div className="flex justify-between text-xs text-gray-200">
                 <span>0%</span>
                 <span>{currentEffect.properties.opacity}%</span>
                 <span>100%</span>
@@ -345,7 +345,7 @@ export default function PropertiesPanel({
                 step={1}
                 className="mb-2"
               />
-              <div className="flex justify-between text-xs text-gray-400">
+              <div className="flex justify-between text-xs text-gray-200">
                 <span>Small</span>
                 <span>{getSizeLabel(currentEffect.properties.size)}</span>
                 <span>Large</span>
@@ -364,7 +364,7 @@ export default function PropertiesPanel({
                   step={1}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Slow</span>
                   <span>{getSpeedLabel(currentEffect.properties.speed)}</span>
                   <span>Fast</span>
@@ -384,7 +384,7 @@ export default function PropertiesPanel({
                   step={1}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>0px</span>
                   <span>{currentEffect.properties.blur}px</span>
                   <span>25px</span>
@@ -403,7 +403,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Cool</span>
                   <span>{currentEffect.properties.warmth}%</span>
                   <span>Warm</span>
@@ -422,7 +422,7 @@ export default function PropertiesPanel({
                   step={1}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>1Hz</span>
                   <span>{currentEffect.properties.frequency}Hz</span>
                   <span>20Hz</span>
@@ -441,7 +441,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Calm</span>
                   <span>{currentEffect.properties.chaos}%</span>
                   <span>Wild</span>
@@ -460,7 +460,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Partial</span>
                   <span>{currentEffect.properties.coverage}%</span>
                   <span>Full</span>
@@ -480,7 +480,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Natural</span>
                   <span>{currentEffect.properties.skinSmoothing}%</span>
                   <span>Smooth</span>
@@ -499,7 +499,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Subtle</span>
                   <span>{currentEffect.properties.eyeBrightening}%</span>
                   <span>Bright</span>
@@ -518,7 +518,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Natural</span>
                   <span>{currentEffect.properties.whitening}%</span>
                   <span>Bright</span>
@@ -538,7 +538,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Standard</span>
                   <span>{currentEffect.properties.dynamicRange}%</span>
                   <span>HDR</span>
@@ -557,7 +557,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Natural</span>
                   <span>{currentEffect.properties.shadowRecovery}%</span>
                   <span>Lifted</span>
@@ -576,7 +576,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Natural</span>
                   <span>{currentEffect.properties.highlightRecovery}%</span>
                   <span>Recovered</span>
@@ -596,7 +596,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Clean</span>
                   <span>{currentEffect.properties.filmGrain}%</span>
                   <span>Grainy</span>
@@ -615,7 +615,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>None</span>
                   <span>{currentEffect.properties.vignetting}%</span>
                   <span>Strong</span>
@@ -635,7 +635,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Soft</span>
                   <span>{currentEffect.properties.keyLight}%</span>
                   <span>Bright</span>
@@ -654,7 +654,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Subtle</span>
                   <span>{currentEffect.properties.fillLight}%</span>
                   <span>Strong</span>
@@ -674,7 +674,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Natural</span>
                   <span>{currentEffect.properties.vibrancy}%</span>
                   <span>Vibrant</span>
@@ -693,7 +693,7 @@ export default function PropertiesPanel({
                   step={5}
                   className="mb-2"
                 />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-gray-200">
                   <span>Subtle</span>
                   <span>{currentEffect.properties.popFactor}%</span>
                   <span>Eye-catching</span>
@@ -702,7 +702,7 @@ export default function PropertiesPanel({
             )}
           </>
         ) : (
-          <div className="text-center text-gray-400 py-8">
+          <div className="text-center text-gray-100 py-8">
             <SlidersHorizontal className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p className="text-sm">Select an effect to adjust properties</p>
           </div>
@@ -770,7 +770,7 @@ export default function PropertiesPanel({
             <p className="text-sm font-medium mb-1">
               {viewerType === 'fbx' ? 'WebGL Dancer' : 'CSS Dancer'} {selectedModel}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-100">
               {shirtGraphic ? 'With custom shirt graphic' : 'Ready for shirt graphics'}
             </p>
             {show3DViewer && (
@@ -928,7 +928,7 @@ export default function PropertiesPanel({
               step={5}
               className="mb-2"
             />
-            <div className="flex justify-between text-xs text-gray-400">
+            <div className="flex justify-between text-xs text-gray-200">
               <span>50%</span>
               <span>{exportQuality}%</span>
               <span>100%</span>

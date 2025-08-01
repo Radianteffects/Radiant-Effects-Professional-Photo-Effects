@@ -137,14 +137,14 @@ export default function EffectsSidebar({
   };
 
   return (
-    <aside className="w-80 bg-dark-surface border-r border-dark-border flex flex-col">
+    <aside className="w-80 bg-dark-surface border-r border-dark-border flex flex-col text-white">
       {/* Upload Section */}
       <div className="p-6 border-b border-dark-border">
         <label htmlFor="file-upload" className="block">
           <div className="border-2 border-dashed border-dark-border rounded-xl p-8 text-center hover:border-radiant-primary transition-colors cursor-pointer">
             <CloudUpload className="h-12 w-12 text-radiant-primary mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">Drop photos here</h3>
-            <p className="text-gray-400 text-sm mb-4">or click to browse</p>
+            <p className="text-gray-200 text-sm mb-4">or click to browse</p>
             <Button className="bg-radiant-primary hover:bg-blue-600">
               Choose Files
             </Button>
@@ -200,7 +200,7 @@ export default function EffectsSidebar({
               variant="ghost"
               size="sm"
               onClick={() => setShowFavorites(!showFavorites)}
-              className="text-gray-400 hover:text-white"
+              className="text-gray-200 hover:text-white"
             >
               <Star className="h-4 w-4" />
             </Button>
@@ -208,7 +208,7 @@ export default function EffectsSidebar({
 
           {/* Search */}
           <div className="relative mb-6">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-200" />
             <Input
               type="text"
               placeholder="Search effects..."

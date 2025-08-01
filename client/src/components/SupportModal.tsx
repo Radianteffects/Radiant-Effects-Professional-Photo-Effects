@@ -58,13 +58,13 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
             />
           </div>
           
-          <div className="text-xs text-gray-400 mb-4">
+          <div className="text-xs text-gray-200 mb-4">
             Secure payment powered by PayPal
           </div>
           
           {/* Alternative Support Link */}
           <div className="border-t border-gray-700 pt-4">
-            <p className="text-sm text-gray-400 mb-3">
+            <p className="text-sm text-gray-200 mb-3">
               Prefer to donate directly?
             </p>
             <Button
@@ -78,7 +78,7 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
           </div>
           
           <div className="mt-6 text-center">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-300">
               Thank you for being part of the Radiant Effects community! 💫
             </p>
           </div>
