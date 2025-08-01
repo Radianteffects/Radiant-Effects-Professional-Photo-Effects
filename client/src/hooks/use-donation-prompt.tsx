@@ -5,68 +5,26 @@ interface DonationPromptState {
   showPrompt: () => void;
   dismissPrompt: () => void;
   snoozePrompt: () => void;
+  maybeShowRandomPrompt: () => void;
 }
 
 export function useDonationPrompt(): DonationPromptState {
   const [shouldShow, setShouldShow] = useState(false);
 
   useEffect(() => {
-    // Check if we should show donation prompt based on usage patterns
-    const checkPromptConditions = () => {
-      const lastPromptTime = localStorage.getItem('donation-prompt-last-shown');
-      const promptCount = parseInt(localStorage.getItem('donation-prompt-count') || '0');
-      const effectsApplied = parseInt(localStorage.getItem('effects-applied-count') || '0');
-      const imagesProcessed = parseInt(localStorage.getItem('images-processed-count') || '0');
-      const hasEverDonated = localStorage.getItem('has-donated') === 'true';
-      
-      // Don't show if user has already donated
-      if (hasEverDonated) return false;
+    // Check if we should show the initial donation prompt
+    const hasShownInitialPrompt = localStorage.getItem('donation-initial-shown');
+    const hasEverDonated = localStorage.getItem('has-donated') === 'true';
+    
+    // Don't show if user has already donated
+    if (hasEverDonated) return;
 
-      const now = Date.now();
-      const oneDay = 24 * 60 * 60 * 1000;
-      const threeDays = 3 * oneDay;
-      
-      // Show prompt conditions:
-      // 1. After applying 5 effects for the first time
-      // 2. After processing 3 images and it's been at least 1 day since last prompt
-      // 3. After 15 effects applied and it's been at least 3 days since last prompt
-      // 4. Weekly reminder for active users (20+ effects)
-      
-      if (!lastPromptTime) {
-        // First time prompts
-        if (effectsApplied >= 5 || imagesProcessed >= 2) {
-          return true;
-        }
-      } else {
-        const timeSinceLastPrompt = now - parseInt(lastPromptTime);
-        
-        if (promptCount < 3) {
-          // Show more frequently for new users
-          if (timeSinceLastPrompt >= oneDay && (effectsApplied >= 10 || imagesProcessed >= 3)) {
-            return true;
-          }
-        } else if (promptCount < 6) {
-          // Show less frequently after a few prompts
-          if (timeSinceLastPrompt >= threeDays && effectsApplied >= 15) {
-            return true;
-          }
-        } else {
-          // Weekly reminder for very active users
-          const oneWeek = 7 * oneDay;
-          if (timeSinceLastPrompt >= oneWeek && effectsApplied >= 20) {
-            return true;
-          }
-        }
-      }
-      
-      return false;
-    };
-
-    if (checkPromptConditions()) {
-      // Delay showing prompt by 2 seconds for better UX
+    if (!hasShownInitialPrompt) {
+      // Show initial prompt after 3 seconds for first-time users
       const timer = setTimeout(() => {
         setShouldShow(true);
-      }, 2000);
+        localStorage.setItem('donation-initial-shown', 'true');
+      }, 3000);
       
       return () => clearTimeout(timer);
     }
@@ -90,11 +48,22 @@ export function useDonationPrompt(): DonationPromptState {
     localStorage.setItem('donation-prompt-last-shown', snoozeTime.toString());
   };
 
+  const maybeShowRandomPrompt = () => {
+    const hasShownInitial = localStorage.getItem('donation-initial-shown');
+    const hasEverDonated = localStorage.getItem('has-donated') === 'true';
+    
+    // Only show random prompts after initial prompt and if user hasn't donated
+    if (hasShownInitial && !hasEverDonated && Math.random() < 0.12) { // 12% chance
+      setShouldShow(true);
+    }
+  };
+
   return {
     shouldShow,
     showPrompt,
     dismissPrompt,
-    snoozePrompt
+    snoozePrompt,
+    maybeShowRandomPrompt
   };
 }
 

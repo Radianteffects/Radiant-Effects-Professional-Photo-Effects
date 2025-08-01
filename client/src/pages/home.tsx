@@ -199,6 +199,7 @@ export default function Home() {
   const handleEffectAdd = (effectData: EffectData) => {
     setActiveEffects(prev => [...prev, effectData]);
     trackEffectApplied(); // Track for donation prompt
+    donationPrompt.maybeShowRandomPrompt(); // Maybe show random donation prompt
     toast({
       title: "Effect Applied",
       description: `${effectData.name} effect has been added to your image.`,
