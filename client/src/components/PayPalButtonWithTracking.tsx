@@ -8,6 +8,7 @@
 // <BEGIN_EXACT_CODE>
 import React, { useEffect } from "react";
 import { markUserAsDonated } from '@/hooks/use-donation-prompt';
+import { triggerGlobalThankYou } from '@/hooks/use-thank-you';
 
 declare global {
   namespace JSX {
@@ -65,6 +66,9 @@ export default function PayPalButtonWithTracking({
     
     // Mark user as donated to prevent future prompts
     markUserAsDonated();
+    
+    // Show huge thank you modal
+    triggerGlobalThankYou();
   };
 
   const onCancel = async (data: any) => {

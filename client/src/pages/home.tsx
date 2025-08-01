@@ -8,7 +8,9 @@ import PropertiesPanel from "@/components/PropertiesPanel";
 import TutorialModal from "@/components/TutorialModal";
 import SupportModal from "@/components/SupportModal";
 import DonationPrompt from "@/components/DonationPrompt";
+import ThankYouModal from "@/components/ThankYouModal";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
+import { useThankYou } from "@/hooks/use-thank-you";
 import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -25,6 +27,7 @@ export default function Home() {
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
   const donationPrompt = useDonationPrompt();
+  const thankYou = useThankYou();
 
   // Check if this is the user's first visit
   useEffect(() => {
@@ -34,6 +37,16 @@ export default function Home() {
       localStorage.setItem('radiant-effects-visited', 'true');
     }
   }, []);
+
+  // Listen for donation success events
+  useEffect(() => {
+    const handleDonationSuccess = () => {
+      thankYou.triggerThankYou();
+    };
+
+    window.addEventListener('donation-success', handleDonationSuccess);
+    return () => window.removeEventListener('donation-success', handleDonationSuccess);
+  }, [thankYou]);
 
   // Handle offline/online status changes
   useEffect(() => {
@@ -316,6 +329,11 @@ export default function Home() {
         isOpen={donationPrompt.shouldShow} 
         onClose={donationPrompt.dismissPrompt}
         onSnooze={donationPrompt.snoozePrompt}
+      />
+      
+      <ThankYouModal
+        isOpen={thankYou.showThankYou}
+        onClose={thankYou.hideThankYou}
       />
     </div>
   );
