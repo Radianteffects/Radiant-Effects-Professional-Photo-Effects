@@ -256,7 +256,10 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
         applyCelestialEffect(ctx, canvas, effect, timestamp);
         break;
       
-      // Legacy particle effects now handled by particle renderer system above
+      // Legacy Effects
+      case 'particle':
+        applyAnimatedParticleEffect(ctx, canvas, effect, timestamp);
+        break;
       case 'glow':
         applyAnimatedGlowEffect(ctx, canvas, effect, timestamp);
         break;
