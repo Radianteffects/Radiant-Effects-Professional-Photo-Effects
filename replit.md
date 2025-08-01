@@ -61,7 +61,7 @@ The application follows a monorepo structure with clear separation between clien
 - **Effects Sidebar**: Browse and search effect templates by category
 - **Main Canvas**: Primary editing workspace with zoom and tool controls
 - **Properties Panel**: Real-time effect parameter adjustment (intensity, opacity, size, speed)
-- **Tutorial System**: Single static screen with simple intro and 3 featured effect examples
+- **Tutorial System**: Professional single-screen intro showcasing VFX capabilities, workflow steps, and feature highlights
 - **Support Modal**: User engagement with PayPal integration ($2.00 donation model)
 - **Download Interface**: Quick download button in properties panel for instant file saving
 

@@ -22,7 +22,7 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg bg-dark-bg border-dark-border">
+      <DialogContent className="sm:max-w-xl bg-dark-bg border-dark-border">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-white text-xl">
@@ -35,20 +35,41 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
         </DialogHeader>
         
         <div className="py-6 space-y-6">
-          {/* Simple intro text */}
-          <div className="text-center space-y-2">
-            <p className="text-gray-100 text-lg font-medium">
-              Create amazing effects with professional tools
-            </p>
-            <p className="text-gray-400 text-sm">
-              Upload • Apply Effects • Download
+          {/* Enhanced intro */}
+          <div className="text-center space-y-3">
+            <h2 className="text-2xl font-bold text-white">
+              Professional VFX Studio
+            </h2>
+            <p className="text-gray-300 text-base leading-relaxed max-w-md mx-auto">
+              Industry-grade visual effects for content creators, POD designers, and e-commerce. Real-time GPU processing with 34 professional templates.
             </p>
           </div>
 
-          {/* Effect examples */}
+          {/* Workflow steps */}
           <div className="space-y-4">
             <h3 className="text-center text-radiant-accent text-sm font-medium tracking-wider">
-              34 PROFESSIONAL EFFECTS
+              PROFESSIONAL WORKFLOW
+            </h3>
+            <div className="grid grid-cols-1 gap-3 max-w-sm mx-auto">
+              <div className="flex items-center space-x-3 bg-dark-surface/50 rounded-lg p-3">
+                <div className="w-8 h-8 bg-radiant-primary rounded-full flex items-center justify-center text-white text-sm font-bold">1</div>
+                <span className="text-gray-200 text-sm">Upload high-res images or use sample photos</span>
+              </div>
+              <div className="flex items-center space-x-3 bg-dark-surface/50 rounded-lg p-3">
+                <div className="w-8 h-8 bg-radiant-primary rounded-full flex items-center justify-center text-white text-sm font-bold">2</div>
+                <span className="text-gray-200 text-sm">Apply effects with real-time parameter control</span>
+              </div>
+              <div className="flex items-center space-x-3 bg-dark-surface/50 rounded-lg p-3">
+                <div className="w-8 h-8 bg-radiant-primary rounded-full flex items-center justify-center text-white text-sm font-bold">3</div>
+                <span className="text-gray-200 text-sm">Export in multiple formats + 3D mockups</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Featured effects */}
+          <div className="space-y-4">
+            <h3 className="text-center text-radiant-accent text-sm font-medium tracking-wider">
+              FEATURED EFFECT CATEGORIES
             </h3>
             <div className="grid grid-cols-3 gap-4">
               {effectExamples.map((effect, index) => (
@@ -61,16 +82,44 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
                 </div>
               ))}
             </div>
+            <p className="text-center text-gray-400 text-xs">
+              + Glitter, Winter, Lighting, Premium, Natural, Abstract (34 total)
+            </p>
           </div>
           
-          {/* Get started button */}
-          <div className="text-center pt-4">
+          {/* Features highlight */}
+          <div className="bg-gradient-to-r from-radiant-primary/10 to-radiant-secondary/10 border border-radiant-primary/20 rounded-lg p-4">
+            <div className="grid grid-cols-2 gap-3 text-xs text-gray-300">
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-radiant-accent rounded-full"></div>
+                <span>Real-time preview</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-radiant-accent rounded-full"></div>
+                <span>3D model viewer</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-radiant-accent rounded-full"></div>
+                <span>Undo/Redo system</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-radiant-accent rounded-full"></div>
+                <span>Multiple exports</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* CTA */}
+          <div className="text-center space-y-2">
             <Button 
               onClick={skipTutorial}
-              className="bg-gradient-to-r from-radiant-primary to-radiant-secondary hover:opacity-90 text-white px-8 py-2"
+              className="bg-gradient-to-r from-radiant-primary to-radiant-secondary hover:opacity-90 text-white px-8 py-3 text-base font-medium"
             >
-              Start Creating
+              Launch VFX Studio
             </Button>
+            <p className="text-gray-500 text-xs">
+              Completely free • Optional $2.00 support donations
+            </p>
           </div>
         </div>
       </DialogContent>
