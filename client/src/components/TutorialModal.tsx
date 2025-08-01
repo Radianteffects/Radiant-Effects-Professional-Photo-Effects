@@ -9,34 +9,11 @@ interface TutorialModalProps {
 }
 
 export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
-  const [currentMessage, setCurrentMessage] = useState(0);
-  const [messageVisible, setMessageVisible] = useState(true);
-
-  const messages = [
-    "Upload any photo to get started",
-    "Choose from 34 professional effects",
-    "Download your enhanced image instantly"
-  ];
-
   const effectExamples = [
     { name: "Diamond Sparkle", category: "Glitter", icon: "✨" },
     { name: "Golden Hour", category: "Lighting", icon: "🌅" },
     { name: "Holographic", category: "Premium", icon: "🔮" }
   ];
-
-  useEffect(() => {
-    if (!isOpen || currentMessage >= messages.length) return;
-
-    const timer = setTimeout(() => {
-      setMessageVisible(false);
-      setTimeout(() => {
-        setCurrentMessage(prev => prev + 1);
-        setMessageVisible(true);
-      }, 300);
-    }, 2500);
-
-    return () => clearTimeout(timer);
-  }, [isOpen, currentMessage, messages.length]);
 
   const skipTutorial = () => {
     localStorage.setItem('radiant-effects-tutorial-seen', 'true');
@@ -58,25 +35,20 @@ export default function TutorialModal({ isOpen, onClose }: TutorialModalProps) {
         </DialogHeader>
         
         <div className="py-6 space-y-6">
-          {/* Auto-disappearing message */}
-          <div className="text-center">
-            <div className={`transition-opacity duration-300 ${messageVisible ? 'opacity-100' : 'opacity-0'}`}>
-              {currentMessage < messages.length ? (
-                <p className="text-gray-100 text-lg font-medium">
-                  {messages[currentMessage]}
-                </p>
-              ) : (
-                <p className="text-radiant-accent text-lg font-medium">
-                  Start creating amazing effects!
-                </p>
-              )}
-            </div>
+          {/* Simple intro text */}
+          <div className="text-center space-y-2">
+            <p className="text-gray-100 text-lg font-medium">
+              Create amazing effects with professional tools
+            </p>
+            <p className="text-gray-400 text-sm">
+              Upload • Apply Effects • Download
+            </p>
           </div>
 
           {/* Effect examples */}
           <div className="space-y-4">
             <h3 className="text-center text-radiant-accent text-sm font-medium tracking-wider">
-              FEATURED EFFECTS
+              34 PROFESSIONAL EFFECTS
             </h3>
             <div className="grid grid-cols-3 gap-4">
               {effectExamples.map((effect, index) => (
