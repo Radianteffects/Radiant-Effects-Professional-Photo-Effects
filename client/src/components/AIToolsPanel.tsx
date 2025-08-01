@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { useDonationPrompt } from "@/hooks/use-donation-prompt";
 import type { AIProcessingData } from "@shared/schema";
 
 interface AIToolsPanelProps {
@@ -25,10 +26,14 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
   const [processing, setProcessing] = useState<AIProcessingData | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const donationPrompt = useDonationPrompt();
 
   const backgroundRemovalMutation = useMutation({
     mutationFn: async () => {
       if (!currentImageUrl) throw new Error("No image selected");
+      
+      // Show donation prompt when user uses AI feature
+      donationPrompt.showPrompt();
       
       const response = await apiRequest("POST", "/api/ai/background-removal", {
         imageUrl: currentImageUrl
@@ -55,6 +60,9 @@ export default function AIToolsPanel({ currentImageUrl, onImageProcessed }: AITo
   const autoEnhanceMutation = useMutation({
     mutationFn: async () => {
       if (!currentImageUrl) throw new Error("No image selected");
+      
+      // Show donation prompt when user uses AI feature
+      donationPrompt.showPrompt();
       
       const response = await apiRequest("POST", "/api/ai/auto-enhancement", {
         imageUrl: currentImageUrl

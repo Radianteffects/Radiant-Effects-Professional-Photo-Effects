@@ -8,7 +8,8 @@ Radiant Effects is a full-stack photo editing application built with React and E
 
 ### Completed Features
 - **AI Tools Integration**: Background removal and auto-enhancement with Anthropic API
-- **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection
+- **AI Feature Donation Prompts**: Donation prompts trigger when users access AI background removal and quality enhancement
+- **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection  
 - **Tutorial Removal**: Eliminated initial tutorial modal for streamlined user experience
 - **Sample Images Fix**: Replaced two broken Unsplash URLs (Portrait Model, City Lights) with working alternatives
 - **API Infrastructure**: Complete AI processing pipeline with progress tracking and error handling
