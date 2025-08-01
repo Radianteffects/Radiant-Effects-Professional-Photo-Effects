@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Undo, Redo, ExpandIcon, HelpCircle, Box, Move, PaintbrushVertical, Eraser } from "lucide-react";
+import { Undo, Redo, ExpandIcon, HelpCircle, Box, Move, PaintbrushVertical, Eraser, Users, Video, Sparkles } from "lucide-react";
 import { useCanvas } from "@/hooks/use-canvas";
+import ModelSwapTool from "./ModelSwapTool";
+import SocialAdTemplates from "./SocialAdTemplates";
+import ModelPreviewScreen from "./ModelPreviewScreen";
 import type { EffectData } from "@shared/schema";
 
 interface MainCanvasProps {
@@ -19,6 +22,9 @@ export default function MainCanvas({
   const [zoomLevel, setZoomLevel] = useState(100);
   const [selectedTool, setSelectedTool] = useState('move');
   const [show3D, setShow3D] = useState(false);
+  const [showModelSwap, setShowModelSwap] = useState(false);
+  const [showSocialTemplates, setShowSocialTemplates] = useState(false);
+  const [currentModelId, setCurrentModelId] = useState(1);
   const [undoStack, setUndoStack] = useState<ImageData[]>([]);
   const [redoStack, setRedoStack] = useState<ImageData[]>([]);
 
@@ -126,6 +132,25 @@ export default function MainCanvas({
         </div>
         
         <div className="flex items-center space-x-2">
+          {/* POD Tools */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowModelSwap(true)}
+            className="border-radiant-primary/30 text-radiant-primary hover:bg-radiant-primary/10"
+          >
+            <Users className="mr-1 h-4 w-4" />
+            Models
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowSocialTemplates(true)}
+            className="border-radiant-secondary/30 text-radiant-secondary hover:bg-radiant-secondary/10"
+          >
+            <Video className="mr-1 h-4 w-4" />
+            Social Ads
+          </Button>
           <Button
             variant="outline"
             size="sm"
@@ -254,6 +279,30 @@ export default function MainCanvas({
           )}
         </div>
       </div>
+
+      {/* POD Tool Modals */}
+      <ModelSwapTool
+        isOpen={showModelSwap}
+        onClose={() => setShowModelSwap(false)}
+        onModelSelect={(modelId) => setCurrentModelId(modelId)}
+        currentModelId={currentModelId}
+      />
+
+      <SocialAdTemplates
+        isOpen={showSocialTemplates}
+        onClose={() => setShowSocialTemplates(false)}
+        onTemplateSelect={(template) => {
+          console.log('Selected social ad template:', template);
+          // TODO: Implement template application logic
+        }}
+      />
+
+      <ModelPreviewScreen
+        modelId={currentModelId}
+        shirtGraphic={currentImage || undefined}
+        onClose={() => setShow3D(false)}
+        isVisible={show3D}
+      />
     </main>
   );
 }
