@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Heart, X, ExternalLink } from 'lucide-react';
-import PayPalButton from './PayPalButton';
+import PayPalButtonWithTracking from './PayPalButtonWithTracking';
 
 interface SupportModalProps {
   isOpen: boolean;
@@ -51,7 +51,7 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
           
           {/* PayPal Donation Button */}
           <div className="mb-4">
-            <PayPalButton
+            <PayPalButtonWithTracking
               amount="2.00"
               currency="USD"
               intent="CAPTURE"
@@ -73,7 +73,7 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
               onClick={() => window.open('https://paypal.me/RadiantEffects2025', '_blank')}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              Visit paypal.me/RadiantEffects2025
+              Visit paypal.me/RadiantEffects
             </Button>
           </div>
           

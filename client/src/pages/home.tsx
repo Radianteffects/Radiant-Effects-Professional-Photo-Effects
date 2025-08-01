@@ -7,6 +7,8 @@ import MainCanvas from "@/components/MainCanvas";
 import PropertiesPanel from "@/components/PropertiesPanel";
 import TutorialModal from "@/components/TutorialModal";
 import SupportModal from "@/components/SupportModal";
+import DonationPrompt from "@/components/DonationPrompt";
+import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -22,6 +24,7 @@ export default function Home() {
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
+  const donationPrompt = useDonationPrompt();
 
   // Check if this is the user's first visit
   useEffect(() => {
@@ -173,6 +176,7 @@ export default function Home() {
 
   const handleImageSelect = (imageUrl: string) => {
     setCurrentImage(imageUrl);
+    trackImageProcessed(); // Track for donation prompt
     toast({
       title: "Image Loaded",
       description: "Ready to apply effects to your image!",
@@ -181,6 +185,7 @@ export default function Home() {
 
   const handleEffectAdd = (effectData: EffectData) => {
     setActiveEffects(prev => [...prev, effectData]);
+    trackEffectApplied(); // Track for donation prompt
     toast({
       title: "Effect Applied",
       description: `${effectData.name} effect has been added to your image.`,
@@ -267,7 +272,7 @@ export default function Home() {
             title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects"}
           >
             <Heart className="mr-2 h-4 w-4" />
-            Support ($1) 💖
+            Support ($2) 💖
           </Button>
         </div>
       </header>
@@ -305,6 +310,12 @@ export default function Home() {
       <SupportModal 
         isOpen={showSupport} 
         onClose={() => setShowSupport(false)} 
+      />
+      
+      <DonationPrompt 
+        isOpen={donationPrompt.shouldShow} 
+        onClose={donationPrompt.dismissPrompt}
+        onSnooze={donationPrompt.snoozePrompt}
       />
     </div>
   );
