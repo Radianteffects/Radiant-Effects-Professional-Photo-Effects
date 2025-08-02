@@ -484,6 +484,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
           name: "Golden Hour Cityscape",
           url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "urban"
+        },
+        {
+          id: "anime1",
+          name: "Anime Portrait",
+          url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "anime"
+        },
+        {
+          id: "unicorn1",
+          name: "Mystical Unicorn",
+          url: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "fantasy"
+        },
+        {
+          id: "space1",
+          name: "Cosmic Galaxy",
+          url: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "space"
         }
       ];
 
