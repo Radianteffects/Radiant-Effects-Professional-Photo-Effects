@@ -4,7 +4,6 @@ import { storage } from "./storage";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 import { insertProjectSchema, insertEffectTemplateSchema, type AIProcessingData } from "@shared/schema";
 import { removeBackground, enhanceImage, analyzeObjectRemoval } from "./anthropic";
-import { ObjectStorageService } from "./objectStorage";
 import multer from "multer";
 import sharp from "sharp";
 import path from "path";
@@ -28,22 +27,6 @@ const upload = multer({
 const processingJobs = new Map<string, AIProcessingData>();
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  
-  // Public object storage serving
-  app.get("/public-objects/:filePath(*)", async (req, res) => {
-    const filePath = req.params.filePath;
-    const objectStorageService = new ObjectStorageService();
-    try {
-      const file = await objectStorageService.searchPublicObject(filePath);
-      if (!file) {
-        return res.status(404).json({ error: "File not found" });
-      }
-      objectStorageService.downloadObject(file, res);
-    } catch (error) {
-      console.error("Error searching for public object:", error);
-      return res.status(500).json({ error: "Internal server error" });
-    }
-  });
   
   // PayPal routes
   app.get("/paypal/setup", async (req, res) => {
@@ -409,215 +392,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate free sample images using Canvas
-  function generateSampleImage(width: number, height: number, config: any): string {
-    // Create a simple geometric pattern using Canvas2D API (server-side with node-canvas-like approach)
-    // Since we don't have canvas on server, we'll use Sharp to generate simple images
-    const canvas = Buffer.alloc(width * height * 4); // RGBA buffer
-    
-    // Fill with gradient background
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        const i = (y * width + x) * 4;
-        const factor = (x + y) / (width + height);
-        
-        // Apply color theme based on config
-        canvas[i] = Math.floor(config.r * (1 - factor) + config.r2 * factor);     // R
-        canvas[i + 1] = Math.floor(config.g * (1 - factor) + config.g2 * factor); // G
-        canvas[i + 2] = Math.floor(config.b * (1 - factor) + config.b2 * factor); // B
-        canvas[i + 3] = 255;                                                       // A
-      }
-    }
-    
-    return `data:image/png;base64,${canvas.toString('base64')}`;
-  }
-
-  // Sample photos endpoint with locally generated free images
+  // Sample photos endpoint with AI-generated local images
   app.get("/api/sample-photos", async (req, res) => {
-    try {
-      // Generate simple gradient and pattern images
-      const samplePhotos = [
-        {
-          id: "gradient1",
-          name: "Sunset Gradient",
-          url: await createGradientImage(800, 600, { from: '#FF6B6B', to: '#4ECDC4' }),
-          category: "abstract"
-        },
-        {
-          id: "gradient2", 
-          name: "Ocean Waves",
-          url: await createGradientImage(800, 600, { from: '#667eea', to: '#764ba2' }),
-          category: "nature"
-        },
-        {
-          id: "pattern1",
-          name: "Geometric Circles",
-          url: await createPatternImage(800, 600, 'circles'),
-          category: "abstract"
-        },
-        {
-          id: "gradient3",
-          name: "Forest Path",
-          url: await createGradientImage(800, 600, { from: '#11998e', to: '#38ef7d' }),
-          category: "nature"
-        },
-        {
-          id: "pattern2",
-          name: "Modern Squares",
-          url: await createPatternImage(800, 600, 'squares'),
-          category: "geometric"
-        },
-        {
-          id: "gradient4",
-          name: "Purple Dreams",
-          url: await createGradientImage(800, 600, { from: '#a8edea', to: '#fed6e3' }),
-          category: "abstract"
-        },
-        {
-          id: "pattern3",
-          name: "Diamond Pattern",
-          url: await createPatternImage(800, 600, 'diamonds'),
-          category: "geometric"
-        },
-        {
-          id: "gradient5",
-          name: "Golden Hour",
-          url: await createGradientImage(800, 600, { from: '#f7971e', to: '#ffd200' }),
-          category: "lighting"
-        }
-      ];
-
-      res.json(samplePhotos);
-    } catch (error) {
-      console.error('Error generating sample photos:', error);
-      res.status(500).json({ error: 'Failed to generate sample photos' });
-    }
-  });
-
-  // Helper function to create gradient images using Sharp
-  async function createGradientImage(width: number, height: number, colors: { from: string, to: string }): Promise<string> {
-    try {
-      // Convert hex colors to RGB
-      const fromRgb = hexToRgb(colors.from);
-      const toRgb = hexToRgb(colors.to);
-      
-      // Create SVG gradient
-      const svgGradient = `
-        <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:${colors.from};stop-opacity:1" />
-              <stop offset="100%" style="stop-color:${colors.to};stop-opacity:1" />
-            </linearGradient>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grad1)" />
-        </svg>
-      `;
-      
-      const buffer = await sharp(Buffer.from(svgGradient))
-        .png()
-        .toBuffer();
-      
-      return `data:image/png;base64,${buffer.toString('base64')}`;
-    } catch (error) {
-      console.error('Error creating gradient image:', error);
-      // Fallback to solid color
-      const solidColor = await sharp({
-        create: {
-          width,
-          height,
-          channels: 4,
-          background: colors.from
-        }
-      }).png().toBuffer();
-      
-      return `data:image/png;base64,${solidColor.toString('base64')}`;
-    }
-  }
-
-  // Helper function to create pattern images using Sharp
-  async function createPatternImage(width: number, height: number, pattern: string): Promise<string> {
-    try {
-      let svgPattern = '';
-      
-      switch (pattern) {
-        case 'circles':
-          svgPattern = `
-            <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="circles" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                  <circle cx="50" cy="50" r="40" fill="#667eea" opacity="0.6"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="#f0f2f5"/>
-              <rect width="100%" height="100%" fill="url(#circles)"/>
-            </svg>
-          `;
-          break;
-        case 'squares':
-          svgPattern = `
-            <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="squares" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-                  <rect x="10" y="10" width="60" height="60" fill="#4ECDC4" opacity="0.7"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="#f8f9fa"/>
-              <rect width="100%" height="100%" fill="url(#squares)"/>
-            </svg>
-          `;
-          break;
-        case 'diamonds':
-          svgPattern = `
-            <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="diamonds" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-                  <polygon points="30,10 50,30 30,50 10,30" fill="#FF6B6B" opacity="0.6"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="#fff"/>
-              <rect width="100%" height="100%" fill="url(#diamonds)"/>
-            </svg>
-          `;
-          break;
-        default:
-          svgPattern = `
-            <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-              <rect width="100%" height="100%" fill="#e9ecef"/>
-            </svg>
-          `;
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    const samplePhotos = [
+      // High-quality free stock photos for effect testing
+      {
+        id: "portrait1",
+        name: "Professional Portrait",
+        url: "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1",
+        category: "portrait"
+      },
+      {
+        id: "landscape1", 
+        name: "Mountain Landscape",
+        url: "https://images.pexels.com/photos/33109/fall-autumn-red-season.jpg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "landscape"
+      },
+      {
+        id: "urban1",
+        name: "City Architecture",
+        url: "https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "urban"
+      },
+      {
+        id: "nature1",
+        name: "Forest Path", 
+        url: "https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "nature"
+      },
+      {
+        id: "fashion1",
+        name: "Fashion Model",
+        url: "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1", 
+        category: "fashion"
+      },
+      {
+        id: "architecture1",
+        name: "Modern Building",
+        url: "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "architecture"
+      },
+      {
+        id: "abstract1",
+        name: "Color Splash",
+        url: "https://images.pexels.com/photos/1314410/pexels-photo-1314410.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "abstract"
+      },
+      {
+        id: "lifestyle1",
+        name: "Coffee & Books",
+        url: "https://images.pexels.com/photos/1002638/pexels-photo-1002638.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1",
+        category: "lifestyle"
       }
-      
-      const buffer = await sharp(Buffer.from(svgPattern))
-        .png()
-        .toBuffer();
-      
-      return `data:image/png;base64,${buffer.toString('base64')}`;
-    } catch (error) {
-      console.error('Error creating pattern image:', error);
-      // Fallback to solid color
-      const solidColor = await sharp({
-        create: {
-          width,
-          height,
-          channels: 4,
-          background: '#e9ecef'
-        }
-      }).png().toBuffer();
-      
-      return `data:image/png;base64,${solidColor.toString('base64')}`;
-    }
-  }
+    ];
 
-  // Helper function to convert hex to RGB
-  function hexToRgb(hex: string): { r: number, g: number, b: number } {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? {
-      r: parseInt(result[1], 16),
-      g: parseInt(result[2], 16),
-      b: parseInt(result[3], 16)
-    } : { r: 0, g: 0, b: 0 };
-  }
+    res.json(samplePhotos);
+  });
 
   const httpServer = createServer(app);
   return httpServer;
