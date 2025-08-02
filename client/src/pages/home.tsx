@@ -655,6 +655,7 @@ export default function Home() {
         isOpen={donationPrompt.shouldShow} 
         onClose={donationPrompt.dismissPrompt}
         onSnooze={donationPrompt.snoozePrompt}
+        promptCount={donationPrompt.promptCount}
       />
       
       <ThankYouModal

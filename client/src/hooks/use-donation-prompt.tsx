@@ -6,12 +6,18 @@ interface DonationPromptState {
   dismissPrompt: () => void;
   snoozePrompt: () => void;
   maybeShowRandomPrompt: () => void;
+  promptCount: number;
 }
 
 export function useDonationPrompt(): DonationPromptState {
   const [shouldShow, setShouldShow] = useState(false);
+  const [promptCount, setPromptCount] = useState(0);
 
   useEffect(() => {
+    // Initialize prompt counter from localStorage
+    const currentCount = parseInt(localStorage.getItem('donation-prompt-count') || '0');
+    setPromptCount(currentCount);
+
     // Check if we should show the initial donation prompt
     const hasShownInitialPrompt = localStorage.getItem('donation-initial-shown');
     const hasEverDonated = localStorage.getItem('has-donated') === 'true';
@@ -24,11 +30,27 @@ export function useDonationPrompt(): DonationPromptState {
       const timer = setTimeout(() => {
         setShouldShow(true);
         localStorage.setItem('donation-initial-shown', 'true');
+        incrementPromptCount();
       }, 3000);
       
       return () => clearTimeout(timer);
     }
+
+    // Listen for donation success events
+    const handleDonationSuccess = () => {
+      localStorage.setItem('has-donated', 'true');
+      setShouldShow(false);
+    };
+
+    window.addEventListener('donation-success', handleDonationSuccess);
+    return () => window.removeEventListener('donation-success', handleDonationSuccess);
   }, []);
+
+  const incrementPromptCount = () => {
+    const newCount = promptCount + 1;
+    setPromptCount(newCount);
+    localStorage.setItem('donation-prompt-count', newCount.toString());
+  };
 
   const showPrompt = () => {
     setShouldShow(true);
@@ -36,8 +58,7 @@ export function useDonationPrompt(): DonationPromptState {
 
   const dismissPrompt = () => {
     setShouldShow(false);
-    const promptCount = parseInt(localStorage.getItem('donation-prompt-count') || '0');
-    localStorage.setItem('donation-prompt-count', (promptCount + 1).toString());
+    incrementPromptCount();
     localStorage.setItem('donation-prompt-last-shown', Date.now().toString());
   };
 
@@ -55,6 +76,7 @@ export function useDonationPrompt(): DonationPromptState {
     // Only show random prompts after initial prompt and if user hasn't donated
     if (hasShownInitial && !hasEverDonated && Math.random() < 0.12) { // 12% chance
       setShouldShow(true);
+      incrementPromptCount();
     }
   };
 
@@ -63,7 +85,8 @@ export function useDonationPrompt(): DonationPromptState {
     showPrompt,
     dismissPrompt,
     snoozePrompt,
-    maybeShowRandomPrompt
+    maybeShowRandomPrompt,
+    promptCount
   };
 }
 
