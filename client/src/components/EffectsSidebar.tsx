@@ -198,6 +198,20 @@ export default function EffectsSidebar({
                       alt={photo.name}
                       className="w-12 h-12 sm:w-12 sm:h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
                       loading="lazy"
+                      onError={(e) => {
+                        // If image fails to load, try again with a slight delay
+                        const target = e.target as HTMLImageElement;
+                        if (!target.dataset.retried) {
+                          target.dataset.retried = "true";
+                          setTimeout(() => {
+                            target.src = photo.url;
+                          }, 1000);
+                        }
+                      }}
+                      onLoad={() => {
+                        // Image loaded successfully
+                        console.log(`Sample photo loaded: ${photo.name}`);
+                      }}
                     />
                   </div>
                   <div className="flex-1 min-w-0">

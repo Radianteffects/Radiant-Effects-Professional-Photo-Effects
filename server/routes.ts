@@ -435,6 +435,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Sample photos endpoint with mix of generated and stock images
   app.get("/api/sample-photos", async (req, res) => {
     try {
+      // Set CORS headers for image access
+      res.header('Access-Control-Allow-Origin', '*');
+      res.header('Access-Control-Allow-Methods', 'GET');
+      res.header('Access-Control-Allow-Headers', 'Content-Type');
+      
       // Mix of generated gradients and free stock images
       const samplePhotos = [
         {
@@ -509,6 +514,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error generating sample photos:', error);
       res.status(500).json({ error: 'Failed to generate sample photos' });
+    }
+  });
+
+  // Proxy endpoint for Unsplash images to handle CORS
+  app.get("/api/proxy-image", async (req, res) => {
+    try {
+      const { url } = req.query;
+      if (!url || typeof url !== 'string') {
+        return res.status(400).json({ error: 'URL parameter is required' });
+      }
+
+      // Only allow Unsplash URLs for security
+      if (!url.includes('images.unsplash.com')) {
+        return res.status(403).json({ error: 'Only Unsplash URLs are allowed' });
+      }
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const buffer = await response.arrayBuffer();
+      const contentType = response.headers.get('content-type') || 'image/jpeg';
+      
+      res.set({
+        'Content-Type': contentType,
+        'Cache-Control': 'public, max-age=86400', // Cache for 24 hours
+        'Access-Control-Allow-Origin': '*'
+      });
+      
+      res.send(Buffer.from(buffer));
+    } catch (error) {
+      console.error('Proxy image error:', error);
+      res.status(500).json({ error: 'Failed to proxy image' });
     }
   });
 
