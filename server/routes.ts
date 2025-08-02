@@ -488,13 +488,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         {
           id: "moonstar1",
           name: "Moon and Stars",
-          url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "celestial"
         },
         {
           id: "nebula1",
           name: "Cosmic Nebula",
-          url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "space"
         },
         {
