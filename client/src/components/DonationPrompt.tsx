@@ -44,24 +44,8 @@ export default function DonationPrompt({ isOpen, onClose, onSnooze }: DonationPr
             
             <Button
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 font-semibold transition-all duration-300 hover:scale-105"
-              onClick={async () => {
+              onClick={() => {
                 window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
-                
-                // Track the donation in our counter
-                try {
-                  await fetch('/api/donations/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ amount: 2.00 })
-                  });
-                  
-                  // Disable future donation prompts for this user
-                  localStorage.setItem('has-donated', 'true');
-                  localStorage.setItem('donation-date', new Date().toISOString());
-                } catch (error) {
-                  console.error('Error tracking donation:', error);
-                }
-                
                 // Trigger donation success event for thank you modal
                 window.dispatchEvent(new Event('donation-success'));
                 onClose();

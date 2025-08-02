@@ -1,14 +1,4 @@
-import { 
-  projects, 
-  effectTemplates, 
-  donationCounter,
-  type Project, 
-  type EffectTemplate, 
-  type DonationCounter,
-  type InsertProject, 
-  type InsertEffectTemplate,
-  type InsertDonationCounter
-} from "@shared/schema";
+import { projects, effectTemplates, type Project, type InsertProject, type EffectTemplate, type InsertEffectTemplate } from "@shared/schema";
 
 export interface IStorage {
   // Projects
@@ -23,16 +13,11 @@ export interface IStorage {
   createEffectTemplate(template: InsertEffectTemplate): Promise<EffectTemplate>;
   getEffectTemplatesByCategory(category: string): Promise<EffectTemplate[]>;
   getAllEffectTemplates(): Promise<EffectTemplate[]>;
-
-  // Donation Counter
-  getDonationCounter(): Promise<DonationCounter>;
-  addDonation(amount: number): Promise<DonationCounter>;
 }
 
 export class MemStorage implements IStorage {
   private projects: Map<number, Project>;
   private effectTemplates: Map<number, EffectTemplate>;
-  private donationCounterData: DonationCounter;
   private currentProjectId: number;
   private currentTemplateId: number;
 
@@ -41,14 +26,6 @@ export class MemStorage implements IStorage {
     this.effectTemplates = new Map();
     this.currentProjectId = 1;
     this.currentTemplateId = 1;
-    
-    // Initialize donation counter
-    this.donationCounterData = {
-      id: 1,
-      totalAmount: 0,
-      donationCount: 0,
-      lastUpdated: new Date()
-    };
     
     // Initialize with sample effect templates
     this.initializeEffectTemplates();
@@ -649,18 +626,6 @@ export class MemStorage implements IStorage {
 
   async getAllEffectTemplates(): Promise<EffectTemplate[]> {
     return Array.from(this.effectTemplates.values());
-  }
-
-  // Donation Counter methods
-  async getDonationCounter(): Promise<DonationCounter> {
-    return this.donationCounterData;
-  }
-
-  async addDonation(amount: number): Promise<DonationCounter> {
-    this.donationCounterData.totalAmount += amount;
-    this.donationCounterData.donationCount += 1;
-    this.donationCounterData.lastUpdated = new Date();
-    return this.donationCounterData;
   }
 }
 

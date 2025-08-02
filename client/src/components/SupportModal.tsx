@@ -52,28 +52,10 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
           <div className="mb-6">
             <Button
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-lg font-semibold transition-all duration-300 hover:scale-105"
-              onClick={async () => {
+              onClick={() => {
                 window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
-                
-                // Track the donation in our counter
-                try {
-                  await fetch('/api/donations/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ amount: 2.00 })
-                  });
-                  
-                  // Disable future donation prompts for this user
-                  localStorage.setItem('has-donated', 'true');
-                  localStorage.setItem('donation-date', new Date().toISOString());
-                  
-                  // Trigger donation success event for thank you modal
-                  window.dispatchEvent(new Event('donation-success'));
-                } catch (error) {
-                  console.error('Error tracking donation:', error);
-                  // Still show thank you modal even if tracking fails
-                  window.dispatchEvent(new Event('donation-success'));
-                }
+                // Trigger donation success event for thank you modal
+                window.dispatchEvent(new Event('donation-success'));
               }}
             >
               <Heart className="w-5 h-5 mr-2 text-red-400" />

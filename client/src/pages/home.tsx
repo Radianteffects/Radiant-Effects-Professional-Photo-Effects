@@ -9,7 +9,6 @@ import PropertiesPanel from "@/components/PropertiesPanel";
 import SupportModal from "@/components/SupportModal";
 import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
-import DonationCounter from "@/components/DonationCounter";
 import SocialExportModal from "@/components/SocialExportModal";
 import TextOverlayPanel from "@/components/TextOverlayPanel";
 import AudioManager from "@/components/AudioManager";
@@ -393,24 +392,8 @@ export default function Home() {
             <span className="sm:hidden">Share</span>
           </Button>
           <Button 
-            onClick={async () => {
+            onClick={() => {
               window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
-              
-              // Track the donation in our counter
-              try {
-                await fetch('/api/donations/add', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ amount: 2.00 })
-                });
-                
-                // Disable future donation prompts for this user
-                localStorage.setItem('has-donated', 'true');
-                localStorage.setItem('donation-date', new Date().toISOString());
-              } catch (error) {
-                console.error('Error tracking donation:', error);
-              }
-              
               window.dispatchEvent(new Event('donation-success'));
             }}
             size="sm"
@@ -646,29 +629,20 @@ export default function Home() {
           }
         />
         
-        <div className="w-80 bg-dark-surface border-l border-dark-border flex flex-col">
-          <div className="flex-1">
-            <PropertiesPanel
-              activeEffects={activeEffects}
-              onEffectUpdate={handleEffectUpdate}
-              onEffectRemove={handleEffectRemove}
-              onEffectAdd={handleEffectAdd}
-              onToggleAllEffects={handleToggleAllEffects}
-              effectsVisible={effectsVisible}
-              currentImage={currentImage}
-              onExport={handleExport}
-              exportLoading={exportMutation.isPending}
-              onImageProcessed={(processedImageUrl) => {
-                setCurrentImage(processedImageUrl);
-              }}
-            />
-          </div>
-          
-          {/* Donation Counter at bottom */}
-          <div className="p-4 border-t border-dark-border">
-            <DonationCounter />
-          </div>
-        </div>
+        <PropertiesPanel
+          activeEffects={activeEffects}
+          onEffectUpdate={handleEffectUpdate}
+          onEffectRemove={handleEffectRemove}
+          onEffectAdd={handleEffectAdd}
+          onToggleAllEffects={handleToggleAllEffects}
+          effectsVisible={effectsVisible}
+          currentImage={currentImage}
+          onExport={handleExport}
+          exportLoading={exportMutation.isPending}
+          onImageProcessed={(processedImageUrl) => {
+            setCurrentImage(processedImageUrl);
+          }}
+        />
       </div>
 
 
