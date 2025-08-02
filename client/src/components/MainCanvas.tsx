@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Undo, Redo, ExpandIcon, HelpCircle, Box, Move, PaintbrushVertical, Eraser, Users, Video, Sparkles } from "lucide-react";
 import { useCanvas } from "@/hooks/use-canvas";
+import { useTextCanvas } from "@/hooks/use-text-canvas";
 import ModelSwapTool from "./ModelSwapTool";
 import SocialAdTemplates from "./SocialAdTemplates";
 import ModelPreviewScreen from "./ModelPreviewScreen";
@@ -10,11 +11,15 @@ import type { EffectData } from "@shared/schema";
 interface MainCanvasProps {
   currentImage: string | null;
   activeEffects: EffectData[];
+  textOverlays?: any[];
+  onUpdateTextOverlay?: (id: string, updates: any) => void;
 }
 
 export default function MainCanvas({ 
   currentImage, 
-  activeEffects
+  activeEffects,
+  textOverlays = [],
+  onUpdateTextOverlay
 }: MainCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [zoomLevel, setZoomLevel] = useState(100);
@@ -32,12 +37,30 @@ export default function MainCanvas({
     saveCanvasState, 
     restoreCanvasState 
   } = useCanvas(canvasRef);
+  
+  const { renderTextOverlays, addTextInteractivity } = useTextCanvas();
 
   useEffect(() => {
     if (currentImage && canvasRef.current) {
       drawImageWithEffects(currentImage, activeEffects);
+      
+      // Render text overlays after image and effects
+      setTimeout(() => {
+        if (canvasRef.current && textOverlays.length > 0) {
+          renderTextOverlays(canvasRef.current, textOverlays);
+        }
+      }, 100);
     }
-  }, [currentImage, activeEffects, drawImageWithEffects]);
+  }, [currentImage, activeEffects, textOverlays, drawImageWithEffects, renderTextOverlays]);
+
+  // Add text interactivity
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !onUpdateTextOverlay || textOverlays.length === 0) return;
+
+    const cleanup = addTextInteractivity(canvas, textOverlays, onUpdateTextOverlay);
+    return cleanup;
+  }, [textOverlays, onUpdateTextOverlay, addTextInteractivity]);
 
   const handleUndo = () => {
     if (undoStack.length === 0) return;

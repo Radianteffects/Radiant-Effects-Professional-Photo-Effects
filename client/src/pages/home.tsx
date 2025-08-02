@@ -10,9 +10,10 @@ import SupportModal from "@/components/SupportModal";
 import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
 import SocialExportModal from "@/components/SocialExportModal";
+import TextOverlayPanel from "@/components/TextOverlayPanel";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -28,6 +29,8 @@ export default function Home() {
 
   const [showSupport, setShowSupport] = useState(false);
   const [showSocialExport, setShowSocialExport] = useState(false);
+  const [textOverlays, setTextOverlays] = useState<any[]>([]);
+  const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text'>('photos');
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
@@ -411,6 +414,10 @@ export default function Home() {
           <MainCanvas
             currentImage={currentImage}
             activeEffects={effectsVisible ? activeEffects : []}
+            textOverlays={textOverlays}
+            onUpdateTextOverlay={(id, updates) => 
+              setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+            }
           />
           
           {/* Mobile Floating Action Button */}
@@ -445,28 +452,71 @@ export default function Home() {
           
           {/* Tab Navigation */}
           <div className="flex border-b border-dark-border bg-dark-surface">
-            <button className="flex-1 py-3 px-4 text-xs font-medium text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50">
+            <button 
+              className={`flex-1 py-3 px-4 text-xs font-medium ${
+                activeTextTab === 'photos' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('photos')}
+            >
               <Images className="h-4 w-4 mx-auto mb-1" />
               Photos
             </button>
-            <button className="flex-1 py-3 px-4 text-xs font-medium text-gray-400 hover:text-white">
+            <button 
+              className={`flex-1 py-3 px-4 text-xs font-medium ${
+                activeTextTab === 'effects' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('effects')}
+            >
               <Sparkles className="h-4 w-4 mx-auto mb-1" />
               Effects
             </button>
-            <button className="flex-1 py-3 px-4 text-xs font-medium text-gray-400 hover:text-white">
-              <WandSparkles className="h-4 w-4 mx-auto mb-1" />
-              Adjust
+            <button 
+              className={`flex-1 py-3 px-4 text-xs font-medium ${
+                activeTextTab === 'text' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('text')}
+            >
+              <Type className="h-4 w-4 mx-auto mb-1" />
+              Text
             </button>
           </div>
           
           {/* Content Area - Scrollable */}
           <div className="h-80 overflow-y-auto">
-            <EffectsSidebar 
-              effectTemplates={effectTemplates}
-              samplePhotos={samplePhotos}
-              onImageSelect={handleImageSelect}
-              onEffectAdd={handleEffectAdd}
-            />
+            {activeTextTab === 'photos' && (
+              <EffectsSidebar 
+                effectTemplates={effectTemplates}
+                samplePhotos={samplePhotos}
+                onImageSelect={handleImageSelect}
+                onEffectAdd={handleEffectAdd}
+              />
+            )}
+            {activeTextTab === 'effects' && (
+              <EffectsSidebar 
+                effectTemplates={effectTemplates}
+                samplePhotos={[]} // Hide photos in effects tab
+                onImageSelect={handleImageSelect}
+                onEffectAdd={handleEffectAdd}
+              />
+            )}
+            {activeTextTab === 'text' && (
+              <div className="p-4">
+                <TextOverlayPanel
+                  onAddTextOverlay={(overlay) => setTextOverlays(prev => [...prev, overlay])}
+                  onUpdateTextOverlay={(id, updates) => 
+                    setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+                  }
+                  onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
+                  activeOverlays={textOverlays}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -483,6 +533,10 @@ export default function Home() {
         <MainCanvas
           currentImage={currentImage}
           activeEffects={effectsVisible ? activeEffects : []}
+          textOverlays={textOverlays}
+          onUpdateTextOverlay={(id, updates) => 
+            setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+          }
         />
         
         <PropertiesPanel
@@ -531,7 +585,15 @@ export default function Home() {
           };
           
           try {
-            await exportMutation.mutateAsync(settings);
+            const canvas = document.querySelector('canvas') as HTMLCanvasElement;
+            if (!canvas) throw new Error('Canvas not found');
+            
+            const imageData = canvas.toDataURL('image/jpeg', settings.quality / 100);
+            await exportMutation.mutateAsync({
+              imageData,
+              effects: activeEffects,
+              exportSettings: settings
+            });
           } catch (error) {
             throw error;
           }
