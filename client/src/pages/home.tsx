@@ -540,12 +540,85 @@ export default function Home() {
 
       {/* Desktop Layout: Side by side */}
       <div className="hidden sm:flex h-[calc(100vh-73px)]">
-        <EffectsSidebar 
-          effectTemplates={effectTemplates}
-          samplePhotos={samplePhotos}
-          onImageSelect={handleImageSelect}
-          onEffectAdd={handleEffectAdd}
-        />
+        {/* Left Sidebar - Effects & Tools with Tabs */}
+        <div className="w-80 bg-dark-surface border-r border-dark-border flex flex-col">
+          {/* Desktop Tab Navigation */}
+          <div className="grid grid-cols-4 border-b border-dark-border bg-dark-surface">
+            <button 
+              className={`py-3 px-2 text-xs font-medium ${
+                activeTextTab === 'photos' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('photos')}
+            >
+              <Images className="h-4 w-4 mx-auto mb-1" />
+              Photos
+            </button>
+            <button 
+              className={`py-3 px-2 text-xs font-medium ${
+                activeTextTab === 'effects' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('effects')}
+            >
+              <Sparkles className="h-4 w-4 mx-auto mb-1" />
+              Effects
+            </button>
+            <button 
+              className={`py-3 px-2 text-xs font-medium ${
+                activeTextTab === 'text' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('text')}
+            >
+              <Type className="h-4 w-4 mx-auto mb-1" />
+              Text
+            </button>
+            <button 
+              className={`py-3 px-2 text-xs font-medium ${
+                activeTextTab === 'audio' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('audio')}
+            >
+              <Music className="h-4 w-4 mx-auto mb-1" />
+              Audio
+            </button>
+          </div>
+          
+          {/* Desktop Content Area */}
+          <div className="flex-1 overflow-y-auto">
+            {(activeTextTab === 'photos' || activeTextTab === 'effects') && (
+              <EffectsSidebar 
+                effectTemplates={effectTemplates}
+                samplePhotos={activeTextTab === 'photos' ? samplePhotos : []}
+                onImageSelect={handleImageSelect}
+                onEffectAdd={handleEffectAdd}
+              />
+            )}
+            {activeTextTab === 'text' && (
+              <div className="p-4">
+                <TextOverlayPanel
+                  onAddTextOverlay={(overlay) => setTextOverlays(prev => [...prev, overlay])}
+                  onUpdateTextOverlay={(id, updates) => 
+                    setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+                  }
+                  onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
+                  activeOverlays={textOverlays}
+                />
+              </div>
+            )}
+            {activeTextTab === 'audio' && (
+              <div className="p-4">
+                <AudioManager />
+              </div>
+            )}
+          </div>
+        </div>
         
         <MainCanvas
           currentImage={currentImage}
