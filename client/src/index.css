@@ -73,24 +73,6 @@
   }
   
   /* Fix any potential z-index issues */
-  .dialog-overlay {
-    @apply z-50;
-  }
-  
-  .dialog-content {
-    @apply z-50 pointer-events-auto;
-  }
-  
-  /* Ensure modal is fully interactive */
-  [data-radix-dialog-overlay] {
-    z-index: 9999 !important;
-    pointer-events: auto !important;
-  }
-  
-  [data-radix-dialog-content] {
-    z-index: 10000 !important;
-    pointer-events: auto !important;
-  }
   .btn, button, [role="button"] {
     @apply relative;
     z-index: 1;
