@@ -15,7 +15,8 @@ import AudioManager from "@/components/AudioManager";
 import { DonationCounter } from "@/components/DonationCounter";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music } from "lucide-react";
+import { useSwipeable } from "@/hooks/use-swipe";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music, Menu, Paintbrush2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -34,11 +35,32 @@ export default function Home() {
   const [textOverlays, setTextOverlays] = useState<any[]>([]);
   const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text' | 'audio'>('photos');
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
   const donationPrompt = useDonationPrompt();
   const thankYou = useThankYou();
+
+  // Tab switching functionality
+  const tabs: Array<'photos' | 'effects' | 'text' | 'audio'> = ['photos', 'effects', 'text', 'audio'];
+  const currentTabIndex = tabs.indexOf(activeTextTab);
+  
+  const switchToNextTab = () => {
+    const nextIndex = (currentTabIndex + 1) % tabs.length;
+    setActiveTextTab(tabs[nextIndex]);
+  };
+  
+  const switchToPrevTab = () => {
+    const prevIndex = currentTabIndex === 0 ? tabs.length - 1 : currentTabIndex - 1;
+    setActiveTextTab(tabs[prevIndex]);
+  };
+
+  // Swipe gesture for tab navigation
+  const swipeRef = useSwipeable({
+    onSwipeLeft: switchToNextTab,
+    onSwipeRight: switchToPrevTab,
+  });
 
 
 
@@ -209,8 +231,30 @@ export default function Home() {
     });
   };
 
-  const handleImageSelect = (imageUrl: string) => {
-    setCurrentImage(imageUrl);
+  const handleImageSelect = (imageUrl: string | Event) => {
+    let finalImageUrl: string;
+    
+    if (typeof imageUrl === 'string') {
+      finalImageUrl = imageUrl;
+    } else {
+      // Handle file input
+      const target = imageUrl.target as HTMLInputElement;
+      const file = target.files?.[0];
+      if (!file) return;
+      
+      finalImageUrl = URL.createObjectURL(file);
+    }
+    
+    console.log('Loading image:', finalImageUrl);
+    setCurrentImage(finalImageUrl);
+    
+    // Clear active effects when loading new image
+    setActiveEffects([]);
+    setHiddenEffects([]);
+    setEffectHistory([[]]);
+    setHistoryIndex(0);
+    setEffectsVisible(true);
+    
     trackImageProcessed(); // Track for donation prompt
     toast({
       title: "Image Loaded",
@@ -308,24 +352,24 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
-      {/* App Header */}
-      <header className="bg-dark-surface border-b border-dark-border px-2 sm:px-6 py-2 sm:py-4 flex items-center justify-between">
+      {/* App Header - Reduced mobile height */}
+      <header className="bg-dark-surface border-b border-dark-border px-2 sm:px-6 py-1 sm:py-4 flex items-center justify-between h-12 sm:h-auto">
         <div className="flex items-center space-x-2 sm:space-x-4">
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-radiant-primary to-radiant-secondary rounded-lg flex items-center justify-center">
-              <WandSparkles className="text-white text-lg sm:text-xl" />
+            <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-radiant-primary to-radiant-secondary rounded-lg flex items-center justify-center">
+              <WandSparkles className="text-white text-sm sm:text-xl" />
             </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-white">Radiant Effects</h1>
               <p className="text-xs text-gray-200">Professional Photo Effects</p>
             </div>
             <div className="sm:hidden">
-              <h1 className="text-lg font-bold text-white">Radiant</h1>
+              <h1 className="text-sm font-bold text-white">Radiant</h1>
             </div>
           </div>
 
-          {/* Undo/Redo Controls */}
-          <div className="flex items-center space-x-1 border-l border-dark-border pl-2 sm:pl-4">
+          {/* Desktop Undo/Redo Controls */}
+          <div className="hidden sm:flex items-center space-x-1 border-l border-dark-border pl-2 sm:pl-4">
             <Button
               variant="ghost"
               size="sm"
@@ -349,10 +393,23 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="flex flex-col items-end space-y-1">
+        {/* Mobile: Hamburger Menu */}
+        <div className="sm:hidden">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowMobileMenu(!showMobileMenu)}
+            className="p-1"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
+
+        {/* Desktop: Full Controls */}
+        <div className="hidden sm:flex flex-col items-end space-y-1">
           <div className="flex items-center space-x-1 sm:space-x-4">
-            {/* Offline Status Indicator - Hidden on small mobile */}
-            <div className={`hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+            {/* Offline Status Indicator */}
+            <div className={`flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
               isOnline 
                 ? 'bg-green-900/20 text-green-400 border border-green-700/30' 
                 : 'bg-orange-900/20 text-orange-400 border border-orange-700/30'
@@ -414,8 +471,65 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Mobile Menu Overlay */}
+      {showMobileMenu && (
+        <div className="sm:hidden fixed inset-0 bg-black/50 z-40" onClick={() => setShowMobileMenu(false)}>
+          <div className="absolute top-12 right-2 bg-dark-surface border border-dark-border rounded-lg shadow-xl p-2 min-w-48">
+            <div className="space-y-2">
+              <Button 
+                onClick={() => { handleUndo(); setShowMobileMenu(false); }}
+                variant="ghost"
+                size="sm"
+                disabled={historyIndex <= 0}
+                className="w-full justify-start text-xs"
+              >
+                <Undo2 className="mr-2 h-3 w-3" />
+                Undo
+              </Button>
+              <Button 
+                onClick={() => { handleRedo(); setShowMobileMenu(false); }}
+                variant="ghost"
+                size="sm"
+                disabled={historyIndex >= effectHistory.length - 1}
+                className="w-full justify-start text-xs"
+              >
+                <Redo2 className="mr-2 h-3 w-3" />
+                Redo
+              </Button>
+              <Button 
+                onClick={() => { handleNewProject(); setShowMobileMenu(false); }}
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start text-xs"
+                disabled={createProjectMutation.isPending}
+              >
+                <Plus className="mr-2 h-3 w-3" />
+                New Project
+              </Button>
+              <Button 
+                onClick={() => { 
+                  window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
+                  window.dispatchEvent(new Event('donation-success'));
+                  setShowMobileMenu(false);
+                }}
+                variant="ghost"
+                size="sm"
+                disabled={isOffline}
+                className="w-full justify-start text-xs"
+              >
+                <Heart className="mr-2 h-3 w-3" />
+                Support ($2)
+              </Button>
+              <div className="pt-2 border-t border-dark-border">
+                <DonationCounter />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Layout: PhotoRoom-style bottom sheet */}
-      <div className="block sm:hidden h-[calc(100vh-60px)] relative">
+      <div className="block sm:hidden h-[calc(100vh-48px)] relative">
         {/* Mobile Canvas - Full screen with overlay controls */}
         <div className="absolute inset-0 bg-black">
           <MainCanvas
@@ -427,86 +541,102 @@ export default function Home() {
             }
           />
           
-          {/* Mobile Floating Action Button */}
+          {/* Mobile Centered Upload Button */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
+            <label htmlFor="mobile-file-upload">
+              <div className="w-16 h-16 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105">
+                <Paintbrush2 className="h-7 w-7 text-white" />
+              </div>
+              <input
+                id="mobile-file-upload"
+                type="file"
+                accept="image/*"
+                onChange={handleImageSelect}
+                className="hidden"
+              />
+            </label>
+          </div>
+
+          {/* Mobile Floating Action Button - Smaller */}
           <div className="absolute bottom-4 right-4 z-20">
             <Button
               onClick={() => setShowSocialExport(true)}
               disabled={!currentImage}
-              className="w-14 h-14 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
+              className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
             >
-              <Share className="h-6 w-6" />
+              <Share className="h-5 w-5" />
             </Button>
           </div>
           
-          {/* Mobile Toggle Effects Button */}
+          {/* Mobile Toggle Effects Button - Smaller */}
           <div className="absolute bottom-4 left-4 z-20">
             <Button
               onClick={handleToggleAllEffects}
               variant="outline"
-              className="w-12 h-12 rounded-full bg-black/50 border-white/20 backdrop-blur"
+              className="w-10 h-10 rounded-full bg-black/50 border-white/20 backdrop-blur"
             >
-              <WandSparkles className={`h-5 w-5 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
+              <WandSparkles className={`h-4 w-4 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
             </Button>
           </div>
         </div>
         
         {/* Mobile Bottom Sheet - Effects & Tools */}
-        <div className="absolute bottom-0 left-0 right-0 bg-dark-surface rounded-t-2xl border-t border-dark-border shadow-2xl max-h-[60vh] overflow-hidden">
+        <div className="absolute bottom-0 left-0 right-0 bg-dark-surface rounded-t-2xl border-t border-dark-border shadow-2xl max-h-[45vh] overflow-hidden">
           {/* Bottom sheet handle */}
-          <div className="flex justify-center py-2">
-            <div className="w-10 h-1 bg-gray-500 rounded-full"></div>
+          <div className="flex justify-center py-3">
+            <div className="w-12 h-1.5 bg-gray-400 rounded-full"></div>
           </div>
           
-          {/* Tab Navigation */}
-          <div className="flex border-b border-dark-border bg-dark-surface">
+          {/* Improved Tab Navigation */}
+          <div className="flex border-b-2 border-dark-border bg-dark-surface/95 backdrop-blur">
             <button 
-              className={`flex-1 py-2 px-2 text-xs font-medium ${
+              className={`flex-1 py-4 px-3 text-sm font-semibold transition-all duration-200 ${
                 activeTextTab === 'photos' 
-                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
-                  : 'text-gray-400 hover:text-white'
+                  ? 'text-radiant-primary border-b-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('photos')}
             >
-              <Images className="h-3 w-3 mx-auto mb-1" />
+              <Images className="h-5 w-5 mx-auto mb-1" />
               Photos
             </button>
             <button 
-              className={`flex-1 py-2 px-2 text-xs font-medium ${
+              className={`flex-1 py-4 px-3 text-sm font-semibold transition-all duration-200 ${
                 activeTextTab === 'effects' 
-                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
-                  : 'text-gray-400 hover:text-white'
+                  ? 'text-radiant-primary border-b-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('effects')}
             >
-              <Sparkles className="h-3 w-3 mx-auto mb-1" />
+              <Sparkles className="h-5 w-5 mx-auto mb-1" />
               Effects
             </button>
             <button 
-              className={`flex-1 py-2 px-2 text-xs font-medium ${
+              className={`flex-1 py-4 px-3 text-sm font-semibold transition-all duration-200 ${
                 activeTextTab === 'text' 
-                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
-                  : 'text-gray-400 hover:text-white'
+                  ? 'text-radiant-primary border-b-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('text')}
             >
-              <Type className="h-3 w-3 mx-auto mb-1" />
+              <Type className="h-5 w-5 mx-auto mb-1" />
               Text
             </button>
             <button 
-              className={`flex-1 py-2 px-2 text-xs font-medium ${
+              className={`flex-1 py-4 px-3 text-sm font-semibold transition-all duration-200 ${
                 activeTextTab === 'audio' 
-                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
-                  : 'text-gray-400 hover:text-white'
+                  ? 'text-radiant-primary border-b-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('audio')}
             >
-              <Music className="h-3 w-3 mx-auto mb-1" />
+              <Music className="h-5 w-5 mx-auto mb-1" />
               Audio
             </button>
           </div>
           
-          {/* Content Area - Scrollable */}
-          <div className="h-80 overflow-y-auto">
+          {/* Content Area - Scrollable with improved spacing and swipe support */}
+          <div ref={swipeRef} className="h-72 overflow-y-auto">
             {activeTextTab === 'photos' && (
               <EffectsSidebar 
                 effectTemplates={effectTemplates}
