@@ -486,16 +486,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           category: "urban"
         },
         {
-          id: "anime1",
-          name: "Anime Portrait",
-          url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
-          category: "anime"
+          id: "moonstar1",
+          name: "Moon and Stars",
+          url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "celestial"
         },
         {
-          id: "unicorn1",
-          name: "Mystical Unicorn",
-          url: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
-          category: "fantasy"
+          id: "nebula1",
+          name: "Cosmic Nebula",
+          url: "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "space"
         },
         {
           id: "space1",

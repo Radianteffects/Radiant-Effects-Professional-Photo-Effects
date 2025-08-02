@@ -9,7 +9,7 @@ Radiant Effects is a full-stack photo editing application built with React and E
 ### Completed Features  
 - **Fixed Sample Photos System**: Replaced unreliable external URLs with reliable mix of generated gradients and Unsplash stock images
 - **Object Storage Integration**: Set up proper object storage infrastructure for reliable image serving
-- **Enhanced Sample Photos**: 11 diverse sample images including custom gradients (Sunset, Purple Dreams, Modern Squares, Diamond Pattern) and professional stock images (Ocean Waves, Geometric Circles, Forest Path, Golden Hour Cityscape, Anime Portrait, Mystical Unicorn, Cosmic Galaxy)
+- **Enhanced Sample Photos**: 11 diverse sample images including custom gradients (Sunset, Purple Dreams, Modern Squares, Diamond Pattern) and professional stock images (Ocean Waves, Geometric Circles, Forest Path, Golden Hour Cityscape, Moon and Stars, Cosmic Nebula, Cosmic Galaxy)
 - **AI Tools Funding Prompts**: Donation prompts trigger when users click AI background removal and quality enhancement to help fund future development of these features
 - **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection  
 - **Tutorial Removal**: Eliminated initial tutorial modal for streamlined user experience
