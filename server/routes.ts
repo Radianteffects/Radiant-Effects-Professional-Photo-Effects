@@ -488,19 +488,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         {
           id: "anime1",
           name: "Anime Portrait",
-          url: "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "anime"
         },
         {
           id: "unicorn1",
           name: "Mystical Unicorn",
-          url: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "fantasy"
         },
         {
           id: "space1",
           name: "Cosmic Galaxy",
-          url: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "space"
         }
       ];
