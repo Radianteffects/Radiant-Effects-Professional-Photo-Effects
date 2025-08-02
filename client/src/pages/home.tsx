@@ -12,6 +12,7 @@ import ThankYouModal from "@/components/ThankYouModal";
 import SocialExportModal from "@/components/SocialExportModal";
 import TextOverlayPanel from "@/components/TextOverlayPanel";
 import AudioManager from "@/components/AudioManager";
+import { DonationCounter } from "@/components/DonationCounter";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
 import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music } from "lucide-react";
@@ -348,63 +349,68 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="flex items-center space-x-1 sm:space-x-4">
-          {/* Offline Status Indicator - Hidden on small mobile */}
-          <div className={`hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
-            isOnline 
-              ? 'bg-green-900/20 text-green-400 border border-green-700/30' 
-              : 'bg-orange-900/20 text-orange-400 border border-orange-700/30'
-          }`}>
-            {isOnline ? (
-              <>
-                <Wifi className="w-3 h-3" />
-                <span>Online</span>
-              </>
-            ) : (
-              <>
-                <WifiOff className="w-3 h-3" />
-                <span>Offline</span>
-                <HardDrive className="w-3 h-3" />
-              </>
-            )}
-          </div>
+        <div className="flex flex-col items-end space-y-1">
+          <div className="flex items-center space-x-1 sm:space-x-4">
+            {/* Offline Status Indicator - Hidden on small mobile */}
+            <div className={`hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+              isOnline 
+                ? 'bg-green-900/20 text-green-400 border border-green-700/30' 
+                : 'bg-orange-900/20 text-orange-400 border border-orange-700/30'
+            }`}>
+              {isOnline ? (
+                <>
+                  <Wifi className="w-3 h-3" />
+                  <span>Online</span>
+                </>
+              ) : (
+                <>
+                  <WifiOff className="w-3 h-3" />
+                  <span>Offline</span>
+                  <HardDrive className="w-3 h-3" />
+                </>
+              )}
+            </div>
 
-          <Button 
-            onClick={handleNewProject}
-            size="sm"
-            className="bg-radiant-primary hover:bg-blue-600 transition-all duration-300 pulse-glow text-xs sm:text-sm"
-            disabled={createProjectMutation.isPending}
-          >
-            <Plus className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">New Project ✨</span>
-            <span className="sm:hidden">New</span>
-          </Button>
-          <Button 
-            onClick={() => setShowSocialExport(true)}
-            variant="outline"
-            size="sm"
-            disabled={!currentImage}
-            title="Export for social media platforms"
-            className="transition-all duration-300 text-xs sm:text-sm"
-          >
-            <Share className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">Share 📱</span>
-            <span className="sm:hidden">Share</span>
-          </Button>
-          <Button 
-            onClick={() => {
-              window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
-              window.dispatchEvent(new Event('donation-success'));
-            }}
-            size="sm"
-            className="bg-radiant-accent hover:bg-yellow-500 text-black transition-all duration-300 shimmer text-xs sm:text-sm"
-            disabled={isOffline}
-            title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects via PayPal"}
-          >
-            <Heart className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">Support ($2) 💖</span>
-            <span className="sm:hidden">$2</span>
-          </Button>
+            <Button 
+              onClick={handleNewProject}
+              size="sm"
+              className="bg-radiant-primary hover:bg-blue-600 transition-all duration-300 pulse-glow text-xs sm:text-sm"
+              disabled={createProjectMutation.isPending}
+            >
+              <Plus className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">New Project ✨</span>
+              <span className="sm:hidden">New</span>
+            </Button>
+            <Button 
+              onClick={() => setShowSocialExport(true)}
+              variant="outline"
+              size="sm"
+              disabled={!currentImage}
+              title="Export for social media platforms"
+              className="transition-all duration-300 text-xs sm:text-sm"
+            >
+              <Share className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Share 📱</span>
+              <span className="sm:hidden">Share</span>
+            </Button>
+            <Button 
+              onClick={() => {
+                window.open('https://www.paypal.com/paypalme/RadiantEffects2025/2', '_blank');
+                window.dispatchEvent(new Event('donation-success'));
+              }}
+              size="sm"
+              className="bg-radiant-accent hover:bg-yellow-500 text-black transition-all duration-300 shimmer text-xs sm:text-sm"
+              disabled={isOffline}
+              title={isOffline ? "Support donations require internet connection" : "Support Radiant Effects via PayPal"}
+            >
+              <Heart className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Support ($2) 💖</span>
+              <span className="sm:hidden">$2</span>
+            </Button>
+          </div>
+          
+          {/* Global Donation Counter */}
+          <DonationCounter />
         </div>
       </header>
 
