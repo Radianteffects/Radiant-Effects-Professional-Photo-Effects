@@ -26,11 +26,11 @@ function App() {
     document.body.style.backgroundColor = 'hsl(240, 15%, 9%)';
     document.body.style.color = 'hsl(0, 0%, 95%)';
     
-    // Show tutorial for first-time users
-    const tutorialSeen = localStorage.getItem('radiant-effects-tutorial-seen');
-    if (!tutorialSeen) {
-      setShowTutorial(true);
-    }
+    // Tutorial removed - streamlined user experience
+    // const tutorialSeen = localStorage.getItem('radiant-effects-tutorial-seen');
+    // if (!tutorialSeen) {
+    //   setShowTutorial(true);
+    // }
   }, []);
 
   return (
