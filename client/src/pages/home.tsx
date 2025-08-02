@@ -519,41 +519,27 @@ export default function Home() {
             )}
           </div>
         </div>
+        
+        {/* Right Sidebar - Properties Panel for Desktop */}
+        <div className="w-80 border-l border-dark-border bg-dark-surface">
+          <PropertiesPanel
+            activeEffects={activeEffects}
+            onEffectUpdate={handleEffectUpdate}
+            onEffectRemove={handleEffectRemove}
+            onEffectAdd={handleEffectAdd}
+            onToggleAllEffects={handleToggleAllEffects}
+            effectsVisible={effectsVisible}
+            currentImage={currentImage}
+            onExport={handleExport}
+            exportLoading={exportMutation.isPending}
+            onImageProcessed={(processedImageUrl) => {
+              setCurrentImage(processedImageUrl);
+            }}
+          />
+        </div>
       </div>
 
-      {/* Desktop Layout: Side by side */}
-      <div className="hidden sm:flex h-[calc(100vh-73px)]">
-        <EffectsSidebar 
-          effectTemplates={effectTemplates}
-          samplePhotos={samplePhotos}
-          onImageSelect={handleImageSelect}
-          onEffectAdd={handleEffectAdd}
-        />
-        
-        <MainCanvas
-          currentImage={currentImage}
-          activeEffects={effectsVisible ? activeEffects : []}
-          textOverlays={textOverlays}
-          onUpdateTextOverlay={(id, updates) => 
-            setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
-          }
-        />
-        
-        <PropertiesPanel
-          activeEffects={activeEffects}
-          onEffectUpdate={handleEffectUpdate}
-          onEffectRemove={handleEffectRemove}
-          onEffectAdd={handleEffectAdd}
-          onToggleAllEffects={handleToggleAllEffects}
-          effectsVisible={effectsVisible}
-          currentImage={currentImage}
-          onExport={handleExport}
-          exportLoading={exportMutation.isPending}
-          onImageProcessed={(processedImageUrl) => {
-            setCurrentImage(processedImageUrl);
-          }}
-        />
-      </div>
+
 
 
       <SupportModal 
