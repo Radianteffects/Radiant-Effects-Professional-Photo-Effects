@@ -11,7 +11,7 @@ import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2 } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -402,40 +402,68 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Mobile Layout: Stack vertically */}
-      <div className="block sm:hidden h-[calc(100vh-60px)]">
-        {/* Mobile Canvas */}
-        <div className="h-1/2 border-b border-dark-border">
+      {/* Mobile Layout: PhotoRoom-style bottom sheet */}
+      <div className="block sm:hidden h-[calc(100vh-60px)] relative">
+        {/* Mobile Canvas - Full screen with overlay controls */}
+        <div className="absolute inset-0 bg-black">
           <MainCanvas
             currentImage={currentImage}
             activeEffects={effectsVisible ? activeEffects : []}
           />
+          
+          {/* Mobile Floating Action Button */}
+          <div className="absolute bottom-4 right-4 z-20">
+            <Button
+              onClick={handleExport}
+              disabled={exportMutation.isPending || !currentImage}
+              className="w-14 h-14 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
+            >
+              <Download className="h-6 w-6" />
+            </Button>
+          </div>
+          
+          {/* Mobile Toggle Effects Button */}
+          <div className="absolute bottom-4 left-4 z-20">
+            <Button
+              onClick={handleToggleAllEffects}
+              variant="outline"
+              className="w-12 h-12 rounded-full bg-black/50 border-white/20 backdrop-blur"
+            >
+              <WandSparkles className={`h-5 w-5 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
+            </Button>
+          </div>
         </div>
         
-        {/* Mobile Effects & Properties Tabs */}
-        <div className="h-1/2 flex">
-          <div className="w-1/2 border-r border-dark-border">
+        {/* Mobile Bottom Sheet - Effects & Tools */}
+        <div className="absolute bottom-0 left-0 right-0 bg-dark-surface rounded-t-2xl border-t border-dark-border shadow-2xl max-h-[60vh] overflow-hidden">
+          {/* Bottom sheet handle */}
+          <div className="flex justify-center py-2">
+            <div className="w-10 h-1 bg-gray-500 rounded-full"></div>
+          </div>
+          
+          {/* Tab Navigation */}
+          <div className="flex border-b border-dark-border bg-dark-surface">
+            <button className="flex-1 py-3 px-4 text-xs font-medium text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50">
+              <Images className="h-4 w-4 mx-auto mb-1" />
+              Photos
+            </button>
+            <button className="flex-1 py-3 px-4 text-xs font-medium text-gray-400 hover:text-white">
+              <Sparkles className="h-4 w-4 mx-auto mb-1" />
+              Effects
+            </button>
+            <button className="flex-1 py-3 px-4 text-xs font-medium text-gray-400 hover:text-white">
+              <WandSparkles className="h-4 w-4 mx-auto mb-1" />
+              Adjust
+            </button>
+          </div>
+          
+          {/* Content Area - Scrollable */}
+          <div className="h-80 overflow-y-auto">
             <EffectsSidebar 
               effectTemplates={effectTemplates}
               samplePhotos={samplePhotos}
               onImageSelect={handleImageSelect}
               onEffectAdd={handleEffectAdd}
-            />
-          </div>
-          <div className="w-1/2">
-            <PropertiesPanel
-              activeEffects={activeEffects}
-              onEffectUpdate={handleEffectUpdate}
-              onEffectRemove={handleEffectRemove}
-              onEffectAdd={handleEffectAdd}
-              onToggleAllEffects={handleToggleAllEffects}
-              effectsVisible={effectsVisible}
-              currentImage={currentImage}
-              onExport={handleExport}
-              exportLoading={exportMutation.isPending}
-              onImageProcessed={(processedImageUrl) => {
-                setCurrentImage(processedImageUrl);
-              }}
             />
           </div>
         </div>

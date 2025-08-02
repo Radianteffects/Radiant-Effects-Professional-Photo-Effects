@@ -139,15 +139,15 @@ export default function EffectsSidebar({
   };
 
   return (
-    <aside className="w-80 sm:w-80 w-full bg-dark-surface border-r border-dark-border flex flex-col text-white">
-      {/* Upload Section - Fixed at top */}
+    <aside className="w-full sm:w-80 bg-dark-surface sm:border-r border-dark-border flex flex-col text-white">
+      {/* Upload Section - Mobile optimized */}
       <div className="p-2 sm:p-4 border-b border-dark-border bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-10">
         <label htmlFor="file-upload" className="block">
-          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-2 sm:p-4 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 group bg-radiant-primary/5">
-            <CloudUpload className="h-6 w-6 sm:h-10 sm:w-10 text-radiant-primary mx-auto mb-1 sm:mb-2 group-hover:scale-110 transition-transform" />
-            <h3 className="text-xs sm:text-sm font-bold mb-1 group-hover:text-radiant-primary transition-colors text-white">Drop photos</h3>
-            <p className="text-gray-300 text-xs mb-1 sm:mb-2 hidden sm:block">or click to browse</p>
-            <Button size="sm" className="bg-radiant-primary hover:bg-blue-600 text-xs px-2 sm:px-3 py-1">
+          <div className="border-2 border-dashed border-radiant-primary/50 rounded-xl p-3 sm:p-4 text-center hover:border-radiant-primary transition-all duration-300 cursor-pointer hover:bg-radiant-primary/10 group bg-radiant-primary/5 active:scale-95 touch-none">
+            <CloudUpload className="h-8 w-8 sm:h-10 sm:w-10 text-radiant-primary mx-auto mb-2 group-hover:scale-110 transition-transform" />
+            <h3 className="text-sm sm:text-sm font-bold mb-1 group-hover:text-radiant-primary transition-colors text-white">Add Photos</h3>
+            <p className="text-gray-300 text-xs mb-2 sm:mb-2">Tap to browse gallery</p>
+            <Button size="sm" className="bg-radiant-primary hover:bg-blue-600 text-sm px-4 py-2 rounded-full">
               Choose Files
             </Button>
           </div>
@@ -187,27 +187,27 @@ export default function EffectsSidebar({
             {samplePhotos.map((photo, index) => (
               <Card
                 key={photo.id}
-                className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-radiant-primary/20"
+                className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-radiant-primary/20 active:scale-95 touch-manipulation"
                 onClick={() => handleSamplePhotoSelect(photo)}
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
-                <div className="flex items-center p-1 sm:p-2 space-x-2 sm:space-x-3">
+                <div className="flex items-center p-2 sm:p-2 space-x-3 sm:space-x-3">
                   <div className="flex-shrink-0">
                     <img
                       src={photo.url}
                       alt={photo.name}
-                      className="w-8 h-8 sm:w-12 sm:h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                      className="w-12 h-12 sm:w-12 sm:h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
                       loading="lazy"
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                    <p className="text-sm sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
                       {photo.name}
                     </p>
-                    <p className="text-xs text-gray-400 hidden sm:block">Sample photo</p>
+                    <p className="text-xs text-gray-400">Tap to use</p>
                   </div>
                   <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-1 h-1 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                    <div className="w-2 h-2 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
                   </div>
                 </div>
               </Card>
