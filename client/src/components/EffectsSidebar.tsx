@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { CloudUpload, Images, Sparkles, Search, Star, ChevronDown, ChevronUp } from "lucide-react";
+import { CloudUpload, Images, Sparkles, Search, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { EffectTemplate } from "@shared/schema";
 
@@ -21,7 +21,6 @@ export default function EffectsSidebar({
 }: EffectsSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showFavorites, setShowFavorites] = useState(false);
-  const [collapsedPhotoCategories, setCollapsedPhotoCategories] = useState<Record<string, boolean>>({});
   const { toast } = useToast();
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,46 +95,6 @@ export default function EffectsSidebar({
     acc[template.category].push(template);
     return acc;
   }, {} as Record<string, EffectTemplate[]>);
-
-  // Group sample photos by category
-  const groupedSamplePhotos = samplePhotos.reduce((acc: Record<string, any[]>, photo: any) => {
-    if (!acc[photo.category]) {
-      acc[photo.category] = [];
-    }
-    acc[photo.category].push(photo);
-    return acc;
-  }, {} as Record<string, any[]>);
-
-  const togglePhotoCategory = (category: string) => {
-    setCollapsedPhotoCategories(prev => ({
-      ...prev,
-      [category]: !prev[category]
-    }));
-  };
-
-  const getPhotoCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'abstract': return '🌀';
-      case 'nature': return '🌿';
-      case 'geometric': return '🔷';
-      case 'urban': return '🏙️';
-      case 'celestial': return '🌙';
-      case 'space': return '🌌';
-      default: return '📸';
-    }
-  };
-
-  const getPhotoCategoryTitle = (category: string) => {
-    switch (category) {
-      case 'abstract': return 'Abstract Art';
-      case 'nature': return 'Nature & Landscapes';
-      case 'geometric': return 'Geometric Patterns';
-      case 'urban': return 'Urban & Architecture';
-      case 'celestial': return 'Moon & Stars';
-      case 'space': return 'Space & Galaxy';
-      default: return 'Other Photos';
-    }
-  };
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -224,63 +183,34 @@ export default function EffectsSidebar({
             <Images className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
             Sample Photos
           </h3>
-          
-          {/* Photo Categories */}
-          <div className="space-y-2 sm:space-y-3">
-            {Object.entries(groupedSamplePhotos).map(([category, photos]) => (
-              <div key={category}>
-                {/* Category Header */}
-                <Button
-                  variant="ghost"
-                  onClick={() => togglePhotoCategory(category)}
-                  className="w-full flex items-center justify-between p-1 sm:p-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-dark-bg rounded-lg transition-all duration-200"
-                >
-                  <span className="flex items-center">
-                    <span className="mr-1 sm:mr-2">{getPhotoCategoryIcon(category)}</span>
-                    <span className="hidden sm:inline">{getPhotoCategoryTitle(category)}</span>
-                    <span className="sm:hidden">{category}</span>
-                  </span>
-                  {collapsedPhotoCategories[category] ? (
-                    <ChevronDown className="h-3 w-3 sm:h-4 sm:w-4" />
-                  ) : (
-                    <ChevronUp className="h-3 w-3 sm:h-4 sm:w-4" />
-                  )}
-                </Button>
-                
-                {/* Category Photos */}
-                {!collapsedPhotoCategories[category] && (
-                  <div className="space-y-1 ml-2 sm:ml-4">
-                    {photos.map((photo: any, index: number) => (
-                      <Card
-                        key={photo.id}
-                        className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-radiant-primary/20"
-                        onClick={() => handleSamplePhotoSelect(photo)}
-                        style={{ animationDelay: `${index * 0.05}s` }}
-                      >
-                        <div className="flex items-center p-1 sm:p-2 space-x-2 sm:space-x-3">
-                          <div className="flex-shrink-0">
-                            <img
-                              src={photo.url}
-                              alt={photo.name}
-                              className="w-6 h-6 sm:w-10 sm:h-10 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
-                              loading="lazy"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-xs sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
-                              {photo.name}
-                            </p>
-                            <p className="text-xs text-gray-400 hidden sm:block">Sample photo</p>
-                          </div>
-                          <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <div className="w-1 h-1 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
-                          </div>
-                        </div>
-                      </Card>
-                    ))}
+          <div className="space-y-1 sm:space-y-2">
+            {samplePhotos.map((photo, index) => (
+              <Card
+                key={photo.id}
+                className="relative group cursor-pointer overflow-hidden bg-dark-bg border-dark-border hover:border-radiant-primary transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-radiant-primary/20"
+                onClick={() => handleSamplePhotoSelect(photo)}
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <div className="flex items-center p-1 sm:p-2 space-x-2 sm:space-x-3">
+                  <div className="flex-shrink-0">
+                    <img
+                      src={photo.url}
+                      alt={photo.name}
+                      className="w-8 h-8 sm:w-12 sm:h-12 object-cover rounded-lg group-hover:scale-110 transition-transform duration-300"
+                      loading="lazy"
+                    />
                   </div>
-                )}
-              </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs sm:text-sm font-medium text-white group-hover:text-radiant-primary transition-colors truncate">
+                      {photo.name}
+                    </p>
+                    <p className="text-xs text-gray-400 hidden sm:block">Sample photo</p>
+                  </div>
+                  <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="w-1 h-1 sm:w-2 sm:h-2 bg-radiant-primary rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+              </Card>
             ))}
           </div>
         </div>

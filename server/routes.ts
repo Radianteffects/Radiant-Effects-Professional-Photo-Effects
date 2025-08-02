@@ -435,7 +435,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Sample photos endpoint with mix of generated and stock images
   app.get("/api/sample-photos", async (req, res) => {
     try {
-      // 100% reliable sample photos - mix of generated and verified free sources
+      // Mix of generated gradients and free stock images
       const samplePhotos = [
         {
           id: "gradient1",
@@ -446,19 +446,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         {
           id: "ocean1", 
           name: "Ocean Waves",
-          url: "https://picsum.photos/800/600?random=1",
+          url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "nature"
         },
         {
           id: "geometric1",
           name: "Geometric Circles",
-          url: await createPatternImage(800, 600, 'circles'),
-          category: "geometric"
+          url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "abstract"
         },
         {
           id: "forest1",
           name: "Forest Path",
-          url: "https://picsum.photos/800/600?random=2",
+          url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "nature"
         },
         {
@@ -482,25 +482,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         {
           id: "cityscape1",
           name: "Golden Hour Cityscape",
-          url: "https://picsum.photos/800/600?random=3",
+          url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "urban"
         },
         {
           id: "moonstar1",
           name: "Moon and Stars",
-          url: "https://picsum.photos/800/600?random=4",
+          url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "celestial"
         },
         {
           id: "nebula1",
           name: "Cosmic Nebula",
-          url: "https://picsum.photos/800/600?random=5",
+          url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "space"
         },
         {
           id: "space1",
           name: "Cosmic Galaxy",
-          url: "https://picsum.photos/800/600?random=6",
+          url: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "space"
         }
       ];
