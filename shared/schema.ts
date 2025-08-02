@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, jsonb, varchar, timestamp, pgEnum, index } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, jsonb, varchar, timestamp, pgEnum, index, real } from "drizzle-orm/pg-core";
 import { sql, relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -20,6 +20,13 @@ export const effectTemplates = pgTable("effect_templates", {
   properties: jsonb("properties").$type<Record<string, any>>().notNull(),
   thumbnailUrl: text("thumbnail_url"),
   visualIcon: text("visual_icon"),
+});
+
+export const donationCounter = pgTable("donation_counter", {
+  id: serial("id").primaryKey(),
+  totalAmount: real("total_amount").default(0).notNull(),
+  donationCount: integer("donation_count").default(0).notNull(),
+  lastUpdated: timestamp("last_updated").defaultNow(),
 });
 
 export type EffectData = {
@@ -67,7 +74,14 @@ export const insertEffectTemplateSchema = createInsertSchema(effectTemplates).om
   id: true,
 });
 
+export const insertDonationCounterSchema = createInsertSchema(donationCounter).omit({
+  id: true,
+  lastUpdated: true,
+});
+
 export type InsertProject = z.infer<typeof insertProjectSchema>;
 export type Project = typeof projects.$inferSelect;
 export type InsertEffectTemplate = z.infer<typeof insertEffectTemplateSchema>;
 export type EffectTemplate = typeof effectTemplates.$inferSelect;
+export type InsertDonationCounter = z.infer<typeof insertDonationCounterSchema>;
+export type DonationCounter = typeof donationCounter.$inferSelect;

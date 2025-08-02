@@ -676,6 +676,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } : { r: 0, g: 0, b: 0 };
   }
 
+  // Donation counter routes
+  app.get("/api/donations/counter", async (req, res) => {
+    try {
+      const counter = await storage.getDonationCounter();
+      res.json(counter);
+    } catch (error) {
+      console.error("Error fetching donation counter:", error);
+      res.status(500).json({ error: "Failed to fetch donation counter" });
+    }
+  });
+
+  app.post("/api/donations/add", async (req, res) => {
+    try {
+      const { amount } = req.body;
+      if (!amount || typeof amount !== 'number' || amount <= 0) {
+        return res.status(400).json({ error: "Valid donation amount required" });
+      }
+
+      const counter = await storage.addDonation(amount);
+      res.json(counter);
+    } catch (error) {
+      console.error("Error adding donation:", error);
+      res.status(500).json({ error: "Failed to add donation" });
+    }
+  });
+
   // Audio export endpoints
   app.post("/api/audio/export", async (req, res) => {
     try {
