@@ -12,7 +12,8 @@ Radiant Effects is a full-stack photo editing application built with React and E
 - **Object Storage Integration**: Set up proper object storage infrastructure for reliable image serving
 - **Enhanced Sample Photos**: 11 diverse sample images including custom gradients (Sunset, Purple Dreams, Modern Squares, Diamond Pattern) and professional stock images (Ocean Waves, Geometric Circles, Forest Path, Golden Hour Cityscape, Moon and Stars [updated], Cosmic Nebula, Cosmic Galaxy)
 - **AI Tools Funding Prompts**: Donation prompts trigger when users click AI background removal and quality enhancement to help fund future development of these features
-- **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection  
+- **Donation System Optimization**: First prompt after 3 seconds, then 12% random chance on effect selection
+- **Global Donation Counter**: Accurate tracking of actual donations with "X Users have donated" display in top right area  
 - **Tutorial Removal**: Eliminated initial tutorial modal for streamlined user experience
 - **Professional Sample Photos**: Integrated high-quality free stock photos with 100% reliable loading
 - **Cleaner Effects UI**: Redesigned effects and sample photos sections with large scroll layout, list-style interface, and sticky navigation

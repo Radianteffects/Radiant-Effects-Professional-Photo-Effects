@@ -6,10 +6,9 @@ interface DonationPromptProps {
   isOpen: boolean;
   onClose: () => void;
   onSnooze: () => void;
-  promptCount?: number;
 }
 
-export default function DonationPrompt({ isOpen, onClose, onSnooze, promptCount = 0 }: DonationPromptProps) {
+export default function DonationPrompt({ isOpen, onClose, onSnooze }: DonationPromptProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md mx-4 bg-gradient-to-br from-purple-900/95 to-blue-900/95 border border-purple-500/30 text-white">
@@ -36,14 +35,6 @@ export default function DonationPrompt({ isOpen, onClose, onSnooze, promptCount 
           <p className="text-gray-200 text-sm leading-relaxed">
             You've been creating amazing effects! This app is completely free, but your support helps keep it running and improving.
           </p>
-          
-          {promptCount > 0 && (
-            <div className="bg-blue-900/20 rounded-lg p-2 border border-blue-500/20">
-              <p className="text-xs text-blue-300">
-                ✨ Prompt #{promptCount} - Your continued support means everything!
-              </p>
-            </div>
-          )}
           
           <div className="bg-black/20 rounded-lg p-4 border border-purple-500/20">
             <div className="flex items-center justify-center gap-2 mb-3">
