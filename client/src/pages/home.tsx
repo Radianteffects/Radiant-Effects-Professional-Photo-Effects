@@ -9,9 +9,10 @@ import PropertiesPanel from "@/components/PropertiesPanel";
 import SupportModal from "@/components/SupportModal";
 import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
+import SocialExportModal from "@/components/SocialExportModal";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -26,6 +27,7 @@ export default function Home() {
   const [historyIndex, setHistoryIndex] = useState(0);
 
   const [showSupport, setShowSupport] = useState(false);
+  const [showSocialExport, setShowSocialExport] = useState(false);
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
@@ -374,16 +376,16 @@ export default function Home() {
             <span className="sm:hidden">New</span>
           </Button>
           <Button 
-            onClick={handleExport}
+            onClick={() => setShowSocialExport(true)}
             variant="outline"
             size="sm"
-            disabled={exportMutation.isPending || !currentImage}
-            title={isOffline ? "Export works offline using local processing" : "Export image"}
+            disabled={!currentImage}
+            title="Export for social media platforms"
             className="transition-all duration-300 text-xs sm:text-sm"
           >
-            <Download className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">Export 📸</span>
-            <span className="sm:hidden">Save</span>
+            <Share className="mr-1 h-3 w-3 sm:mr-2 sm:h-4 sm:w-4" />
+            <span className="hidden sm:inline">Share 📱</span>
+            <span className="sm:hidden">Share</span>
           </Button>
           <Button 
             onClick={() => {
@@ -414,11 +416,11 @@ export default function Home() {
           {/* Mobile Floating Action Button */}
           <div className="absolute bottom-4 right-4 z-20">
             <Button
-              onClick={handleExport}
-              disabled={exportMutation.isPending || !currentImage}
+              onClick={() => setShowSocialExport(true)}
+              disabled={!currentImage}
               className="w-14 h-14 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
             >
-              <Download className="h-6 w-6" />
+              <Share className="h-6 w-6" />
             </Button>
           </div>
           
@@ -514,6 +516,26 @@ export default function Home() {
       <ThankYouModal
         isOpen={thankYou.showThankYou}
         onClose={thankYou.hideThankYou}
+      />
+      
+      <SocialExportModal
+        isOpen={showSocialExport}
+        onClose={() => setShowSocialExport(false)}
+        currentImage={currentImage}
+        onExport={async (format) => {
+          const settings: ExportSettings = {
+            format: 'jpg',
+            quality: 95,
+            width: format.width,
+            height: format.height,
+          };
+          
+          try {
+            await exportMutation.mutateAsync(settings);
+          } catch (error) {
+            throw error;
+          }
+        }}
       />
     </div>
   );
