@@ -3,7 +3,7 @@ import qrcode
 import os
 
 # Get the app URL
-app_url = "https://workspace.radianteffects2.repl.co"
+app_url = "https://f089fb05-392c-4960-83a7-193e124c6f8c-00-196ezp1j688v7.kirk.replit.dev"
 
 # Create QR code
 qr = qrcode.QRCode(
