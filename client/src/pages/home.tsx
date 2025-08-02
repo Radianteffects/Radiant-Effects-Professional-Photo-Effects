@@ -11,9 +11,10 @@ import DonationPrompt from "@/components/DonationPrompt";
 import ThankYouModal from "@/components/ThankYouModal";
 import SocialExportModal from "@/components/SocialExportModal";
 import TextOverlayPanel from "@/components/TextOverlayPanel";
+import AudioManager from "@/components/AudioManager";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
@@ -30,7 +31,7 @@ export default function Home() {
   const [showSupport, setShowSupport] = useState(false);
   const [showSocialExport, setShowSocialExport] = useState(false);
   const [textOverlays, setTextOverlays] = useState<any[]>([]);
-  const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text'>('photos');
+  const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text' | 'audio'>('photos');
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
@@ -453,37 +454,48 @@ export default function Home() {
           {/* Tab Navigation */}
           <div className="flex border-b border-dark-border bg-dark-surface">
             <button 
-              className={`flex-1 py-3 px-4 text-xs font-medium ${
+              className={`flex-1 py-2 px-2 text-xs font-medium ${
                 activeTextTab === 'photos' 
                   ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
                   : 'text-gray-400 hover:text-white'
               }`}
               onClick={() => setActiveTextTab('photos')}
             >
-              <Images className="h-4 w-4 mx-auto mb-1" />
+              <Images className="h-3 w-3 mx-auto mb-1" />
               Photos
             </button>
             <button 
-              className={`flex-1 py-3 px-4 text-xs font-medium ${
+              className={`flex-1 py-2 px-2 text-xs font-medium ${
                 activeTextTab === 'effects' 
                   ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
                   : 'text-gray-400 hover:text-white'
               }`}
               onClick={() => setActiveTextTab('effects')}
             >
-              <Sparkles className="h-4 w-4 mx-auto mb-1" />
+              <Sparkles className="h-3 w-3 mx-auto mb-1" />
               Effects
             </button>
             <button 
-              className={`flex-1 py-3 px-4 text-xs font-medium ${
+              className={`flex-1 py-2 px-2 text-xs font-medium ${
                 activeTextTab === 'text' 
                   ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
                   : 'text-gray-400 hover:text-white'
               }`}
               onClick={() => setActiveTextTab('text')}
             >
-              <Type className="h-4 w-4 mx-auto mb-1" />
+              <Type className="h-3 w-3 mx-auto mb-1" />
               Text
+            </button>
+            <button 
+              className={`flex-1 py-2 px-2 text-xs font-medium ${
+                activeTextTab === 'audio' 
+                  ? 'text-radiant-primary border-b-2 border-radiant-primary bg-dark-bg/50' 
+                  : 'text-gray-400 hover:text-white'
+              }`}
+              onClick={() => setActiveTextTab('audio')}
+            >
+              <Music className="h-3 w-3 mx-auto mb-1" />
+              Audio
             </button>
           </div>
           
@@ -515,6 +527,11 @@ export default function Home() {
                   onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
                   activeOverlays={textOverlays}
                 />
+              </div>
+            )}
+            {activeTextTab === 'audio' && (
+              <div className="p-2">
+                <AudioManager />
               </div>
             )}
           </div>

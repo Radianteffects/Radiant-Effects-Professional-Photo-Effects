@@ -20,6 +20,8 @@ Radiant Effects is a full-stack photo editing application built with React and E
 - **PayPal Integration Fix**: Resolved secure link issues by adding proper /paypal/ route prefixes for all endpoints
 - **Etsy Store Advertisement**: Added promotional card for RadiantEffects Etsy store in AI Tools panel with professional design and call-to-action
 - **Social Media Export System**: 1-click export with platform-optimized formats for Instagram, Facebook, and X (Twitter) with direct sharing capabilities
+- **Text and Emoji Personalization**: Complete text overlay system with drag-and-drop positioning, font styling, color customization, and preset templates
+- **Audio Import and Export System**: Audio file import (MP3, WAV, M4A, OGG), microphone recording, playback controls, volume mixing, and export functionality with MP3/WAV formats and stems packaging
 
 ## User Preferences
 

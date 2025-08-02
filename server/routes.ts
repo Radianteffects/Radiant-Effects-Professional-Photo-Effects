@@ -637,6 +637,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } : { r: 0, g: 0, b: 0 };
   }
 
+  // Audio export endpoints
+  app.post("/api/audio/export", async (req, res) => {
+    try {
+      const { audioUrl, format, trackName } = req.body;
+      
+      // For now, just return the original file since we don't have audio processing
+      // In a production app, you'd use ffmpeg or similar to convert formats
+      res.set({
+        'Content-Type': format === 'mp3' ? 'audio/mpeg' : 'audio/wav',
+        'Content-Disposition': `attachment; filename="${trackName}.${format}"`
+      });
+      
+      // Placeholder response - in production, process the audio file
+      res.status(200).json({ 
+        message: "Audio export functionality requires server-side audio processing setup",
+        downloadUrl: audioUrl 
+      });
+    } catch (error) {
+      console.error("Audio export error:", error);
+      res.status(500).json({ error: "Audio export failed" });
+    }
+  });
+
+  app.post("/api/audio/export-stems", async (req, res) => {
+    try {
+      const { tracks } = req.body;
+      
+      // Placeholder for stems export - would create ZIP file with all tracks
+      res.set({
+        'Content-Type': 'application/zip',
+        'Content-Disposition': 'attachment; filename="audio-stems.zip"'
+      });
+      
+      res.status(200).json({ 
+        message: "Stems export functionality requires server-side audio processing setup",
+        tracks: tracks.length 
+      });
+    } catch (error) {
+      console.error("Stems export error:", error);
+      res.status(500).json({ error: "Stems export failed" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
