@@ -432,10 +432,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     return `data:image/png;base64,${canvas.toString('base64')}`;
   }
 
-  // Sample photos endpoint with locally generated free images
+  // Sample photos endpoint with mix of generated and stock images
   app.get("/api/sample-photos", async (req, res) => {
     try {
-      // Generate simple gradient and pattern images
+      // Mix of generated gradients and free stock images
       const samplePhotos = [
         {
           id: "gradient1",
@@ -444,21 +444,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
           category: "abstract"
         },
         {
-          id: "gradient2", 
+          id: "ocean1", 
           name: "Ocean Waves",
-          url: await createGradientImage(800, 600, { from: '#667eea', to: '#764ba2' }),
+          url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "nature"
         },
         {
-          id: "pattern1",
+          id: "geometric1",
           name: "Geometric Circles",
-          url: await createPatternImage(800, 600, 'circles'),
+          url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "abstract"
         },
         {
-          id: "gradient3",
+          id: "forest1",
           name: "Forest Path",
-          url: await createGradientImage(800, 600, { from: '#11998e', to: '#38ef7d' }),
+          url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "nature"
         },
         {
@@ -480,10 +480,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           category: "geometric"
         },
         {
-          id: "gradient5",
-          name: "Golden Hour",
-          url: await createGradientImage(800, 600, { from: '#f7971e', to: '#ffd200' }),
-          category: "lighting"
+          id: "cityscape1",
+          name: "Golden Hour Cityscape",
+          url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "urban"
         }
       ];
 
