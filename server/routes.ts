@@ -446,7 +446,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         {
           id: "ocean1", 
           name: "Ocean Waves",
-          url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
           category: "nature"
         },
         {
