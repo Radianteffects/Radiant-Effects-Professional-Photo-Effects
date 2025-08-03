@@ -637,12 +637,34 @@ export default function Home() {
               />
             )}
             {activeTextTab === 'effects' && (
-              <EffectsSidebar 
-                effectTemplates={effectTemplates}
-                samplePhotos={[]} // Hide photos in effects tab
-                onImageSelect={handleImageSelect}
-                onEffectAdd={handleEffectAdd}
-              />
+              <div className="flex flex-col h-full">
+                {/* Effects Browser - Compact */}
+                <div className="flex-shrink-0 max-h-40 overflow-y-auto border-b border-dark-border">
+                  <EffectsSidebar 
+                    effectTemplates={effectTemplates}
+                    samplePhotos={[]} // Hide photos in effects tab
+                    onImageSelect={handleImageSelect}
+                    onEffectAdd={handleEffectAdd}
+                  />
+                </div>
+                {/* Properties Panel - Main area */}
+                <div className="flex-1 overflow-y-auto">
+                  <PropertiesPanel
+                    activeEffects={activeEffects}
+                    onEffectUpdate={handleEffectUpdate}
+                    onEffectRemove={handleEffectRemove}
+                    onEffectAdd={handleEffectAdd}
+                    onToggleAllEffects={handleToggleAllEffects}
+                    effectsVisible={effectsVisible}
+                    currentImage={currentImage}
+                    onExport={handleExport}
+                    exportLoading={exportMutation.isPending}
+                    onImageProcessed={(processedImageUrl) => {
+                      setCurrentImage(processedImageUrl);
+                    }}
+                  />
+                </div>
+              </div>
             )}
             {activeTextTab === 'text' && (
               <div className="p-2">
