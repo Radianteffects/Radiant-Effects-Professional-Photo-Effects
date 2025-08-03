@@ -1,4 +1,6 @@
-import { projects, effectTemplates, type Project, type InsertProject, type EffectTemplate, type InsertEffectTemplate } from "@shared/schema";
+import { projects, effectTemplates, samplePhotos, type Project, type InsertProject, type EffectTemplate, type InsertEffectTemplate, type SamplePhoto, type InsertSamplePhoto } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Projects
@@ -13,22 +15,31 @@ export interface IStorage {
   createEffectTemplate(template: InsertEffectTemplate): Promise<EffectTemplate>;
   getEffectTemplatesByCategory(category: string): Promise<EffectTemplate[]>;
   getAllEffectTemplates(): Promise<EffectTemplate[]>;
+
+  // Sample Photos
+  getSamplePhoto(id: string): Promise<SamplePhoto | undefined>;
+  createSamplePhoto(photo: InsertSamplePhoto): Promise<SamplePhoto>;
+  getSamplePhotosByCategory(category: string): Promise<SamplePhoto[]>;
+  getAllSamplePhotos(): Promise<SamplePhoto[]>;
 }
 
 export class MemStorage implements IStorage {
   private projects: Map<number, Project>;
   private effectTemplates: Map<number, EffectTemplate>;
+  private samplePhotos: Map<string, SamplePhoto>;
   private currentProjectId: number;
   private currentTemplateId: number;
 
   constructor() {
     this.projects = new Map();
     this.effectTemplates = new Map();
+    this.samplePhotos = new Map();
     this.currentProjectId = 1;
     this.currentTemplateId = 1;
     
-    // Initialize with sample effect templates
+    // Initialize with sample data
     this.initializeEffectTemplates();
+    this.initializeSamplePhotos();
   }
 
   private initializeEffectTemplates() {
@@ -573,6 +584,116 @@ export class MemStorage implements IStorage {
     });
   }
 
+  private initializeSamplePhotos() {
+    const samplePhotos: SamplePhoto[] = [
+      // Custom gradient samples - 100% reliable
+      {
+        id: "gradient1",
+        name: "Sunset Gradient",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='sunset' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B6B;stop-opacity:1' /%3E%3Cstop offset='25%25' style='stop-color:%23FF8E53;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23FF6B9D;stop-opacity:1' /%3E%3Cstop offset='75%25' style='stop-color:%23C44569;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%234834D4;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23sunset)' /%3E%3C/svg%3E",
+        category: "gradient",
+        thumbnailUrl: null,
+        description: "Beautiful sunset gradient for testing effects",
+        createdAt: new Date()
+      },
+      {
+        id: "gradient2",
+        name: "Purple Dreams",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='purple' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23f093fb;stop-opacity:1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23purple)' /%3E%3C/svg%3E",
+        category: "gradient",
+        thumbnailUrl: null,
+        description: "Purple radial gradient perfect for dreamy effects",
+        createdAt: new Date()
+      },
+      {
+        id: "gradient3",
+        name: "Modern Squares",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3Cpattern id='squares' x='0' y='0' width='100' height='100' patternUnits='userSpaceOnUse'%3E%3Crect x='0' y='0' width='50' height='50' fill='%2306D6A0'/%3E%3Crect x='50' y='50' width='50' height='50' fill='%23118AB2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='800' height='600' fill='%23073B4C'/%3E%3Crect width='800' height='600' fill='url(%23squares)' opacity='0.7'/%3E%3C/svg%3E",
+        category: "pattern",
+        thumbnailUrl: null,
+        description: "Modern geometric pattern with squares",
+        createdAt: new Date()
+      },
+      {
+        id: "gradient4",
+        name: "Diamond Pattern",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3Cpattern id='diamonds' x='0' y='0' width='60' height='60' patternUnits='userSpaceOnUse'%3E%3Cpolygon points='30,0 60,30 30,60 0,30' fill='%23FFD93D'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='800' height='600' fill='%236BCF7F'/%3E%3Crect width='800' height='600' fill='url(%23diamonds)' opacity='0.6'/%3E%3C/svg%3E",
+        category: "pattern",
+        thumbnailUrl: null,
+        description: "Golden diamond pattern on green background",
+        createdAt: new Date()
+      },
+      // Professional stock photos - free from Unsplash
+      {
+        id: "stock1",
+        name: "Ocean Waves",
+        url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center",
+        category: "nature",
+        thumbnailUrl: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=200&h=150&fit=crop&crop=center",
+        description: "Beautiful ocean waves perfect for water effects",
+        createdAt: new Date()
+      },
+      {
+        id: "stock2",
+        name: "Geometric Circles",
+        url: "https://images.unsplash.com/photo-1557683316-973673baf926?w=800&h=600&fit=crop&crop=center",
+        category: "abstract",
+        thumbnailUrl: "https://images.unsplash.com/photo-1557683316-973673baf926?w=200&h=150&fit=crop&crop=center",
+        description: "Abstract geometric circles and gradients",
+        createdAt: new Date()
+      },
+      {
+        id: "stock3",
+        name: "Forest Path",
+        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&crop=center",
+        category: "nature",
+        thumbnailUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=150&fit=crop&crop=center",
+        description: "Mystical forest path through tall trees",
+        createdAt: new Date()
+      },
+      {
+        id: "stock4",
+        name: "Golden Hour Cityscape",
+        url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center",
+        category: "urban",
+        thumbnailUrl: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=200&h=150&fit=crop&crop=center",
+        description: "City skyline during golden hour lighting",
+        createdAt: new Date()
+      },
+      {
+        id: "stock5",
+        name: "Moon and Stars",
+        url: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=600&fit=crop&crop=center",
+        category: "space",
+        thumbnailUrl: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=200&h=150&fit=crop&crop=center",
+        description: "Night sky with moon and stars",
+        createdAt: new Date()
+      },
+      {
+        id: "stock6",
+        name: "Cosmic Nebula",
+        url: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800&h=600&fit=crop&crop=center",
+        category: "space",
+        thumbnailUrl: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=200&h=150&fit=crop&crop=center",
+        description: "Colorful cosmic nebula in deep space",
+        createdAt: new Date()
+      },
+      {
+        id: "stock7",
+        name: "Cosmic Galaxy",
+        url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&h=600&fit=crop&crop=center",
+        category: "space",
+        thumbnailUrl: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=200&h=150&fit=crop&crop=center",
+        description: "Stunning galaxy with spiral arms and cosmic dust",
+        createdAt: new Date()
+      }
+    ];
+
+    samplePhotos.forEach(photo => {
+      this.samplePhotos.set(photo.id, photo);
+    });
+  }
+
   // Projects
   async getProject(id: number): Promise<Project | undefined> {
     return this.projects.get(id);
@@ -626,6 +747,111 @@ export class MemStorage implements IStorage {
 
   async getAllEffectTemplates(): Promise<EffectTemplate[]> {
     return Array.from(this.effectTemplates.values());
+  }
+
+  // Sample Photos
+  async getSamplePhoto(id: string): Promise<SamplePhoto | undefined> {
+    return this.samplePhotos.get(id);
+  }
+
+  async createSamplePhoto(photo: InsertSamplePhoto): Promise<SamplePhoto> {
+    const newPhoto: SamplePhoto = {
+      ...photo,
+      createdAt: new Date()
+    };
+    this.samplePhotos.set(newPhoto.id, newPhoto);
+    return newPhoto;
+  }
+
+  async getSamplePhotosByCategory(category: string): Promise<SamplePhoto[]> {
+    return Array.from(this.samplePhotos.values())
+      .filter(photo => photo.category === category);
+  }
+
+  async getAllSamplePhotos(): Promise<SamplePhoto[]> {
+    return Array.from(this.samplePhotos.values());
+  }
+}
+
+// Database Storage Implementation
+export class DatabaseStorage implements IStorage {
+  // Projects
+  async getProject(id: number): Promise<Project | undefined> {
+    const [project] = await db.select().from(projects).where(eq(projects.id, id));
+    return project || undefined;
+  }
+
+  async createProject(project: InsertProject): Promise<Project> {
+    const [newProject] = await db
+      .insert(projects)
+      .values({
+        ...project,
+        createdAt: new Date().toISOString()
+      })
+      .returning();
+    return newProject;
+  }
+
+  async updateProject(id: number, updates: Partial<InsertProject>): Promise<Project | undefined> {
+    const [updated] = await db
+      .update(projects)
+      .set(updates)
+      .where(eq(projects.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
+  async deleteProject(id: number): Promise<boolean> {
+    const result = await db.delete(projects).where(eq(projects.id, id));
+    return result.rowCount > 0;
+  }
+
+  async getAllProjects(): Promise<Project[]> {
+    return await db.select().from(projects);
+  }
+
+  // Effect Templates
+  async getEffectTemplate(id: number): Promise<EffectTemplate | undefined> {
+    const [template] = await db.select().from(effectTemplates).where(eq(effectTemplates.id, id));
+    return template || undefined;
+  }
+
+  async createEffectTemplate(template: InsertEffectTemplate): Promise<EffectTemplate> {
+    const [newTemplate] = await db
+      .insert(effectTemplates)
+      .values(template)
+      .returning();
+    return newTemplate;
+  }
+
+  async getEffectTemplatesByCategory(category: string): Promise<EffectTemplate[]> {
+    return await db.select().from(effectTemplates).where(eq(effectTemplates.category, category));
+  }
+
+  async getAllEffectTemplates(): Promise<EffectTemplate[]> {
+    return await db.select().from(effectTemplates);
+  }
+
+  // Sample Photos
+  async getSamplePhoto(id: string): Promise<SamplePhoto | undefined> {
+    const [photo] = await db.select().from(samplePhotos).where(eq(samplePhotos.id, id));
+    return photo || undefined;
+  }
+
+  async createSamplePhoto(photo: InsertSamplePhoto): Promise<SamplePhoto> {
+    const [newPhoto] = await db
+      .insert(samplePhotos)
+      .values(photo)
+      .returning();
+    return newPhoto;
+  }
+
+  async getSamplePhotosByCategory(category: string): Promise<SamplePhoto[]> {
+    return await db.select().from(samplePhotos).where(eq(samplePhotos.category, category));
+  }
+
+  async getAllSamplePhotos(): Promise<SamplePhoto[]> {
+    return await db.select().from(samplePhotos);
   }
 }
 

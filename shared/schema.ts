@@ -22,6 +22,16 @@ export const effectTemplates = pgTable("effect_templates", {
   visualIcon: text("visual_icon"),
 });
 
+export const samplePhotos = pgTable("sample_photos", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  url: text("url").notNull(),
+  category: text("category").notNull().default("gradient"),
+  thumbnailUrl: text("thumbnail_url"),
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export type EffectData = {
   id: string;
   type: string;
@@ -67,7 +77,13 @@ export const insertEffectTemplateSchema = createInsertSchema(effectTemplates).om
   id: true,
 });
 
+export const insertSamplePhotoSchema = createInsertSchema(samplePhotos).omit({
+  createdAt: true,
+});
+
 export type InsertProject = z.infer<typeof insertProjectSchema>;
 export type Project = typeof projects.$inferSelect;
 export type InsertEffectTemplate = z.infer<typeof insertEffectTemplateSchema>;
 export type EffectTemplate = typeof effectTemplates.$inferSelect;
+export type InsertSamplePhoto = z.infer<typeof insertSamplePhotoSchema>;
+export type SamplePhoto = typeof samplePhotos.$inferSelect;
