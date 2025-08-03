@@ -231,22 +231,9 @@ export default function Home() {
     });
   };
 
-  const handleImageSelect = (imageUrl: string | Event) => {
-    let finalImageUrl: string;
-    
-    if (typeof imageUrl === 'string') {
-      finalImageUrl = imageUrl;
-    } else {
-      // Handle file input
-      const target = imageUrl.target as HTMLInputElement;
-      const file = target.files?.[0];
-      if (!file) return;
-      
-      finalImageUrl = URL.createObjectURL(file);
-    }
-    
-    console.log('Loading image:', finalImageUrl);
-    setCurrentImage(finalImageUrl);
+  const handleImageSelect = (imageUrl: string) => {
+    console.log('Loading image:', imageUrl);
+    setCurrentImage(imageUrl);
     
     // Clear active effects when loading new image
     setActiveEffects([]);
@@ -260,6 +247,15 @@ export default function Home() {
       title: "Image Loaded",
       description: "Ready to apply effects to your image!",
     });
+  };
+
+  // Separate handler for file input
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    
+    const imageUrl = URL.createObjectURL(file);
+    handleImageSelect(imageUrl);
   };
 
   const handleEffectAdd = (effectData: EffectData) => {
@@ -529,7 +525,7 @@ export default function Home() {
       )}
 
       {/* Mobile Layout: Split screen with effects sidebar */}
-      <div className="block sm:hidden h-[calc(100vh-48px)] relative flex">
+      <div className="block sm:hidden h-[calc(100vh-48px)] flex">
         {/* Mobile Canvas - Left side, smaller to accommodate effects */}
         <div className="flex-1 bg-black relative" style={{ width: '60%' }}>
           <MainCanvas
@@ -551,7 +547,7 @@ export default function Home() {
                 id="mobile-file-upload"
                 type="file"
                 accept="image/*"
-                onChange={handleImageSelect}
+                onChange={handleFileUpload}
                 className="hidden"
               />
             </label>
