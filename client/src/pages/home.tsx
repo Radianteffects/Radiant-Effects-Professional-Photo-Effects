@@ -64,6 +64,13 @@ export default function Home() {
     onSwipeUp: () => setShowBottomSheet(true),
     onSwipeDown: () => setShowBottomSheet(false),
   });
+  
+  // Canvas swipe gestures for mobile
+  const canvasSwipeRef = useSwipeable({
+    onSwipeUp: () => setShowBottomSheet(true),
+    onSwipeDown: () => setShowBottomSheet(false),
+    threshold: 50,
+  });
 
   // Handle tab selection with bottom sheet
   const handleTabSelect = (tab: 'photos' | 'effects' | 'text' | 'audio') => {
@@ -536,7 +543,7 @@ export default function Home() {
       {/* Mobile Layout: Full-Screen Canvas with Bottom Sheet */}
       <div className="block sm:hidden relative h-[calc(100vh-48px)]">
         {/* Full-Screen Canvas */}
-        <div className="absolute inset-0">
+        <div ref={canvasSwipeRef} className="absolute inset-0">
           <MainCanvas
             currentImage={currentImage}
             activeEffects={effectsVisible ? activeEffects : []}
@@ -544,7 +551,7 @@ export default function Home() {
             onUpdateTextOverlay={(id, updates) => 
               setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
             }
-            className="h-full w-full"
+            className="h-full w-full touch-pan-x touch-pan-y"
           />
         </div>
         
