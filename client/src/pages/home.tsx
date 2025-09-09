@@ -38,6 +38,8 @@ export default function Home() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [bottomSheetExpanded, setBottomSheetExpanded] = useState(false);
   const [bottomSheetHeight, setBottomSheetHeight] = useState(200); // collapsed height
+  const [dragStartY, setDragStartY] = useState<number | null>(null);
+  const [dragCurrentY, setDragCurrentY] = useState<number | null>(null);
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
@@ -348,6 +350,43 @@ export default function Home() {
     }
   };
 
+  // Touch gesture handlers for bottom sheet
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setDragStartY(e.touches[0].clientY);
+    setDragCurrentY(e.touches[0].clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (dragStartY === null) return;
+    
+    const currentY = e.touches[0].clientY;
+    setDragCurrentY(currentY);
+    
+    // Optional: Prevent default scrolling while dragging
+    if (Math.abs(currentY - dragStartY) > 10) {
+      e.preventDefault();
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (dragStartY === null || dragCurrentY === null) return;
+    
+    const dragDistance = dragStartY - dragCurrentY;
+    const threshold = 50; // Minimum drag distance to trigger state change
+    
+    if (dragDistance > threshold && !bottomSheetExpanded) {
+      // Dragged up significantly while collapsed - expand
+      setBottomSheetExpanded(true);
+    } else if (dragDistance < -threshold && bottomSheetExpanded) {
+      // Dragged down significantly while expanded - collapse
+      setBottomSheetExpanded(false);
+    }
+    
+    // Reset drag state
+    setDragStartY(null);
+    setDragCurrentY(null);
+  };
+
   return (
     <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
       {/* App Header - Reduced mobile height */}
@@ -602,6 +641,9 @@ export default function Home() {
             background: 'linear-gradient(to bottom, rgba(31, 41, 55, 0.98), rgba(17, 24, 39, 0.98))',
             backdropFilter: 'blur(20px)',
           }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
           {/* Drag Handle */}
           <div 
