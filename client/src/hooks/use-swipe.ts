@@ -76,7 +76,7 @@ export function useSwipeable(
       element.removeEventListener('touchmove', onTouchMove);
       element.removeEventListener('touchend', onTouchEnd);
     };
-  }, [touchStart, touchEnd, threshold, preventDefaultTouchmoveEvent]);
+  }, [threshold, preventDefaultTouchmoveEvent]);
 
   return elementRef;
 }

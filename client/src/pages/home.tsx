@@ -68,8 +68,8 @@ export default function Home() {
   // Canvas swipe gestures for mobile
   const canvasSwipeRef = useSwipeable({
     onSwipeUp: () => setShowBottomSheet(true),
-    onSwipeDown: () => setShowBottomSheet(false),
-    threshold: 50,
+  }, {
+    threshold: 100,
   });
 
   // Handle tab selection with bottom sheet
@@ -541,7 +541,7 @@ export default function Home() {
       )}
 
       {/* Mobile Layout: Full-Screen Canvas with Bottom Sheet */}
-      <div className="block sm:hidden relative h-[calc(100vh-48px)]">
+      <div className="block sm:hidden relative h-[calc(100vh-48px)] bg-dark-bg">
         {/* Full-Screen Canvas */}
         <div ref={canvasSwipeRef} className="absolute inset-0">
           <MainCanvas
@@ -551,7 +551,6 @@ export default function Home() {
             onUpdateTextOverlay={(id, updates) => 
               setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
             }
-            className="h-full w-full touch-pan-x touch-pan-y"
           />
         </div>
         
