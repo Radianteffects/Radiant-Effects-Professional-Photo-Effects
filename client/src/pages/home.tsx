@@ -37,6 +37,12 @@ export default function Home() {
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
+  
+  // Separate menu states for mobile
+  const [showEffectsMenu, setShowEffectsMenu] = useState(false);
+  const [showMusicMenu, setShowMusicMenu] = useState(false);
+  const [showPhotosMenu, setShowPhotosMenu] = useState(false);
+  const [showTextMenu, setShowTextMenu] = useState(false);
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
