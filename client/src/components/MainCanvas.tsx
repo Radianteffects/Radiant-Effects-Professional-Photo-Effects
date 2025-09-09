@@ -30,6 +30,23 @@ export default function MainCanvas({
   const [currentModelId, setCurrentModelId] = useState(1);
   const [undoStack, setUndoStack] = useState<ImageData[]>([]);
   const [redoStack, setRedoStack] = useState<ImageData[]>([]);
+  
+  // Canvas size controls
+  const [canvasWidth, setCanvasWidth] = useState(400);
+  const [canvasHeight, setCanvasHeight] = useState(300);
+  const [showSizeControls, setShowSizeControls] = useState(false);
+  
+  // Canvas size presets
+  const sizePresets = [
+    { name: 'Small', width: 400, height: 300 },
+    { name: 'Medium', width: 600, height: 450 },
+    { name: 'Large', width: 800, height: 600 },
+    { name: 'Square Small', width: 400, height: 400 },
+    { name: 'Square Large', width: 600, height: 600 },
+    { name: 'Portrait', width: 500, height: 700 },
+    { name: 'Landscape', width: 800, height: 500 },
+    { name: 'Social Media', width: 1080, height: 1080 },
+  ];
 
   const { 
     drawImageWithEffects, 
@@ -105,6 +122,18 @@ export default function MainCanvas({
     }
   };
 
+  const handleCanvasSizeChange = (width: number, height: number) => {
+    setCanvasWidth(width);
+    setCanvasHeight(height);
+    
+    // Re-draw the current image with effects after size change
+    setTimeout(() => {
+      if (currentImage && canvasRef.current) {
+        drawImageWithEffects(currentImage, activeEffects);
+      }
+    }, 100);
+  };
+
   const handleToolSelect = (tool: string) => {
     setSelectedTool(tool);
     // Save current state when switching tools
@@ -150,6 +179,18 @@ export default function MainCanvas({
           >
             <ExpandIcon className="h-4 w-4" />
           </Button>
+          <span className="text-gray-200">|</span>
+          <span className="text-xs text-gray-200">{canvasWidth}×{canvasHeight}</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowSizeControls(!showSizeControls)}
+            className={`text-gray-200 hover:text-white ${
+              showSizeControls ? 'bg-gray-700' : ''
+            }`}
+          >
+            <Box className="h-4 w-4" />
+          </Button>
         </div>
         
         <div className="flex items-center space-x-2">
@@ -183,6 +224,77 @@ export default function MainCanvas({
             3D View
           </Button>
         </div>
+        
+        {/* Canvas Size Controls */}
+        {showSizeControls && (
+          <div className="absolute top-full left-0 mt-2 bg-dark-surface border border-dark-border rounded-lg shadow-lg p-4 z-10 min-w-80">
+            <h3 className="text-sm font-medium text-white mb-3">Canvas Size</h3>
+            
+            {/* Size Presets */}
+            <div className="grid grid-cols-2 gap-2 mb-4">
+              {sizePresets.map((preset) => (
+                <Button
+                  key={preset.name}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleCanvasSizeChange(preset.width, preset.height)}
+                  className={`text-xs ${
+                    canvasWidth === preset.width && canvasHeight === preset.height
+                      ? 'bg-radiant-primary text-white border-radiant-primary'
+                      : 'text-gray-300 border-gray-600 hover:bg-gray-700'
+                  }`}
+                >
+                  {preset.name}
+                  <br />
+                  <span className="text-xs opacity-70">{preset.width}×{preset.height}</span>
+                </Button>
+              ))}
+            </div>
+            
+            {/* Custom Size Inputs */}
+            <div className="flex items-center space-x-2 mb-3">
+              <div className="flex-1">
+                <label className="text-xs text-gray-400 block mb-1">Width</label>
+                <input
+                  type="number"
+                  value={canvasWidth}
+                  onChange={(e) => setCanvasWidth(parseInt(e.target.value) || 400)}
+                  className="w-full px-2 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
+                  min={100}
+                  max={2000}
+                />
+              </div>
+              <div className="flex-1">
+                <label className="text-xs text-gray-400 block mb-1">Height</label>
+                <input
+                  type="number"
+                  value={canvasHeight}
+                  onChange={(e) => setCanvasHeight(parseInt(e.target.value) || 300)}
+                  className="w-full px-2 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
+                  min={100}
+                  max={2000}
+                />
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => handleCanvasSizeChange(canvasWidth, canvasHeight)}
+                className="mt-4 text-xs"
+              >
+                Apply
+              </Button>
+            </div>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowSizeControls(false)}
+              className="w-full text-xs text-gray-400 hover:text-white"
+            >
+              Close
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Canvas Area */}
@@ -193,8 +305,8 @@ export default function MainCanvas({
               <canvas
                 ref={canvasRef}
                 className="rounded-lg shadow-2xl bg-white"
-                width={400}
-                height={300}
+                width={canvasWidth}
+                height={canvasHeight}
               />
               
               {/* Canvas Tools */}
