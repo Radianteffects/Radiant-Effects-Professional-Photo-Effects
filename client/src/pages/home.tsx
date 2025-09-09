@@ -589,6 +589,53 @@ export default function Home() {
             </Button>
           </div>
           
+          {/* Bottom Floating Menu Buttons */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3 pointer-events-auto">
+            {/* Sample Photos Button */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setShowPhotosMenu(true)}
+              className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-xl backdrop-blur border-2 border-white/30 p-0 transition-all duration-300 hover:scale-105"
+              title="Sample Photos"
+            >
+              <Images className="h-6 w-6" />
+            </Button>
+            
+            {/* Effects Button */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setShowEffectsMenu(true)}
+              className="w-14 h-14 rounded-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-xl backdrop-blur border-2 border-white/30 p-0 transition-all duration-300 hover:scale-105"
+              title="Effects"
+            >
+              <Sparkles className="h-6 w-6" />
+            </Button>
+            
+            {/* Music Button */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setShowMusicMenu(true)}
+              className="w-14 h-14 rounded-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white shadow-xl backdrop-blur border-2 border-white/30 p-0 transition-all duration-300 hover:scale-105"
+              title="Music"
+            >
+              <Music className="h-6 w-6" />
+            </Button>
+            
+            {/* Text Button */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setShowTextMenu(true)}
+              className="w-14 h-14 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white shadow-xl backdrop-blur border-2 border-white/30 p-0 transition-all duration-300 hover:scale-105"
+              title="Text"
+            >
+              <Type className="h-6 w-6" />
+            </Button>
+          </div>
+          
           {/* Side Floating Controls */}
           <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-3 pointer-events-auto">
             {/* Undo */}
