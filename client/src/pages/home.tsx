@@ -36,6 +36,7 @@ export default function Home() {
   const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text' | 'audio'>('photos');
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [showBottomSheet, setShowBottomSheet] = useState(false);
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
@@ -56,11 +57,19 @@ export default function Home() {
     setActiveTextTab(tabs[prevIndex]);
   };
 
-  // Swipe gesture for tab navigation
+  // Swipe gesture for tab navigation and bottom sheet
   const swipeRef = useSwipeable({
     onSwipeLeft: switchToNextTab,
     onSwipeRight: switchToPrevTab,
+    onSwipeUp: () => setShowBottomSheet(true),
+    onSwipeDown: () => setShowBottomSheet(false),
   });
+
+  // Handle tab selection with bottom sheet
+  const handleTabSelect = (tab: 'photos' | 'effects' | 'text' | 'audio') => {
+    setActiveTextTab(tab);
+    setShowBottomSheet(true);
+  };
 
 
 
@@ -623,7 +632,7 @@ export default function Home() {
                       ? 'text-radiant-primary bg-radiant-primary/20' 
                       : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
-                  onClick={() => setActiveTextTab('photos')}
+                  onClick={() => handleTabSelect('photos')}
                 >
                   <Images className="h-6 w-6 mx-auto mb-1" />
                   Photos
@@ -634,7 +643,7 @@ export default function Home() {
                       ? 'text-radiant-primary bg-radiant-primary/20' 
                       : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
-                  onClick={() => setActiveTextTab('effects')}
+                  onClick={() => handleTabSelect('effects')}
                 >
                   <Sparkles className="h-6 w-6 mx-auto mb-1" />
                   Effects
@@ -645,7 +654,7 @@ export default function Home() {
                       ? 'text-radiant-primary bg-radiant-primary/20' 
                       : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
-                  onClick={() => setActiveTextTab('text')}
+                  onClick={() => handleTabSelect('text')}
                 >
                   <Type className="h-6 w-6 mx-auto mb-1" />
                   Text
@@ -656,7 +665,7 @@ export default function Home() {
                       ? 'text-radiant-primary bg-radiant-primary/20' 
                       : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
-                  onClick={() => setActiveTextTab('audio')}
+                  onClick={() => handleTabSelect('audio')}
                 >
                   <Music className="h-6 w-6 mx-auto mb-1" />
                   Audio
@@ -664,6 +673,98 @@ export default function Home() {
               </div>
             </div>
           </div>
+          
+          {/* Mobile Bottom Sheet */}
+          {showBottomSheet && (
+            <div className="fixed inset-0 z-50 pointer-events-auto">
+              {/* Backdrop */}
+              <div 
+                className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
+                onClick={() => setShowBottomSheet(false)}
+              />
+              
+              {/* Bottom Sheet */}
+              <div className="absolute bottom-0 left-0 right-0 bg-dark-surface rounded-t-3xl shadow-xl border-t border-white/10 animate-in slide-in-from-bottom duration-300">
+                {/* Handle */}
+                <div className="flex justify-center pt-4 pb-2">
+                  <div className="w-12 h-1 bg-gray-400 rounded-full" />
+                </div>
+                
+                {/* Header */}
+                <div className="flex items-center justify-between px-6 pb-4">
+                  <h3 className="text-lg font-semibold text-white capitalize">
+                    {activeTextTab}
+                  </h3>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowBottomSheet(false)}
+                    className="text-gray-400 hover:text-white p-2"
+                  >
+                    ×
+                  </Button>
+                </div>
+                
+                {/* Content */}
+                <div 
+                  ref={swipeRef} 
+                  className="max-h-[70vh] overflow-y-auto px-6 pb-6"
+                >
+                  {activeTextTab === 'photos' && (
+                    <EffectsSidebar 
+                      effectTemplates={effectTemplates}
+                      samplePhotos={samplePhotos}
+                      onImageSelect={handleImageSelect}
+                      onEffectAdd={handleEffectAdd}
+                    />
+                  )}
+                  {activeTextTab === 'effects' && (
+                    <div className="space-y-4">
+                      {/* Effects Browser */}
+                      <div className="max-h-60 overflow-y-auto border border-dark-border rounded-lg">
+                        <EffectsSidebar 
+                          effectTemplates={effectTemplates}
+                          samplePhotos={[]} // Hide photos in effects tab
+                          onImageSelect={handleImageSelect}
+                          onEffectAdd={handleEffectAdd}
+                        />
+                      </div>
+                      {/* Properties Panel */}
+                      <div>
+                        <PropertiesPanel
+                          activeEffects={activeEffects}
+                          onEffectUpdate={handleEffectUpdate}
+                          onEffectRemove={handleEffectRemove}
+                          onEffectAdd={handleEffectAdd}
+                          onToggleAllEffects={handleToggleAllEffects}
+                          effectsVisible={effectsVisible}
+                          currentImage={currentImage}
+                          onExport={handleExport}
+                          exportLoading={exportMutation.isPending}
+                          onImageProcessed={(processedImageUrl) => {
+                            setCurrentImage(processedImageUrl);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                  {activeTextTab === 'text' && (
+                    <TextOverlayPanel
+                      onAddTextOverlay={(overlay) => setTextOverlays(prev => [...prev, overlay])}
+                      onUpdateTextOverlay={(id, updates) => 
+                        setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+                      }
+                      onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
+                      activeOverlays={textOverlays}
+                    />
+                  )}
+                  {activeTextTab === 'audio' && (
+                    <AudioManager />
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
