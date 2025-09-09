@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
-import { insertProjectSchema, insertEffectTemplateSchema, insertSamplePhotoSchema, type AIProcessingData } from "@shared/schema";
+import { insertProjectSchema, insertEffectTemplateSchema, type AIProcessingData } from "@shared/schema";
 import { removeBackground, enhanceImage, analyzeObjectRemoval } from "./anthropic";
 import { ObjectStorageService } from "./objectStorage";
 import multer from "multer";
@@ -432,7 +432,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     return `data:image/png;base64,${canvas.toString('base64')}`;
   }
 
-  // Sample photos endpoint - database backed
+  // Sample photos endpoint with mix of generated and stock images
   app.get("/api/sample-photos", async (req, res) => {
     try {
       // Set CORS headers for image access
@@ -440,56 +440,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.header('Access-Control-Allow-Methods', 'GET');
       res.header('Access-Control-Allow-Headers', 'Content-Type');
       
-      const { category } = req.query;
-      
-      let samplePhotos;
-      if (category && typeof category === 'string') {
-        samplePhotos = await storage.getSamplePhotosByCategory(category);
-      } else {
-        samplePhotos = await storage.getAllSamplePhotos();
-      }
+      // Mix of generated gradients and free stock images
+      const samplePhotos = [
+        {
+          id: "gradient1",
+          name: "Sunset Gradient",
+          url: await createGradientImage(800, 600, { from: '#FF6B6B', to: '#4ECDC4' }),
+          category: "abstract"
+        },
+        {
+          id: "ocean1", 
+          name: "Ocean Waves",
+          url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "nature"
+        },
+        {
+          id: "geometric1",
+          name: "Geometric Circles",
+          url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "abstract"
+        },
+        {
+          id: "forest1",
+          name: "Forest Path",
+          url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "nature"
+        },
+        {
+          id: "pattern2",
+          name: "Modern Squares",
+          url: await createPatternImage(800, 600, 'squares'),
+          category: "geometric"
+        },
+        {
+          id: "gradient4",
+          name: "Purple Dreams",
+          url: await createGradientImage(800, 600, { from: '#a8edea', to: '#fed6e3' }),
+          category: "abstract"
+        },
+        {
+          id: "pattern3",
+          name: "Diamond Pattern",
+          url: await createPatternImage(800, 600, 'diamonds'),
+          category: "geometric"
+        },
+        {
+          id: "cityscape1",
+          name: "Golden Hour Cityscape",
+          url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "urban"
+        },
+        {
+          id: "moonstar1",
+          name: "Moon and Stars",
+          url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "celestial"
+        },
+        {
+          id: "nebula1",
+          name: "Cosmic Nebula",
+          url: "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "space"
+        },
+        {
+          id: "space1",
+          name: "Cosmic Galaxy",
+          url: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=600&fit=crop&crop=center&auto=format&q=80",
+          category: "space"
+        }
+      ];
 
       res.json(samplePhotos);
     } catch (error) {
-      console.error('Error fetching sample photos:', error);
-      res.status(500).json({ error: 'Failed to fetch sample photos' });
-    }
-  });
-
-  // Create sample photo endpoint
-  app.post("/api/sample-photos", async (req, res) => {
-    try {
-      const validation = insertSamplePhotoSchema.safeParse(req.body);
-      
-      if (!validation.success) {
-        return res.status(400).json({ 
-          error: "Validation failed", 
-          details: validation.error.issues 
-        });
-      }
-
-      const samplePhoto = await storage.createSamplePhoto(validation.data);
-      res.status(201).json(samplePhoto);
-    } catch (error) {
-      console.error('Error creating sample photo:', error);
-      res.status(500).json({ error: 'Failed to create sample photo' });
-    }
-  });
-
-  // Get specific sample photo endpoint
-  app.get("/api/sample-photos/:id", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const samplePhoto = await storage.getSamplePhoto(id);
-      
-      if (!samplePhoto) {
-        return res.status(404).json({ error: "Sample photo not found" });
-      }
-
-      res.json(samplePhoto);
-    } catch (error) {
-      console.error('Error fetching sample photo:', error);
-      res.status(500).json({ error: 'Failed to fetch sample photo' });
+      console.error('Error generating sample photos:', error);
+      res.status(500).json({ error: 'Failed to generate sample photos' });
     }
   });
 
