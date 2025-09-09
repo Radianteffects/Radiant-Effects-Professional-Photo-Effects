@@ -623,67 +623,67 @@ export class MemStorage implements IStorage {
         description: "Golden diamond pattern on green background",
         createdAt: new Date()
       },
-      // Professional stock photos - free from Unsplash
+      // Reliable SVG-based sample images - 100% guaranteed to work
       {
-        id: "stock1",
+        id: "nature1",
         name: "Ocean Waves",
-        url: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='ocean' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2387CEEB;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%234682B4;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23191970;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23ocean)' /%3E%3Cpath d='M0,300 Q200,250 400,300 T800,300 L800,600 L0,600 Z' fill='%23ffffff' opacity='0.3'/%3E%3Cpath d='M0,350 Q150,300 300,350 T600,350 T800,350 L800,600 L0,600 Z' fill='%23ffffff' opacity='0.2'/%3E%3C/svg%3E",
         category: "nature",
-        thumbnailUrl: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Beautiful ocean waves perfect for water effects",
         createdAt: new Date()
       },
       {
-        id: "stock2",
+        id: "abstract1",
         name: "Geometric Circles",
-        url: "https://images.unsplash.com/photo-1557683316-973673baf926?w=800&h=600&fit=crop&crop=center",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='circle1' cx='30%25' cy='30%25' r='40%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B9D;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23FF6B9D;stop-opacity:0' /%3E%3C/radialGradient%3E%3CradialGradient id='circle2' cx='70%25' cy='70%25' r='35%25'%3E%3Cstop offset='0%25' style='stop-color:%2300D4FF;stop-opacity:0.7' /%3E%3Cstop offset='100%25' style='stop-color:%2300D4FF;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='%231a1a2e'/%3E%3Ccircle cx='240' cy='180' r='200' fill='url(%23circle1)'/%3E%3Ccircle cx='560' cy='420' r='150' fill='url(%23circle2)'/%3E%3C/svg%3E",
         category: "abstract",
-        thumbnailUrl: "https://images.unsplash.com/photo-1557683316-973673baf926?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Abstract geometric circles and gradients",
         createdAt: new Date()
       },
       {
-        id: "stock3",
+        id: "nature2",
         name: "Forest Path",
-        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&crop=center",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='forest' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2387CEEB;stop-opacity:1' /%3E%3Cstop offset='30%25' style='stop-color:%23228B22;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23006400;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23forest)' /%3E%3Cpath d='M300,600 L350,200 L370,200 L420,600 Z' fill='%23654321'/%3E%3Cpath d='M200,600 L230,300 L250,300 L280,600 Z' fill='%23654321'/%3E%3Cpath d='M500,600 L520,250 L540,250 L560,600 Z' fill='%23654321'/%3E%3Cellipse cx='360' cy='200' rx='40' ry='80' fill='%23228B22'/%3E%3Cellipse cx='240' cy='300' rx='35' ry='70' fill='%23228B22'/%3E%3Cellipse cx='530' cy='250' rx='30' ry='60' fill='%23228B22'/%3E%3Cpath d='M0,500 Q400,450 800,500 L800,600 L0,600 Z' fill='%238B4513' opacity='0.8'/%3E%3C/svg%3E",
         category: "nature",
-        thumbnailUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Mystical forest path through tall trees",
         createdAt: new Date()
       },
       {
-        id: "stock4",
-        name: "Golden Hour Cityscape",
-        url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center",
+        id: "urban1",
+        name: "City Skyline",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='sunset-sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FFB347;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23FF6B35;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23C44569;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23sunset-sky)' /%3E%3Crect x='50' y='300' width='80' height='300' fill='%23333333'/%3E%3Crect x='150' y='200' width='100' height='400' fill='%23444444'/%3E%3Crect x='270' y='150' width='120' height='450' fill='%23555555'/%3E%3Crect x='410' y='250' width='90' height='350' fill='%23333333'/%3E%3Crect x='520' y='180' width='110' height='420' fill='%23444444'/%3E%3Crect x='650' y='280' width='100' height='320' fill='%23555555'/%3E%3Crect x='65' y='320' width='10' height='15' fill='%23FFFF88'/%3E%3Crect x='85' y='300' width='10' height='15' fill='%23FFFF88'/%3E%3Crect x='170' y='220' width='12' height='15' fill='%23FFFF88'/%3E%3Crect x='200' y='240' width='12' height='15' fill='%23FFFF88'/%3E%3C/svg%3E",
         category: "urban",
-        thumbnailUrl: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "City skyline during golden hour lighting",
         createdAt: new Date()
       },
       {
-        id: "stock5",
-        name: "Moon and Stars",
-        url: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=600&fit=crop&crop=center",
+        id: "space1",
+        name: "Starry Night",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='night' cx='50%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23191970;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23000000;stop-opacity:1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23night)' /%3E%3Ccircle cx='650' cy='100' r='40' fill='%23F5F5DC' opacity='0.9'/%3E%3Ccircle cx='645' cy='95' r='35' fill='%23FFFFFF' opacity='0.7'/%3E%3Ccircle cx='100' cy='80' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='200' cy='120' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='350' cy='60' r='2.5' fill='%23FFFFFF'/%3E%3Ccircle cx='450' cy='180' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='550' cy='90' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='150' cy='200' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='300' cy='150' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='500' cy='220' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='700' cy='200' r='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E",
         category: "space",
-        thumbnailUrl: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Night sky with moon and stars",
         createdAt: new Date()
       },
       {
-        id: "stock6",
+        id: "space2",
         name: "Cosmic Nebula",
-        url: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800&h=600&fit=crop&crop=center",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='nebula1' cx='30%25' cy='40%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF1493;stop-opacity:0.8' /%3E%3Cstop offset='50%25' style='stop-color:%23FF69B4;stop-opacity:0.4' /%3E%3Cstop offset='100%25' style='stop-color:%23FF1493;stop-opacity:0' /%3E%3C/radialGradient%3E%3CradialGradient id='nebula2' cx='70%25' cy='60%25' r='40%25'%3E%3Cstop offset='0%25' style='stop-color:%2300BFFF;stop-opacity:0.7' /%3E%3Cstop offset='50%25' style='stop-color:%234169E1;stop-opacity:0.3' /%3E%3Cstop offset='100%25' style='stop-color:%2300BFFF;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='%23000011'/%3E%3Cellipse cx='240' cy='240' rx='200' ry='150' fill='url(%23nebula1)'/%3E%3Cellipse cx='560' cy='360' rx='160' ry='120' fill='url(%23nebula2)'/%3E%3Ccircle cx='120' cy='100' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='680' cy='150' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='400' cy='80' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='600' cy='120' r='1' fill='%23FFFFFF'/%3E%3C/svg%3E",
         category: "space",
-        thumbnailUrl: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Colorful cosmic nebula in deep space",
         createdAt: new Date()
       },
       {
-        id: "stock7",
-        name: "Cosmic Galaxy",
-        url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&h=600&fit=crop&crop=center",
+        id: "space3",
+        name: "Galaxy Spiral",
+        url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='galaxy' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23FFFFFF;stop-opacity:1' /%3E%3Cstop offset='10%25' style='stop-color:%23FFD700;stop-opacity:0.8' /%3E%3Cstop offset='30%25' style='stop-color:%23FF6347;stop-opacity:0.6' /%3E%3Cstop offset='60%25' style='stop-color:%234169E1;stop-opacity:0.4' /%3E%3Cstop offset='100%25' style='stop-color:%23191970;stop-opacity:0.1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='%23000011'/%3E%3Cellipse cx='400' cy='300' rx='300' ry='200' fill='url(%23galaxy)' opacity='0.8'/%3E%3Cpath d='M400,300 Q600,200 700,300 Q600,400 400,300' fill='%23FFD700' opacity='0.3'/%3E%3Cpath d='M400,300 Q200,400 100,300 Q200,200 400,300' fill='%23FFD700' opacity='0.3'/%3E%3Ccircle cx='150' cy='120' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='650' cy='480' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='750' cy='200' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='450' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E",
         category: "space",
-        thumbnailUrl: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=200&h=150&fit=crop&crop=center",
+        thumbnailUrl: null,
         description: "Stunning galaxy with spiral arms and cosmic dust",
         createdAt: new Date()
       }
@@ -703,6 +703,7 @@ export class MemStorage implements IStorage {
     const newProject: Project = {
       id: this.currentProjectId++,
       ...project,
+      effects: project.effects || [],
       createdAt: new Date().toISOString()
     };
     this.projects.set(newProject.id, newProject);
@@ -713,7 +714,7 @@ export class MemStorage implements IStorage {
     const existing = this.projects.get(id);
     if (!existing) return undefined;
     
-    const updated = { ...existing, ...updates };
+    const updated: Project = { ...existing, ...updates };
     this.projects.set(id, updated);
     return updated;
   }
@@ -734,7 +735,9 @@ export class MemStorage implements IStorage {
   async createEffectTemplate(template: InsertEffectTemplate): Promise<EffectTemplate> {
     const newTemplate: EffectTemplate = {
       id: this.currentTemplateId++,
-      ...template
+      ...template,
+      thumbnailUrl: template.thumbnailUrl || null,
+      visualIcon: template.visualIcon || null
     };
     this.effectTemplates.set(newTemplate.id, newTemplate);
     return newTemplate;
@@ -757,6 +760,9 @@ export class MemStorage implements IStorage {
   async createSamplePhoto(photo: InsertSamplePhoto): Promise<SamplePhoto> {
     const newPhoto: SamplePhoto = {
       ...photo,
+      description: photo.description || null,
+      thumbnailUrl: photo.thumbnailUrl || null,
+      category: photo.category || 'gradient',
       createdAt: new Date()
     };
     this.samplePhotos.set(newPhoto.id, newPhoto);
@@ -785,7 +791,10 @@ export class DatabaseStorage implements IStorage {
     const [newProject] = await db
       .insert(projects)
       .values({
-        ...project,
+        name: project.name,
+        imageUrl: project.imageUrl || null,
+        effects: project.effects || [],
+        exportSettings: project.exportSettings || null,
         createdAt: new Date().toISOString()
       })
       .returning();
@@ -793,9 +802,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateProject(id: number, updates: Partial<InsertProject>): Promise<Project | undefined> {
+    const updateData: any = {};
+    if (updates.name !== undefined) updateData.name = updates.name;
+    if (updates.imageUrl !== undefined) updateData.imageUrl = updates.imageUrl;
+    if (updates.effects !== undefined) updateData.effects = updates.effects;
+    if (updates.exportSettings !== undefined) updateData.exportSettings = updates.exportSettings;
+    
     const [updated] = await db
       .update(projects)
-      .set(updates)
+      .set(updateData)
       .where(eq(projects.id, id))
       .returning();
     return updated || undefined;
@@ -803,7 +818,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteProject(id: number): Promise<boolean> {
     const result = await db.delete(projects).where(eq(projects.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   async getAllProjects(): Promise<Project[]> {
