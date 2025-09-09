@@ -524,10 +524,10 @@ export default function Home() {
         </div>
       )}
 
-      {/* Mobile Layout: Split screen with effects sidebar */}
-      <div className="block sm:hidden h-[calc(100vh-48px)] flex">
-        {/* Mobile Canvas - Left side, smaller to accommodate effects */}
-        <div className="flex-1 bg-black relative" style={{ width: '60%' }}>
+      {/* Mobile Layout: Full-Screen Canvas with Bottom Sheet */}
+      <div className="block sm:hidden relative h-[calc(100vh-48px)]">
+        {/* Full-Screen Canvas */}
+        <div className="absolute inset-0">
           <MainCanvas
             currentImage={currentImage}
             activeEffects={effectsVisible ? activeEffects : []}
@@ -535,13 +535,18 @@ export default function Home() {
             onUpdateTextOverlay={(id, updates) => 
               setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
             }
+            className="h-full w-full"
           />
-          
-          {/* Mobile Upload/Add Photos Button */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-20">
+        </div>
+        
+        {/* Mobile Floating Controls */}
+        <div className="absolute inset-0 pointer-events-none z-10">
+          {/* Top Floating Controls */}
+          <div className="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-auto">
+            {/* Upload Button */}
             <label htmlFor="mobile-file-upload">
-              <div className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105">
-                <Paintbrush2 className="h-5 w-5 text-white" />
+              <div className="w-14 h-14 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/50 border-2 border-white/30 backdrop-blur flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105">
+                <Paintbrush2 className="h-6 w-6 text-white" />
               </div>
               <input
                 id="mobile-file-upload"
@@ -551,138 +556,113 @@ export default function Home() {
                 className="hidden"
               />
             </label>
+            
+            {/* Menu Button */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setShowMobileMenu(!showMobileMenu)}
+              className="w-14 h-14 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg backdrop-blur border border-white/20 p-0"
+            >
+              <Menu className="h-6 w-6" />
+            </Button>
           </div>
-
-          {/* Mobile Share Button - Bottom Right */}
-          <div className="absolute bottom-4 right-4 z-20">
+          
+          {/* Side Floating Controls */}
+          <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-3 pointer-events-auto">
+            {/* Undo */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={handleUndo}
+              disabled={historyIndex <= 0}
+              className="w-12 h-12 rounded-full bg-black/60 hover:bg-black/80 disabled:opacity-30 text-white shadow-lg backdrop-blur border border-white/20 p-0"
+              title="Undo"
+            >
+              <Undo2 className="h-5 w-5" />
+            </Button>
+            
+            {/* Redo */}
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={handleRedo}
+              disabled={historyIndex >= effectHistory.length - 1}
+              className="w-12 h-12 rounded-full bg-black/60 hover:bg-black/80 disabled:opacity-30 text-white shadow-lg backdrop-blur border border-white/20 p-0"
+              title="Redo"
+            >
+              <Redo2 className="h-5 w-5" />
+            </Button>
+            
+            {/* Toggle Effects */}
+            <Button
+              onClick={handleToggleAllEffects}
+              variant="ghost"
+              className="w-12 h-12 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg backdrop-blur border border-white/20 p-0"
+            >
+              <WandSparkles className={`h-5 w-5 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
+            </Button>
+            
+            {/* Share Button */}
             <Button
               onClick={() => setShowSocialExport(true)}
               disabled={!currentImage}
-              className="w-10 h-10 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
+              className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/50 border-2 border-white/30 backdrop-blur disabled:opacity-30 p-0"
             >
-              <Share className="h-4 w-4" />
+              <Share className="h-5 w-5" />
             </Button>
           </div>
           
-          {/* Mobile Toggle Effects Button - Bottom Left */}
-          <div className="absolute bottom-4 left-4 z-20">
-            <Button
-              onClick={handleToggleAllEffects}
-              variant="outline"
-              className="w-10 h-10 rounded-full bg-black/50 border-white/20 backdrop-blur"
-            >
-              <WandSparkles className={`h-4 w-4 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
-            </Button>
-          </div>
-        </div>
-        
-        {/* Mobile Right Sidebar - Effects Controls */}
-        <div className="w-2/5 bg-dark-surface border-l border-dark-border overflow-hidden">
-          {/* Tab Navigation - Vertical */}
-          <div className="flex flex-col border-b border-dark-border bg-dark-surface/95">
-            <button 
-              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
-                activeTextTab === 'photos' 
-                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
-              }`}
-              onClick={() => setActiveTextTab('photos')}
-            >
-              <Images className="h-4 w-4 mx-auto mb-1" />
-              Photos
-            </button>
-            <button 
-              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
-                activeTextTab === 'effects' 
-                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
-              }`}
-              onClick={() => setActiveTextTab('effects')}
-            >
-              <Sparkles className="h-4 w-4 mx-auto mb-1" />
-              Effects
-            </button>
-            <button 
-              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
-                activeTextTab === 'text' 
-                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
-              }`}
-              onClick={() => setActiveTextTab('text')}
-            >
-              <Type className="h-4 w-4 mx-auto mb-1" />
-              Text
-            </button>
-            <button 
-              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
-                activeTextTab === 'audio' 
-                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
-              }`}
-              onClick={() => setActiveTextTab('audio')}
-            >
-              <Music className="h-4 w-4 mx-auto mb-1" />
-              Audio
-            </button>
-          </div>
-          
-          {/* Content Area - Full height scrollable */}
-          <div ref={swipeRef} className="h-full overflow-y-auto">
-            {activeTextTab === 'photos' && (
-              <EffectsSidebar 
-                effectTemplates={effectTemplates}
-                samplePhotos={samplePhotos}
-                onImageSelect={handleImageSelect}
-                onEffectAdd={handleEffectAdd}
-              />
-            )}
-            {activeTextTab === 'effects' && (
-              <div className="flex flex-col h-full">
-                {/* Effects Browser - Compact */}
-                <div className="flex-shrink-0 max-h-40 overflow-y-auto border-b border-dark-border">
-                  <EffectsSidebar 
-                    effectTemplates={effectTemplates}
-                    samplePhotos={[]} // Hide photos in effects tab
-                    onImageSelect={handleImageSelect}
-                    onEffectAdd={handleEffectAdd}
-                  />
-                </div>
-                {/* Properties Panel - Main area */}
-                <div className="flex-1 overflow-y-auto">
-                  <PropertiesPanel
-                    activeEffects={activeEffects}
-                    onEffectUpdate={handleEffectUpdate}
-                    onEffectRemove={handleEffectRemove}
-                    onEffectAdd={handleEffectAdd}
-                    onToggleAllEffects={handleToggleAllEffects}
-                    effectsVisible={effectsVisible}
-                    currentImage={currentImage}
-                    onExport={handleExport}
-                    exportLoading={exportMutation.isPending}
-                    onImageProcessed={(processedImageUrl) => {
-                      setCurrentImage(processedImageUrl);
-                    }}
-                  />
-                </div>
+          {/* Bottom Tab Navigation */}
+          <div className="absolute bottom-0 left-0 right-0 pointer-events-auto">
+            <div className="bg-black/80 backdrop-blur-lg border-t border-white/10">
+              <div className="grid grid-cols-4 px-4 py-2">
+                <button 
+                  className={`py-4 px-2 text-xs font-medium transition-all duration-200 rounded-lg ${ 
+                    activeTextTab === 'photos' 
+                      ? 'text-radiant-primary bg-radiant-primary/20' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  }`}
+                  onClick={() => setActiveTextTab('photos')}
+                >
+                  <Images className="h-6 w-6 mx-auto mb-1" />
+                  Photos
+                </button>
+                <button 
+                  className={`py-4 px-2 text-xs font-medium transition-all duration-200 rounded-lg ${
+                    activeTextTab === 'effects' 
+                      ? 'text-radiant-primary bg-radiant-primary/20' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  }`}
+                  onClick={() => setActiveTextTab('effects')}
+                >
+                  <Sparkles className="h-6 w-6 mx-auto mb-1" />
+                  Effects
+                </button>
+                <button 
+                  className={`py-4 px-2 text-xs font-medium transition-all duration-200 rounded-lg ${
+                    activeTextTab === 'text' 
+                      ? 'text-radiant-primary bg-radiant-primary/20' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  }`}
+                  onClick={() => setActiveTextTab('text')}
+                >
+                  <Type className="h-6 w-6 mx-auto mb-1" />
+                  Text
+                </button>
+                <button 
+                  className={`py-4 px-2 text-xs font-medium transition-all duration-200 rounded-lg ${
+                    activeTextTab === 'audio' 
+                      ? 'text-radiant-primary bg-radiant-primary/20' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  }`}
+                  onClick={() => setActiveTextTab('audio')}
+                >
+                  <Music className="h-6 w-6 mx-auto mb-1" />
+                  Audio
+                </button>
               </div>
-            )}
-            {activeTextTab === 'text' && (
-              <div className="p-2">
-                <TextOverlayPanel
-                  onAddTextOverlay={(overlay) => setTextOverlays(prev => [...prev, overlay])}
-                  onUpdateTextOverlay={(id, updates) => 
-                    setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
-                  }
-                  onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
-                  activeOverlays={textOverlays}
-                />
-              </div>
-            )}
-            {activeTextTab === 'audio' && (
-              <div className="p-2">
-                <AudioManager />
-              </div>
-            )}
+            </div>
           </div>
         </div>
       </div>
