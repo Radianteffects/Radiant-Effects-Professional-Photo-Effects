@@ -827,6 +827,169 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Mobile Separate Menus */}
+      
+      {/* Sample Photos Menu */}
+      {showPhotosMenu && (
+        <div className="fixed inset-0 z-50 bg-dark-bg block sm:hidden">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white flex items-center">
+                <Images className="h-5 w-5 mr-2 text-purple-400" />
+                Sample Photos
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowPhotosMenu(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 overflow-y-auto p-4">
+              <EffectsSidebar 
+                effectTemplates={[]} // Hide effects in photos menu
+                samplePhotos={samplePhotos}
+                onImageSelect={(image) => {
+                  handleImageSelect(image);
+                  setShowPhotosMenu(false);
+                }}
+                onEffectAdd={handleEffectAdd}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Effects Menu */}
+      {showEffectsMenu && (
+        <div className="fixed inset-0 z-50 bg-dark-bg block sm:hidden">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white flex items-center">
+                <Sparkles className="h-5 w-5 mr-2 text-orange-400" />
+                Effects
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowEffectsMenu(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="p-4 space-y-4">
+                {/* Effects Browser */}
+                <div className="border border-dark-border rounded-lg">
+                  <EffectsSidebar 
+                    effectTemplates={effectTemplates}
+                    samplePhotos={[]} // Hide photos in effects menu
+                    onImageSelect={handleImageSelect}
+                    onEffectAdd={(effect) => {
+                      handleEffectAdd(effect);
+                      setShowEffectsMenu(false);
+                    }}
+                  />
+                </div>
+                
+                {/* Properties Panel */}
+                <div className="border border-dark-border rounded-lg p-4">
+                  <PropertiesPanel
+                    activeEffects={activeEffects}
+                    onEffectUpdate={handleEffectUpdate}
+                    onEffectRemove={handleEffectRemove}
+                    onEffectAdd={handleEffectAdd}
+                    onToggleAllEffects={handleToggleAllEffects}
+                    effectsVisible={effectsVisible}
+                    currentImage={currentImage}
+                    onExport={handleExport}
+                    exportLoading={exportMutation.isPending}
+                    onImageProcessed={(processedImageUrl) => {
+                      setCurrentImage(processedImageUrl);
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Music Menu */}
+      {showMusicMenu && (
+        <div className="fixed inset-0 z-50 bg-dark-bg block sm:hidden">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white flex items-center">
+                <Music className="h-5 w-5 mr-2 text-green-400" />
+                Music & Audio
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMusicMenu(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 overflow-y-auto p-4">
+              <AudioManager />
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Text Menu */}
+      {showTextMenu && (
+        <div className="fixed inset-0 z-50 bg-dark-bg block sm:hidden">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white flex items-center">
+                <Type className="h-5 w-5 mr-2 text-indigo-400" />
+                Text & Overlays
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowTextMenu(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 overflow-y-auto p-4">
+              <TextOverlayPanel
+                onAddTextOverlay={(overlay) => {
+                  setTextOverlays(prev => [...prev, overlay]);
+                  setShowTextMenu(false);
+                }}
+                onUpdateTextOverlay={(id, updates) => 
+                  setTextOverlays(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o))
+                }
+                onRemoveTextOverlay={(id) => setTextOverlays(prev => prev.filter(o => o.id !== id))}
+                activeOverlays={textOverlays}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Desktop Layout: Side by side */}
       <div className="hidden sm:flex h-[calc(100vh-73px)]">
         {/* Left Sidebar - Effects & Tools with Tabs */}
