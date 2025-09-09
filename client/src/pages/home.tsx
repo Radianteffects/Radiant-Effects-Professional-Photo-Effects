@@ -36,10 +36,6 @@ export default function Home() {
   const [activeTextTab, setActiveTextTab] = useState<'photos' | 'effects' | 'text' | 'audio'>('photos');
   const [currentProject, setCurrentProject] = useState<string>("Untitled Project");
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [bottomSheetExpanded, setBottomSheetExpanded] = useState(false);
-  const [bottomSheetHeight, setBottomSheetHeight] = useState(200); // collapsed height
-  const [dragStartY, setDragStartY] = useState<number | null>(null);
-  const [dragCurrentY, setDragCurrentY] = useState<number | null>(null);
   const { toast } = useToast();
   const { isOnline, isOffline, hasBeenOffline } = useOffline();
   const queryClient = useQueryClient();
@@ -350,43 +346,6 @@ export default function Home() {
     }
   };
 
-  // Touch gesture handlers for bottom sheet
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setDragStartY(e.touches[0].clientY);
-    setDragCurrentY(e.touches[0].clientY);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (dragStartY === null) return;
-    
-    const currentY = e.touches[0].clientY;
-    setDragCurrentY(currentY);
-    
-    // Optional: Prevent default scrolling while dragging
-    if (Math.abs(currentY - dragStartY) > 10) {
-      e.preventDefault();
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (dragStartY === null || dragCurrentY === null) return;
-    
-    const dragDistance = dragStartY - dragCurrentY;
-    const threshold = 50; // Minimum drag distance to trigger state change
-    
-    if (dragDistance > threshold && !bottomSheetExpanded) {
-      // Dragged up significantly while collapsed - expand
-      setBottomSheetExpanded(true);
-    } else if (dragDistance < -threshold && bottomSheetExpanded) {
-      // Dragged down significantly while expanded - collapse
-      setBottomSheetExpanded(false);
-    }
-    
-    // Reset drag state
-    setDragStartY(null);
-    setDragCurrentY(null);
-  };
-
   return (
     <div className="min-h-screen bg-dark-bg text-white overflow-hidden">
       {/* App Header - Reduced mobile height */}
@@ -565,10 +524,10 @@ export default function Home() {
         </div>
       )}
 
-      {/* Mobile Layout: Full-screen canvas with bottom sheet */}
-      <div className="block sm:hidden h-[calc(100vh-48px)] relative overflow-hidden">
-        {/* Full-Screen Canvas */}
-        <div className="w-full h-full bg-black relative">
+      {/* Mobile Layout: Split screen with effects sidebar */}
+      <div className="block sm:hidden h-[calc(100vh-48px)] flex">
+        {/* Mobile Canvas - Left side, smaller to accommodate effects */}
+        <div className="flex-1 bg-black relative" style={{ width: '60%' }}>
           <MainCanvas
             currentImage={currentImage}
             activeEffects={effectsVisible ? activeEffects : []}
@@ -578,11 +537,10 @@ export default function Home() {
             }
           />
           
-          {/* Floating Action Buttons */}
-          {/* Mobile Upload/Add Photos Button - Top Center */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-30">
+          {/* Mobile Upload/Add Photos Button */}
+          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-20">
             <label htmlFor="mobile-file-upload">
-              <div className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95">
+              <div className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105">
                 <Paintbrush2 className="h-5 w-5 text-white" />
               </div>
               <input
@@ -595,118 +553,81 @@ export default function Home() {
             </label>
           </div>
 
-          {/* Mobile Share Button - Top Right */}
-          <div className="absolute top-4 right-4 z-30">
+          {/* Mobile Share Button - Bottom Right */}
+          <div className="absolute bottom-4 right-4 z-20">
             <Button
               onClick={() => setShowSocialExport(true)}
               disabled={!currentImage}
-              className="w-12 h-12 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur disabled:opacity-50 disabled:bg-gray-600"
+              className="w-10 h-10 rounded-full bg-radiant-primary hover:bg-blue-600 shadow-lg shadow-radiant-primary/30 border-2 border-white/20 backdrop-blur"
             >
-              <Share className="h-5 w-5" />
+              <Share className="h-4 w-4" />
             </Button>
           </div>
           
-          {/* Mobile Toggle Effects Button - Top Left */}
-          <div className="absolute top-4 left-4 z-30">
+          {/* Mobile Toggle Effects Button - Bottom Left */}
+          <div className="absolute bottom-4 left-4 z-20">
             <Button
               onClick={handleToggleAllEffects}
-              className="w-12 h-12 rounded-full bg-black/60 hover:bg-black/80 border-2 border-white/20 backdrop-blur"
+              variant="outline"
+              className="w-10 h-10 rounded-full bg-black/50 border-white/20 backdrop-blur"
             >
-              <WandSparkles className={`h-5 w-5 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
-            </Button>
-          </div>
-
-          {/* Bottom Sheet Toggle Button */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
-            <Button
-              onClick={() => setBottomSheetExpanded(!bottomSheetExpanded)}
-              className="px-6 py-2 rounded-full bg-dark-surface/90 hover:bg-dark-surface border border-white/20 backdrop-blur shadow-lg"
-            >
-              <span className="text-sm font-medium text-white mr-2">
-                {bottomSheetExpanded ? 'Hide' : 'Show'} Tools
-              </span>
-              <div className={`w-6 h-0.5 bg-white/60 rounded-full transition-transform duration-300 ${bottomSheetExpanded ? 'rotate-180' : ''}`}></div>
+              <WandSparkles className={`h-4 w-4 ${effectsVisible ? 'text-radiant-primary' : 'text-gray-400'}`} />
             </Button>
           </div>
         </div>
         
-        {/* Bottom Sheet */}
-        <div 
-          className={`absolute bottom-0 left-0 right-0 bg-dark-surface border-t border-dark-border rounded-t-2xl shadow-2xl transition-all duration-500 ease-out z-20 ${
-            bottomSheetExpanded 
-              ? 'h-[75vh] translate-y-0' 
-              : 'h-48 translate-y-0'
-          }`}
-          style={{
-            background: 'linear-gradient(to bottom, rgba(31, 41, 55, 0.98), rgba(17, 24, 39, 0.98))',
-            backdropFilter: 'blur(20px)',
-          }}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
-          {/* Drag Handle */}
-          <div 
-            className="w-12 h-1 bg-gray-400 rounded-full mx-auto mt-2 cursor-pointer hover:bg-gray-300 transition-colors"
-            onClick={() => setBottomSheetExpanded(!bottomSheetExpanded)}
-          ></div>
-          
-          {/* Horizontal Tab Navigation */}
-          <div className="grid grid-cols-4 border-b border-dark-border/50 mx-4 mt-4 mb-2">
+        {/* Mobile Right Sidebar - Effects Controls */}
+        <div className="w-2/5 bg-dark-surface border-l border-dark-border overflow-hidden">
+          {/* Tab Navigation - Vertical */}
+          <div className="flex flex-col border-b border-dark-border bg-dark-surface/95">
             <button 
-              className={`py-4 px-2 text-xs font-semibold transition-all duration-200 rounded-lg ${
+              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
                 activeTextTab === 'photos' 
-                  ? 'text-radiant-primary bg-radiant-primary/10 border-b-2 border-radiant-primary' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
+                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('photos')}
             >
-              <Images className="h-5 w-5 mx-auto mb-2" />
-              <span className="block">Photos</span>
+              <Images className="h-4 w-4 mx-auto mb-1" />
+              Photos
             </button>
             <button 
-              className={`py-4 px-2 text-xs font-semibold transition-all duration-200 rounded-lg ${
+              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
                 activeTextTab === 'effects' 
-                  ? 'text-radiant-primary bg-radiant-primary/10 border-b-2 border-radiant-primary' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
+                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('effects')}
             >
-              <Sparkles className="h-5 w-5 mx-auto mb-2" />
-              <span className="block">Effects</span>
+              <Sparkles className="h-4 w-4 mx-auto mb-1" />
+              Effects
             </button>
             <button 
-              className={`py-4 px-2 text-xs font-semibold transition-all duration-200 rounded-lg ${
+              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
                 activeTextTab === 'text' 
-                  ? 'text-radiant-primary bg-radiant-primary/10 border-b-2 border-radiant-primary' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
+                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('text')}
             >
-              <Type className="h-5 w-5 mx-auto mb-2" />
-              <span className="block">Text</span>
+              <Type className="h-4 w-4 mx-auto mb-1" />
+              Text
             </button>
             <button 
-              className={`py-4 px-2 text-xs font-semibold transition-all duration-200 rounded-lg ${
+              className={`py-3 px-2 text-xs font-semibold transition-all duration-200 ${
                 activeTextTab === 'audio' 
-                  ? 'text-radiant-primary bg-radiant-primary/10 border-b-2 border-radiant-primary' 
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
+                  ? 'text-radiant-primary border-l-3 border-radiant-primary bg-radiant-primary/10' 
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
               }`}
               onClick={() => setActiveTextTab('audio')}
             >
-              <Music className="h-5 w-5 mx-auto mb-2" />
-              <span className="block">Audio</span>
+              <Music className="h-4 w-4 mx-auto mb-1" />
+              Audio
             </button>
           </div>
           
-          {/* Bottom Sheet Content */}
-          <div 
-            ref={swipeRef} 
-            className={`h-full overflow-y-auto px-1 pb-6 ${
-              bottomSheetExpanded ? 'opacity-100' : 'opacity-80'
-            }`}
-            style={{ height: bottomSheetExpanded ? 'calc(75vh - 140px)' : 'calc(192px - 140px)' }}
-          >
+          {/* Content Area - Full height scrollable */}
+          <div ref={swipeRef} className="h-full overflow-y-auto">
             {activeTextTab === 'photos' && (
               <EffectsSidebar 
                 effectTemplates={effectTemplates}
@@ -718,9 +639,7 @@ export default function Home() {
             {activeTextTab === 'effects' && (
               <div className="flex flex-col h-full">
                 {/* Effects Browser - Compact */}
-                <div className={`flex-shrink-0 overflow-y-auto border-b border-dark-border/50 ${
-                  bottomSheetExpanded ? 'max-h-64' : 'max-h-20'
-                }`}>
+                <div className="flex-shrink-0 max-h-40 overflow-y-auto border-b border-dark-border">
                   <EffectsSidebar 
                     effectTemplates={effectTemplates}
                     samplePhotos={[]} // Hide photos in effects tab
@@ -729,27 +648,25 @@ export default function Home() {
                   />
                 </div>
                 {/* Properties Panel - Main area */}
-                {bottomSheetExpanded && (
-                  <div className="flex-1 overflow-y-auto">
-                    <PropertiesPanel
-                      activeEffects={activeEffects}
-                      onEffectUpdate={handleEffectUpdate}
-                      onEffectRemove={handleEffectRemove}
-                      onEffectAdd={handleEffectAdd}
-                      onToggleAllEffects={handleToggleAllEffects}
-                      effectsVisible={effectsVisible}
-                      currentImage={currentImage}
-                      onExport={handleExport}
-                      exportLoading={exportMutation.isPending}
-                      onImageProcessed={(processedImageUrl) => {
-                        setCurrentImage(processedImageUrl);
-                      }}
-                    />
-                  </div>
-                )}
+                <div className="flex-1 overflow-y-auto">
+                  <PropertiesPanel
+                    activeEffects={activeEffects}
+                    onEffectUpdate={handleEffectUpdate}
+                    onEffectRemove={handleEffectRemove}
+                    onEffectAdd={handleEffectAdd}
+                    onToggleAllEffects={handleToggleAllEffects}
+                    effectsVisible={effectsVisible}
+                    currentImage={currentImage}
+                    onExport={handleExport}
+                    exportLoading={exportMutation.isPending}
+                    onImageProcessed={(processedImageUrl) => {
+                      setCurrentImage(processedImageUrl);
+                    }}
+                  />
+                </div>
               </div>
             )}
-            {activeTextTab === 'text' && bottomSheetExpanded && (
+            {activeTextTab === 'text' && (
               <div className="p-2">
                 <TextOverlayPanel
                   onAddTextOverlay={(overlay) => setTextOverlays(prev => [...prev, overlay])}
@@ -761,36 +678,9 @@ export default function Home() {
                 />
               </div>
             )}
-            {activeTextTab === 'audio' && bottomSheetExpanded && (
+            {activeTextTab === 'audio' && (
               <div className="p-2">
                 <AudioManager />
-              </div>
-            )}
-            
-            {/* Quick Actions for Collapsed State */}
-            {!bottomSheetExpanded && (
-              <div className="px-4 py-2">
-                <div className="text-center text-gray-400 text-sm mb-2">Tap to expand tools</div>
-                <div className="flex justify-center space-x-2">
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    onClick={() => {setActiveTextTab('photos'); setBottomSheetExpanded(true);}}
-                    className="text-xs"
-                  >
-                    <Images className="h-3 w-3 mr-1" />
-                    Photos
-                  </Button>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    onClick={() => {setActiveTextTab('effects'); setBottomSheetExpanded(true);}}
-                    className="text-xs"
-                  >
-                    <Sparkles className="h-3 w-3 mr-1" />
-                    Effects
-                  </Button>
-                </div>
               </div>
             )}
           </div>
