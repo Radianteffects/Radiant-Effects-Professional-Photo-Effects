@@ -16,7 +16,7 @@ import { DonationCounter } from "@/components/DonationCounter";
 import { useDonationPrompt, trackEffectApplied, trackImageProcessed } from "@/hooks/use-donation-prompt";
 import { useThankYou } from "@/hooks/use-thank-you";
 import { useSwipeable } from "@/hooks/use-swipe";
-import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music, Menu, Paintbrush2 } from "lucide-react";
+import { WandSparkles, Plus, Download, Heart, WifiOff, Wifi, Cloud, HardDrive, Undo2, Redo2, Images, Sparkles, Share, Type, Music, Menu, Paintbrush2, X } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { OfflineStorage } from "@/lib/offline-storage";
