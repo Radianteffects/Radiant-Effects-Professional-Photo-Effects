@@ -100,8 +100,8 @@ export function useTextCanvas() {
 
     const handleMouseDown = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      const clickX = ((e.clientX - rect.left) / canvas.width) * 100;
-      const clickY = ((e.clientY - rect.top) / canvas.height) * 100;
+      const clickX = ((e.clientX - rect.left) / rect.width) * 100;
+      const clickY = ((e.clientY - rect.top) / rect.height) * 100;
 
       // Find which text overlay was clicked (check in reverse order for topmost)
       for (let i = textOverlays.length - 1; i >= 0; i--) {
@@ -130,8 +130,8 @@ export function useTextCanvas() {
       if (!isDragging || !draggedOverlay) return;
 
       const rect = canvas.getBoundingClientRect();
-      const newX = ((e.clientX - rect.left) / canvas.width) * 100 - dragOffset.x;
-      const newY = ((e.clientY - rect.top) / canvas.height) * 100 - dragOffset.y;
+      const newX = ((e.clientX - rect.left) / rect.width) * 100 - dragOffset.x;
+      const newY = ((e.clientY - rect.top) / rect.height) * 100 - dragOffset.y;
 
       // Constrain to canvas bounds
       const constrainedX = Math.max(5, Math.min(95, newX));
