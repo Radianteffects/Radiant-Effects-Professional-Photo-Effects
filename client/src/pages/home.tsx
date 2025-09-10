@@ -837,7 +837,7 @@ export default function Home() {
             <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-white flex items-center">
                 <Images className="h-5 w-5 mr-2 text-purple-400" />
-                Sample Photos
+                Effects
               </h2>
               <Button
                 variant="ghost"
@@ -873,7 +873,7 @@ export default function Home() {
             <div className="bg-dark-surface border-b border-dark-border px-4 py-3 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-white flex items-center">
                 <Sparkles className="h-5 w-5 mr-2 text-orange-400" />
-                Effects
+                Effect Properties
               </h2>
               <Button
                 variant="ghost"
@@ -1005,7 +1005,7 @@ export default function Home() {
               onClick={() => setActiveTextTab('photos')}
             >
               <Images className="h-4 w-4 mx-auto mb-1" />
-              Photos
+              Effects
             </button>
             <button 
               className={`py-3 px-2 text-xs font-medium ${
@@ -1016,7 +1016,7 @@ export default function Home() {
               onClick={() => setActiveTextTab('effects')}
             >
               <Sparkles className="h-4 w-4 mx-auto mb-1" />
-              Effects
+              Effect Properties
             </button>
             <button 
               className={`py-3 px-2 text-xs font-medium ${
