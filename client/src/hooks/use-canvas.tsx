@@ -1345,6 +1345,7 @@ export function useCanvas(canvasRef: React.RefObject<HTMLCanvasElement>) {
     }
   }, []);
 
+
   // Helper functions for color conversion
   const hexToRgb = (hex: string) => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
