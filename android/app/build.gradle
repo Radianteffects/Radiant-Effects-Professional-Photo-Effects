@@ -3,6 +3,22 @@ apply plugin: 'com.android.application'
 android {
     namespace "com.example.viewer3d"
     compileSdk rootProject.ext.compileSdkVersion
+    
+    signingConfigs {
+        release {
+            if (System.getenv("KEYSTORE_BASE64")) {
+                def keystoreFile = file("upload-keystore.jks")
+                def keystoreBase64 = System.getenv("KEYSTORE_BASE64")
+                keystoreFile.bytes = java.util.Base64.decoder.decode(keystoreBase64)
+                
+                storeFile keystoreFile
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+    
     defaultConfig {
         applicationId "com.example.viewer3d"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -20,6 +36,9 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv("KEYSTORE_BASE64")) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
