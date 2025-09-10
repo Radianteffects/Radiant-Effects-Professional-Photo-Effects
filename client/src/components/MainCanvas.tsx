@@ -150,71 +150,68 @@ export default function MainCanvas({
     <main className="flex-1 flex flex-col">
       {/* Canvas Size Controls - Top of Page */}
       {showSizeControls && (
-        <div className="bg-dark-surface border-b border-dark-border p-4 z-50">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-medium text-white">Canvas Size Options</h3>
+        <div className="bg-dark-surface border-b border-dark-border p-2 z-50">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center justify-between mb-1">
+              <h3 className="text-xs font-medium text-white">Canvas Size</h3>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSizeControls(false)}
-                className="text-xs text-gray-400 hover:text-white"
+                className="text-xs text-gray-400 hover:text-white h-6 px-2"
               >
-                Close
+                ✕
               </Button>
             </div>
             
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Size Presets */}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1">
                 {sizePresets.map((preset) => (
                   <Button
                     key={preset.name}
                     variant="outline"
                     size="sm"
                     onClick={() => handleCanvasSizeChange(preset.width, preset.height)}
-                    className={`text-xs ${
+                    className={`text-xs h-6 px-2 ${
                       canvasWidth === preset.width && canvasHeight === preset.height
                         ? 'bg-radiant-primary text-white border-radiant-primary'
                         : 'text-gray-300 border-gray-600 hover:bg-gray-700'
                     }`}
                   >
-                    {preset.name} ({preset.width}×{preset.height})
+                    {preset.name}
                   </Button>
                 ))}
               </div>
               
               {/* Custom Size Inputs */}
-              <div className="flex items-center space-x-2 border-l border-gray-600 pl-4">
-                <div>
-                  <label className="text-xs text-gray-400 block mb-1">Width</label>
-                  <input
-                    type="number"
-                    value={canvasWidth}
-                    onChange={(e) => setCanvasWidth(parseInt(e.target.value) || 400)}
-                    className="w-20 px-2 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
-                    min={100}
-                    max={2000}
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-gray-400 block mb-1">Height</label>
-                  <input
-                    type="number"
-                    value={canvasHeight}
-                    onChange={(e) => setCanvasHeight(parseInt(e.target.value) || 300)}
-                    className="w-20 px-2 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
-                    min={100}
-                    max={2000}
-                  />
-                </div>
+              <div className="flex items-center space-x-1 border-l border-gray-600 pl-2 ml-2">
+                <input
+                  type="number"
+                  value={canvasWidth}
+                  onChange={(e) => setCanvasWidth(parseInt(e.target.value) || 400)}
+                  className="w-16 px-1 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
+                  min={100}
+                  max={2000}
+                  placeholder="W"
+                />
+                <span className="text-xs text-gray-400">×</span>
+                <input
+                  type="number"
+                  value={canvasHeight}
+                  onChange={(e) => setCanvasHeight(parseInt(e.target.value) || 300)}
+                  className="w-16 px-1 py-1 text-xs bg-dark-bg border border-gray-600 rounded text-white"
+                  min={100}
+                  max={2000}
+                  placeholder="H"
+                />
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => handleCanvasSizeChange(canvasWidth, canvasHeight)}
-                  className="mt-4 text-xs"
+                  className="text-xs h-6 px-2"
                 >
-                  Apply Custom
+                  Apply
                 </Button>
               </div>
             </div>
